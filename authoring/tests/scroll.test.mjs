@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createScrollBook} from '../scripts/scroll-book.mjs';
+const c=JSON.parse(fs.readFileSync('content/catalog.json'));const book=createScrollBook(c);
+test('连续正文包含全部22章各一次，固定目录保留SystemApp与RobotApp',()=>{assert.deepEqual(book.chapters.map(ch=>ch.id),c.chapters.map(ch=>ch.id));const all=JSON.stringify(book.toc);assert(all.includes('SystemApp'));assert(all.includes('RobotApp'));assert.equal(book.toc.length,3);});
+test('每个对象都定位到真实正文锚点，全部19图有明确位置',()=>{for(const o of [...c.modules,...c.interfaces])assert(book.anchors.includes(book.objectAnchors[o.id]),o.id);const views=[...book.inlineViews,...book.supplementViews];assert.equal(views.length,19);assert.equal(new Set(views).size,19);assert.deepEqual(new Set(views),new Set(c.views.map(v=>v.id)));});

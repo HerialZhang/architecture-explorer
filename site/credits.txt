@@ -1,0 +1,5 @@
+论文：Envisioning Agentic Robotics: A New Era of Robotic Systems
+Grid Robotics、Qingfeng Lan等，arXiv 2611.18359v1
+原文：https://arxiv.org/html/2611.18359v1
+许可：CC BY 4.0，https://creativecommons.org/licenses/by/4.0/
+本站提供中文讲解与重新组织的架构图。

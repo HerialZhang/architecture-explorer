@@ -1,0 +1,458 @@
+{
+  "snapshot_id": "snapshot.main-f49ff2d9d495.paper-v1",
+  "kind": "teaching_source_trace",
+  "runtime_executed": false,
+  "scope": "软件调用链用于教学；业务路线由用户给定，未核实站点坐标、动作绑定、语音/访客确认或三机运行。",
+  "route": {
+    "title": "用户给定的四块导览路线",
+    "blocks": [
+      {
+        "id": "hardware",
+        "title": "硬件、上肢与行走"
+      },
+      {
+        "id": "aviation",
+        "title": "空战沙盘、飞行员与F17"
+      },
+      {
+        "id": "system",
+        "title": "整个System"
+      },
+      {
+        "id": "vla",
+        "title": "VLA"
+      }
+    ],
+    "stops": [
+      {
+        "id": "tour.entry",
+        "block": "hardware",
+        "title": "左侧入口",
+        "note": "按用户给定流程从左侧入场；不编造世界坐标。"
+      },
+      {
+        "id": "tour.hardware-left",
+        "block": "hardware",
+        "title": "硬件展示台：G1左侧",
+        "note": "G1面向过道，先向自身左侧示意。讲解内容待接入。"
+      },
+      {
+        "id": "tour.hardware-right",
+        "block": "hardware",
+        "title": "硬件展示台：G1右侧",
+        "note": "再向G1自身右侧示意。讲解内容待接入。"
+      },
+      {
+        "id": "tour.upper-limb",
+        "block": "hardware",
+        "title": "上肢展示平台",
+        "note": "硬件展示后向前继续；示意与平台内容待接入。"
+      },
+      {
+        "id": "tour.walking",
+        "block": "hardware",
+        "title": "机器人行走展示",
+        "note": "第一块的行走展示内容待接入，不表示本页已执行行走。"
+      },
+      {
+        "id": "tour.air-combat",
+        "block": "aviation",
+        "title": "机器人沙盘空战",
+        "note": "第二块的空战沙盘讲解内容待接入。"
+      },
+      {
+        "id": "tour.pilot",
+        "block": "aviation",
+        "title": "飞行员区域",
+        "note": "按已确认路线继续；展项和讲解内容待接入。"
+      },
+      {
+        "id": "tour.f17",
+        "block": "aviation",
+        "title": "F17区域",
+        "note": "展项命名沿用用户描述，具体内容待接入。"
+      },
+      {
+        "id": "tour.system",
+        "block": "system",
+        "title": "整个System",
+        "note": "第三块讲系统分工、任务组织、执行与结果回传。"
+      },
+      {
+        "id": "tour.vla",
+        "block": "vla",
+        "title": "VLA",
+        "note": "第四块的展示内容待接入；不下载或运行任何模型。"
+      }
+    ],
+    "interaction_note": "首版预设路线，讲解后等待访客/操作员确认。讲解内容待接入；目前没有核实可直接使用的导览语音确认端点。",
+    "robot_note": "以29轴G1作为导览示意本体，左右按G1面向过道时自身视角。G2/M20是同框架本体适配对象，具体业务分工与活动provider未核实。"
+  },
+  "primary_flow_ids": [
+    "flow.impl.goal-to-result",
+    "flow.impl.localization-facts",
+    "flow.impl.navigation-handoff",
+    "flow.impl.operation-responsibility",
+    "teaching.verification"
+  ],
+  "view_bindings": {
+    "flow.impl.goal-to-result": "view.impl.overview",
+    "flow.impl.localization-facts": "view.impl.localization",
+    "flow.impl.navigation-handoff": "view.impl.navigation",
+    "flow.impl.operation-responsibility": "view.impl.operation",
+    "teaching.verification": "view.impl.feedback",
+    "flow.impl.cancel-close": "view.impl.deployment",
+    "flow.impl.three-body-profiles": "view.impl.hal-sal",
+    "flow.paper.tool-invocation": "view.paper.tool-interface-sample",
+    "flow.impl.assignment-source-trace": "view.impl.assignment-sample",
+    "flow.paper.agentic-loop": "view.paper.agentic-loop",
+    "flow.paper.execution-contract": "view.paper.contracts",
+    "flow.paper.cancellation": "view.paper.feedback-loops",
+    "flow.paper.layered": "view.paper.execution-paths",
+    "flow.paper.direct": "view.paper.execution-paths",
+    "flow.paper.code-as-policy": "view.paper.execution-paths"
+  },
+  "enrichments": [
+    {
+      "flow_id": "flow.impl.goal-to-result",
+      "title": "实验室导览：从目标到结果",
+      "steps": [
+        {
+          "step_id": "step.impl.goal-to-result.01",
+          "request": "提出四块导览的教学目标；讲解内容待接入，站点坐标和动作绑定尚未核实。",
+          "feedback": "规划作业返回plan_id和状态；得到方案不等于开始导览。",
+          "control": "Web只提出请求；尚无导航/操作运动租约。"
+        },
+        {
+          "step_id": "step.impl.goal-to-result.02",
+          "request": "输入提案、技能版本和服务端模型/实例绑定，展开单机步骤及依赖。",
+          "feedback": "可审阅的TeamPlan与明确revision/hash，或保留编译失败原因。",
+          "control": "编译不拥有本体控制权，不能让模型参数覆盖服务端执行身份。"
+        },
+        {
+          "step_id": "step.impl.goal-to-result.03",
+          "request": "操作员确认保存计划的revision/hash，再按公开执行入口提交。",
+          "feedback": "mission受理/拒绝及当前状态；受理不是导览完成。",
+          "control": "System拥有本次任务组织责任，不直接写关节或取得每台机器人的租约。"
+        },
+        {
+          "step_id": "step.impl.goal-to-result.04",
+          "request": "经RobotClients向明确RobotApp提交带执行上下文与步骤列表的Assignment。",
+          "feedback": "ExecutionFeedback回报step_id/phase，ExecutionResult给任务终态及剩余责任。",
+          "control": "RobotApp接收结构化委托；任务身份匹配仍不自动授予本体运动权。"
+        },
+        {
+          "step_id": "step.impl.goal-to-result.05",
+          "request": "LocalTaskRuntime按依赖挑选步骤，把明确能力及目标交给CapabilityRouter。",
+          "feedback": "能力进度/终态、证据引用、失败原因和remaining_responsibility。",
+          "control": "导航/操作需满足本体合同和运动租约；空间/同步不是同一运动分支。实际示意轨迹未在这里生成。"
+        },
+        {
+          "step_id": "step.impl.goal-to-result.06",
+          "request": "把明确目标、关联的能力结果和有效事实交给运行Verifier。",
+          "feedback": "SATISFIED、UNSATISFIED或UNKNOWN及依据范围；Action终态不替代该判断。",
+          "control": "验证不清空持物、交接或STOP_PENDING责任，也不是论文外部独立评价。"
+        },
+        {
+          "step_id": "step.impl.goal-to-result.07",
+          "request": "Web按运行身份读取mission/全局态势，展示任务、来源与原因。",
+          "feedback": "读到的是运行/归档结果；本教学页不产生LIVE或机器人成功记录。",
+          "control": "页面读取没有设备写入权；继续或取消仍须走明确公开控制合同。"
+        }
+      ]
+    },
+    {
+      "flow_id": "flow.impl.localization-facts",
+      "title": "定位进入公共上下文的教学过程",
+      "steps": [
+        {
+          "step_id": "step.impl.localization-facts.01",
+          "request": "读取已绑定雷达/IMU等设备测量、源时间、模型和安装参考系。",
+          "feedback": "保留输入身份的测量；有预览不代表定位算法已消费输入。",
+          "control": "SensorAdapters不产生运动命令，也不补造未配置的传感器或外参。"
+        },
+        {
+          "step_id": "step.impl.localization-facts.02",
+          "request": "公开空间能力根据模式、地图和执行profile启动已绑定provider。",
+          "feedback": "空间任务的进度/结果，或PROVIDER_NOT_BOUND等明确原因。",
+          "control": "空间能力不取得导航/操作的运动租约；有能力名称不表示已ready。"
+        },
+        {
+          "step_id": "step.impl.localization-facts.03",
+          "request": "LocalizationNode核对地图、原生二进制和profile，并按既定配置启动Lightning。",
+          "feedback": "PID/地图加载只能说明该阶段；还需连续输入与算法输出证据。",
+          "control": "启动定位进程不授予本体运动控制权。"
+        },
+        {
+          "step_id": "step.impl.localization-facts.04",
+          "request": "接收原生Odometry/NavState/IMU，用标定或同时间TF变换到声明base。",
+          "feedback": "pose_tracker检查源时间、质量和地图版本，形成合格或无效位姿。",
+          "control": "不能把仿真世界真值、接收时刻或旧地图位姿冒充定位输出。"
+        },
+        {
+          "step_id": "step.impl.localization-facts.05",
+          "request": "GetRobotContext读取spatial结果、pose_is_ok、源时间和有效性。",
+          "feedback": "带robot/instance身份的事实；缺失或不可信时如实列missing/INVALID。",
+          "control": "查询事实没有控制权，也不让定位INVALID自动变成当前位置可用。"
+        },
+        {
+          "step_id": "step.impl.localization-facts.06",
+          "request": "System客户端校验事实身份与时间，ContextStore按有效期构造快照。",
+          "feedback": "规划/验证可使用的有效事实与缺失项。",
+          "control": "当前上下文不是长期知识或历史日志；实例更换后旧事实不能续用。"
+        }
+      ]
+    },
+    {
+      "flow_id": "flow.impl.navigation-handoff",
+      "title": "导航到位与交接的教学过程",
+      "steps": [
+        {
+          "step_id": "step.impl.navigation-handoff.01",
+          "request": "提交明确版本的导航能力请求、目标、地图、执行profile和到位规则。",
+          "feedback": "本层受理/拒绝和execution_id；还要看后续provider及条件。",
+          "control": "类型和身份正确不等于运动权已激活。"
+        },
+        {
+          "step_id": "step.impl.navigation-handoff.02",
+          "request": "导航provider取得合法定位/显式SIM输入及模型参数，运行配置的规划器。",
+          "feedback": "可执行参考、领域进度、不可行或依赖未满足的原因。",
+          "control": "不能删除某分支前提来假装同一装配；真实定位与scene facts来源分开。"
+        },
+        {
+          "step_id": "step.impl.navigation-handoff.03",
+          "request": "ActionExecutor应用运动参考，经BodyGateway交给本体适配。",
+          "feedback": "更新的测量、到位状态、停止/执行错误。",
+          "control": "核对owner/lease、反馈epoch、模型和原有命令约束；不绕过网关直写设备。"
+        },
+        {
+          "step_id": "step.impl.navigation-handoff.04",
+          "request": "满足位置/朝向/速度及稳定时间后，按本体合同完成到站和操作交接。",
+          "feedback": "需要的锁/操作授权回执及其匹配状态，或明确交接失败。",
+          "control": "FACRI原station_lock不能直接赋给G1/G2/M20；各本体按自己的已装配合同核对。"
+        },
+        {
+          "step_id": "step.impl.navigation-handoff.05",
+          "request": "将到位相关结果和有效事实交给明确目标谓词。",
+          "feedback": "验证结论与证据范围；到点、停车、交接、目标满足分别看。",
+          "control": "未满足交接或仍有责任时，不能仅凭Action结束启动下一项操作。"
+        }
+      ]
+    },
+    {
+      "flow_id": "flow.impl.operation-responsibility",
+      "title": "操作与持物责任的教学过程",
+      "steps": [
+        {
+          "step_id": "step.impl.operation-responsibility.01",
+          "request": "操作目标引用对象、末端、参考系及快照/持物上下文；讲解和示意动作内容待接入。",
+          "feedback": "模型/资源/readiness与规划进度，或具体不可用原因。",
+          "control": "不捏造左臂/右臂的关节角、轨迹或已绑定provider；先满足本体稳定和模型/标定合同。"
+        },
+        {
+          "step_id": "step.impl.operation-responsibility.02",
+          "request": "明确能力执行身份，申请/续接允许的运动资源租约。",
+          "feedback": "owner/lease及合法委托/交接状态。",
+          "control": "同一lease和父执行/持物上下文必须匹配，不能任意接管其他执行。"
+        },
+        {
+          "step_id": "step.impl.operation-responsibility.03",
+          "request": "将合格关节轨迹或运动参考交给ActionExecutor。",
+          "feedback": "实际测量的到位/超时、接触或执行状态；发完轨迹不等于到位。",
+          "control": "采样、容差、持续时间及设备反馈约束按原实现保留。"
+        },
+        {
+          "step_id": "step.impl.operation-responsibility.04",
+          "request": "BodyGateway核对租约与保护、模型、阶段条件后交给backend。",
+          "feedback": "命令应用/拒绝和后端停止回执。",
+          "control": "HAL/SAL在本体边界适配轴、单位与设备；任务结束不自动释放物体。"
+        },
+        {
+          "step_id": "step.impl.operation-responsibility.05",
+          "request": "验证期望操作结果，并查看holding_context_ref及remaining_responsibility。",
+          "feedback": "目标评价及HOLD_OBJECT/HOLD_DISPLAY/HANDOFF_PENDING等剩余责任。",
+          "control": "取消或成功都不能把持续持物责任一律清空；本教学没有执行接触抓取。"
+        }
+      ]
+    }
+  ],
+  "additional_flows": [
+    {
+      "id": "teaching.verification",
+      "title": "结果验证：从证据到任务结论",
+      "section": "implementation",
+      "runtime_executed": false,
+      "kind": "teaching_source_trace",
+      "steps": [
+        {
+          "id": "teaching.verification.01",
+          "title": "接收并关联执行证据",
+          "explanation": "RobotNode通过事件/任务反馈提供运行与执行关联信息。",
+          "object_ids": [
+            "impl.robot.ros-node",
+            "impl.robot.capability-router",
+            "impl.system.evidence",
+            "impl.system.robot-clients",
+            "impl.robot.local-task-runtime"
+          ],
+          "interface_ids": [
+            "impl.evidence.packet",
+            "impl.robot.execute-assignment"
+          ],
+          "source_refs": [
+            "source.code.robot-node",
+            "source.code.robot-clients",
+            "source.code.system-node",
+            "source.code.evidence-store",
+            "source.code.wire-evidencepacket",
+            "source.code.local-task-runtime",
+            "source.code.task-dispatch",
+            "source.code.assignment-action",
+            "source.code.task-assignment",
+            "source.code.execution-result",
+            "source.code.execution-feedback",
+            "source.code.execution-context",
+            "source.code.task-step",
+            "source.code.wire-navigationgoal",
+            "source.code.wire-manipulationgoal",
+            "source.code.wire-capabilityrequestv2",
+            "source.code.wire-capabilityrequestv3",
+            "source.code.wire-capabilityrequestv4",
+            "source.code.wire-pose3v2",
+            "source.code.wire-capabilitycontextv2",
+            "source.code.wire-navigationgoalv2",
+            "source.code.wire-manipulationgoalv2",
+            "source.code.wire-spatialgoalv2",
+            "source.code.wire-manipulationgoalv3",
+            "source.code.wire-manipulationgoalv4",
+            "source.code.wire-spatialtargetv2",
+            "source.code.wire-arrivalrulev2",
+            "source.code.wire-maprefv2",
+            "source.code.wire-timedcartesiantrajectory",
+            "source.code.wire-buttonpressintent",
+            "source.code.wire-stampv2",
+            "source.code.wire-cartesiantrajectorypoint"
+          ],
+          "evidence_meaning": "System核对上下文并记录步骤进度与证据；日志到达不等于效果满足。",
+          "request": "RobotNode通过事件/任务反馈提供运行与执行关联信息。",
+          "feedback": "System核对上下文并记录步骤进度与证据；日志到达不等于效果满足。",
+          "control": "该阶段只记录和关联，不清除本机剩余责任。"
+        },
+        {
+          "id": "teaching.verification.02",
+          "title": "查询能力结果与当前事实",
+          "explanation": "按正确版本查询execution_id，并取得该实例的有效事实。",
+          "object_ids": [
+            "impl.robot.capability-router",
+            "impl.system.robot-clients",
+            "impl.robot.local-task-runtime",
+            "impl.robot.ros-node",
+            "impl.system.context",
+            "impl.system.compiler",
+            "impl.system.verifier"
+          ],
+          "interface_ids": [
+            "impl.robot.get-execution",
+            "impl.context.robot-facts",
+            "impl.context.snapshot"
+          ],
+          "source_refs": [
+            "source.code.capability-endpoints",
+            "source.code.capability-versions",
+            "source.code.capability-router",
+            "source.code.wire-getexecution",
+            "source.code.wire-capabilityfeedbackv2",
+            "source.code.wire-capabilityresultv2",
+            "source.code.wire-capabilitycontextv2",
+            "source.code.wire-conditionevaluationv2",
+            "source.code.wire-stampv2",
+            "source.code.robot-context",
+            "source.code.context-client",
+            "source.code.context-model",
+            "source.code.wire-getrobotcontext",
+            "source.code.context-store",
+            "source.code.context-validity"
+          ],
+          "evidence_meaning": "核对任务/能力/实例/源时间，保留未返回、失效与UNKNOWN。",
+          "request": "按正确版本查询execution_id，并取得该实例的有效事实。",
+          "feedback": "核对任务/能力/实例/源时间，保留未返回、失效与UNKNOWN。",
+          "control": "不能借另一次执行、旧实例、仿真真值或接收时间补证。"
+        },
+        {
+          "id": "teaching.verification.03",
+          "title": "评价明确目标",
+          "explanation": "将required目标、已核对结果和有效事实交给TeamVerifier。",
+          "object_ids": [
+            "impl.system.verifier",
+            "impl.system.assignment-callbacks",
+            "impl.system.evidence",
+            "impl.system.team-runtime"
+          ],
+          "interface_ids": [
+            "impl.system.goal-verification"
+          ],
+          "source_refs": [
+            "source.code.execution-results",
+            "source.code.team-verifier",
+            "source.code.goal-predicates",
+            "source.code.assignment-callbacks",
+            "source.code.team-runtime"
+          ],
+          "evidence_meaning": "SATISFIED / UNSATISFIED / UNKNOWN及逐项目标判断；没有required目标不自动满足。",
+          "request": "将required目标、已核对结果和有效事实交给TeamVerifier。",
+          "feedback": "SATISFIED / UNSATISFIED / UNKNOWN及逐项目标判断；没有required目标不自动满足。",
+          "control": "运行验证不是外部独立验收，也不消除持物/停止/交接责任。"
+        },
+        {
+          "id": "teaching.verification.04",
+          "title": "把结论回到任务和页面",
+          "explanation": "读取mission图、状态、原因及显示来源。",
+          "object_ids": [
+            "impl.system.gateway",
+            "impl.web.gateway",
+            "impl.web.browser",
+            "impl.system.team-runtime",
+            "impl.system.context",
+            "impl.sim.display"
+          ],
+          "interface_ids": [
+            "impl.system.mission-http",
+            "impl.web.global-snapshot"
+          ],
+          "source_refs": [
+            "source.code.interaction-api",
+            "source.code.web-operator",
+            "source.code.web-client",
+            "source.code.web-system-client"
+          ],
+          "evidence_meaning": "呈现明确证据范围和剩余责任；归档不装成LIVE。",
+          "request": "读取mission图、状态、原因及显示来源。",
+          "feedback": "呈现明确证据范围和剩余责任；归档不装成LIVE。",
+          "control": "页面只读讲解，不产生机器人成功或新的执行授权。"
+        }
+      ]
+    }
+  ],
+  "proposal_fields": [
+    {
+      "name": "问题与影响",
+      "meaning": "描述谁在什么场景遇到什么问题。"
+    },
+    {
+      "name": "论文与当前实现依据",
+      "meaning": "引用同一快照的对象、接口、映射和截图来源。"
+    },
+    {
+      "name": "拟改职责与接口",
+      "meaning": "写清输入输出、上下游和兼容范围；未讨论时不形成方案结论。"
+    },
+    {
+      "name": "验证方法与成功条件",
+      "meaning": "区分源码检查、装配、运行及业务效果。"
+    },
+    {
+      "name": "讨论与状态",
+      "meaning": "记录讨论、决策、实施和验证证据；当前没有任何正式提案。"
+    }
+  ]
+}

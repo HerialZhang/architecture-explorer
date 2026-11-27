@@ -1,0 +1,27 @@
+{
+  "name": "agentic-architecture-explorer",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:content": "node scripts/prepare-content.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "test:journeys": "tsc -p tsconfig.tests.json && node --test tests/*.test.mjs",
+    "build": "npm run check:content && npm run prepare:content && tsc --noEmit && vite build",
+    "dev": "npm run prepare:content && vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.1",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "ajv": "8.20.0",
+    "elkjs": "0.12.1",
+    "marked": "18.3.0"
+  }
+}

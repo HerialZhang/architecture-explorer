@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "outDir": ".local/test-build",
+    "rootDir": "src/lib",
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/lib/route.ts",
+    "src/lib/learning.ts",
+    "src/lib/search.ts"
+  ]
+}

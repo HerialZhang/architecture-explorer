@@ -1,0 +1,348 @@
+{
+  "kind": "engineering_interpretation",
+  "snapshot_id": "snapshot.main-f49ff2d9d495.paper-v1",
+  "sections": [
+    {
+      "id": "paper-overview",
+      "title": "论文整体架构",
+      "parent": null,
+      "section": "paper",
+      "summary": "先认识S2、S1、S0各自负责什么，再进入其中一块看内部。事件、执行与验证反馈让任务可以持续推进。",
+      "input": "用户意图、任务环境和本体反馈",
+      "output": "任务级决定、能力执行与持续的效果判断",
+      "views": [
+        "view.paper.overview"
+      ],
+      "steps": []
+    },
+    {
+      "id": "paper-execution",
+      "title": "任务怎样执行、反馈与继续",
+      "parent": "section:paper-overview",
+      "section": "paper",
+      "summary": "这是跨功能层的过程阅读，不是新增的独立软件服务。把三条执行路径、契约、时间和中断放回完整任务循环理解。",
+      "input": "当前目标、观测、计划与可用能力",
+      "output": "执行结果、目标判断以及继续、修订或询问",
+      "views": [
+        "view.paper.execution-paths",
+        "view.paper.agentic-loop",
+        "view.paper.contracts",
+        "view.paper.feedback-loops"
+      ],
+      "steps": []
+    },
+    {
+      "id": "implementation-overview",
+      "title": "风行·天枢系统整体架构",
+      "parent": null,
+      "section": "implementation",
+      "summary": "先看并列的系统组成和它们之间的请求、执行与反馈。进入某一块后，再看内部模块和具体接口。",
+      "input": "人的目标与确认、机器人的状态和观测",
+      "output": "可跟踪的任务、设备执行结果、目标验证与展示",
+      "views": [
+        "view.impl.overview"
+      ],
+      "steps": []
+    },
+    {
+      "id": "web",
+      "title": "Web与用户入口",
+      "parent": "section:implementation-overview",
+      "section": "implementation",
+      "summary": "让人提出目标、检查计划与确认执行，并读取任务状态。设备控制由后续任务和执行链承担。",
+      "input": "文字目标、用户确认与状态查询",
+      "output": "提交到SystemApp的请求、计划和结果的页面显示",
+      "views": [],
+      "steps": []
+    },
+    {
+      "id": "system",
+      "title": "SystemApp：组织与跟踪任务",
+      "parent": "section:implementation-overview",
+      "section": "implementation",
+      "summary": "把目标变成计划提案，按固定版本编译，再分派给机器人并跟踪结果；能力目录和公共事实支持这些决定。",
+      "input": "用户目标、能力目录、公共事实与执行反馈",
+      "output": "单机任务委托、任务图状态、验证判断与进展",
+      "views": [
+        "view.impl.system"
+      ],
+      "steps": [
+        "生成计划提案，检查并固定编译版本。",
+        "按依赖和执行身份向RobotApp下发任务。",
+        "接收进度与终态，结合证据判断目标和剩余责任。"
+      ]
+    },
+    {
+      "id": "robot",
+      "title": "RobotApp：一台机器人怎样执行任务",
+      "parent": "section:implementation-overview",
+      "section": "implementation",
+      "summary": "通过公开入口接收任务；本地运行时推进步骤，能力路由进入已绑定的实现，再交给运控与本体执行链。",
+      "input": "单机任务或能力请求、本机状态与传感器输入",
+      "output": "受理与进度、执行结果、运动参考和剩余责任",
+      "views": [
+        "view.impl.robot"
+      ],
+      "steps": [
+        "RobotNode接收公开请求并校验身份与合同。",
+        "LocalTaskRuntime按依赖推进步骤。",
+        "CapabilityRouter进入已绑定并满足条件的能力实现。",
+        "能力结果与执行责任返回任务层和SystemApp。"
+      ]
+    },
+    {
+      "id": "robot-task",
+      "title": "一份任务怎样交接",
+      "parent": "section:robot",
+      "section": "implementation",
+      "summary": "Assignment是任务经过模块的过程；ExecuteAssignment是其中SystemApp向RobotApp委托任务的公开合同。",
+      "input": "已经编译的单机任务与执行身份",
+      "output": "任务进度、终态与系统后续验证",
+      "views": [
+        "view.impl.assignment-sample"
+      ],
+      "steps": []
+    },
+    {
+      "id": "capabilities",
+      "title": "领域能力：定位、导航、操作与感知",
+      "parent": "section:robot",
+      "section": "implementation",
+      "summary": "按任务需要选择具体能力。四类能力并列协作，不能将目录注册当作活动实现已经装配。",
+      "input": "具体目标、空间/传感器信息与本体执行合同",
+      "output": "带来源和质量的空间结果、执行状态与运动参考",
+      "views": [],
+      "steps": []
+    },
+    {
+      "id": "body",
+      "title": "运控与控制权交接",
+      "parent": "section:robot",
+      "section": "implementation",
+      "summary": "执行器承接能力提出的参考，本体网关处理控制权、准入与停止等交接条件。",
+      "input": "运动参考、执行身份、当前反馈和租约条件",
+      "output": "可准入的本体请求、停止/释放回执与剩余责任",
+      "views": [],
+      "steps": []
+    },
+    {
+      "id": "hal-sal",
+      "title": "HAL / SAL：连接具体本体",
+      "parent": "section:implementation-overview",
+      "section": "implementation",
+      "summary": "这是逻辑适配边界；相关本体实现源码位于RobotApp。G1、G2、M20共用上层请求，关节、传感器、标定、策略和驱动在这里适配。",
+      "input": "经准入的执行请求、本体配置和设备反馈",
+      "output": "具体本体的命令应用与带身份的原生状态",
+      "views": [
+        "view.impl.hal-sal"
+      ],
+      "steps": []
+    },
+    {
+      "id": "simulation",
+      "title": "设备、仿真与显示",
+      "parent": "section:implementation-overview",
+      "section": "implementation",
+      "summary": "共同世界推进物理状态，设备桥连接命令与测量，显示读取结果。物理真值、定位估计和渲染画面各有来源。",
+      "input": "绑定到共同世界的设备命令与会话配置",
+      "output": "原生测量、仿真时间/积分计数及显示工件",
+      "views": [],
+      "steps": []
+    },
+    {
+      "id": "feedback",
+      "title": "事实、证据与验证怎样协作",
+      "parent": "section:system",
+      "section": "implementation",
+      "summary": "这是跨模块反馈过程。当前事实、长期记录、运行验证和全局态势各承担不同责任。",
+      "input": "执行反馈、终态、目标条件和关联证据",
+      "output": "公共事实、可回查记录、目标判断与页面状态",
+      "views": [
+        "view.impl.feedback"
+      ],
+      "steps": []
+    },
+    {
+      "id": "deployment",
+      "title": "部署、隔离与退出",
+      "parent": "section:implementation-overview",
+      "section": "implementation",
+      "summary": "通过明确profile和会话组织进程生命周期；启动路径存在不等于P8当前正在运行。",
+      "input": "profile、角色、资源身份与隔离配置",
+      "output": "进程启动/状态/退出和清理记录",
+      "views": [
+        "view.impl.deployment"
+      ],
+      "steps": []
+    },
+    {
+      "id": "comparison",
+      "title": "论文与代码的对应总览",
+      "parent": "section:implementation-overview",
+      "section": "implementation",
+      "summary": "职责对应是横向比较，不是软件包含关系。先看代表图，再逐条查阅全部成员、证据与限制。",
+      "input": "固定论文职责与固定源码证据",
+      "output": "有范围的多对多关系与未覆盖部分",
+      "views": [
+        "view.comparison.overview"
+      ],
+      "steps": []
+    },
+    {
+      "id": "mapping-records",
+      "title": "完整46条对应记录",
+      "parent": "section:comparison",
+      "section": "implementation",
+      "summary": "每条比较职责、输入、输出、执行责任和验证责任，明确已覆盖、未覆盖与核对范围。",
+      "input": "论文概念或实现对象",
+      "output": "完整成员、关系强度和两侧来源",
+      "views": [],
+      "steps": []
+    },
+    {
+      "id": "interface-index",
+      "title": "完整接口查阅",
+      "parent": "section:implementation-overview",
+      "section": "implementation",
+      "summary": "这是查阅入口；学习时优先从所属模块进入。所有75个论文/代码接口引用同一份正式记录。",
+      "input": "概念、接口名或所属模块",
+      "output": "唯一接口说明与结构归属",
+      "views": [],
+      "steps": []
+    },
+    {
+      "id": "optimization",
+      "title": "架构优化",
+      "parent": null,
+      "section": "optimization",
+      "summary": "这里留给后续讨论，当前正式提案为0。",
+      "input": "后续明确的问题与证据",
+      "output": "当前没有正式提案",
+      "views": [],
+      "steps": []
+    }
+  ],
+  "object_parents": {
+    "paper.s2": "section:paper-overview",
+    "paper.s1": "section:paper-overview",
+    "paper.s0": "section:paper-overview",
+    "paper.event-monitor": "section:paper-overview",
+    "paper.s2.foundation-model": "object:paper.s2",
+    "paper.s2.harness": "object:paper.s2",
+    "paper.s2.context": "object:paper.s2.harness",
+    "paper.s2.tool-interface": "object:paper.s2.harness",
+    "paper.s2.planner": "object:paper.s2.harness",
+    "paper.s2.memory": "object:paper.s2.harness",
+    "paper.s2.verifier": "object:paper.s2.harness",
+    "paper.s1.generated-program": "object:paper.s1",
+    "paper.external-tool": "section:paper-execution",
+    "paper.evaluation": "section:paper-overview",
+    "paper.evaluation.independent-checker": "object:paper.evaluation",
+    "paper.evolution": "section:paper-overview",
+    "paper.artifact.next-version": "object:paper.evolution",
+    "paper.actor.user": "section:paper-overview",
+    "paper.actor.body": "section:paper-overview",
+    "paper.actor.world": "section:paper-overview",
+    "impl.web.browser": "section:web",
+    "impl.web.gateway": "section:web",
+    "impl.actor.user": "section:web",
+    "impl.system.robot-clients": "object:impl.system.team-runtime",
+    "impl.system.assignment-callbacks": "object:impl.system.team-runtime",
+    "impl.robot.spatial": "section:capabilities",
+    "impl.robot.navigation": "section:capabilities",
+    "impl.robot.manipulation": "section:capabilities",
+    "impl.robot.perception": "section:capabilities",
+    "impl.robot.motion": "section:body",
+    "impl.robot.executor": "section:body",
+    "impl.robot.body-gateway": "section:body",
+    "impl.robot.backend": "section:hal-sal",
+    "impl.native.lightning": "object:impl.robot.spatial",
+    "impl.sim.bridge": "section:simulation",
+    "impl.sim.world": "section:simulation",
+    "impl.sim.display": "section:simulation",
+    "impl.deployment.session": "section:deployment",
+    "impl.system.team-runtime": "section:system",
+    "impl.robot.ros-node": "section:robot",
+    "impl.robot.local-task-runtime": "section:robot",
+    "impl.robot.capability-router": "section:robot",
+    "paper.loop.interpret": "section:paper-execution",
+    "paper.loop.decide": "section:paper-execution",
+    "paper.loop.invoke": "section:paper-execution",
+    "paper.loop.execute": "section:paper-execution",
+    "paper.loop.verify": "section:paper-execution",
+    "paper.loop.continue": "section:paper-execution",
+    "paper.contract.observation": "section:paper-execution",
+    "paper.contract.capability": "section:paper-execution",
+    "paper.contract.invocation": "section:paper-execution",
+    "paper.contract.evidence": "section:paper-execution",
+    "paper.lifecycle.propose": "section:paper-execution",
+    "paper.lifecycle.admit": "section:paper-execution",
+    "paper.lifecycle.dispatch": "section:paper-execution",
+    "paper.lifecycle.execute": "section:paper-execution",
+    "paper.lifecycle.confirm": "section:paper-execution",
+    "paper.lifecycle.verify": "section:paper-execution",
+    "paper.lifecycle.commit": "section:paper-execution",
+    "paper.outcome.rejected": "section:paper-execution",
+    "paper.outcome.failed": "section:paper-execution",
+    "paper.outcome.canceled": "section:paper-execution",
+    "paper.outcome.unknown": "section:paper-execution",
+    "paper.cancel.requested": "section:paper-execution",
+    "paper.cancel.accepted": "section:paper-execution",
+    "paper.cancel.completed": "section:paper-execution",
+    "impl.system.gateway": "section:system",
+    "impl.system.planner": "section:system",
+    "impl.system.compiler": "section:system",
+    "impl.system.registry": "section:system",
+    "impl.system.context": "section:system",
+    "impl.system.verifier": "section:system",
+    "impl.system.evidence": "section:system",
+    "impl.robot.sensors": "section:robot",
+    "impl.robot.coordination": "section:robot",
+    "impl.robot.capability-client": "section:robot"
+  },
+  "chapter_parents": {
+    "chapter.paper.01-motivation": "section:paper-overview",
+    "chapter.paper.02-roles": "section:paper-overview",
+    "chapter.paper.03-harness": "object:paper.s2.harness",
+    "chapter.paper.04-execution-paths": "section:paper-execution",
+    "chapter.paper.05-agentic-loop": "section:paper-execution",
+    "chapter.paper.06-contracts": "section:paper-execution",
+    "chapter.paper.07-time-and-loops": "section:paper-execution",
+    "chapter.paper.08-interruption-and-state": "section:paper-execution",
+    "chapter.paper.09-evaluation": "object:paper.evaluation",
+    "chapter.paper.10-roadmap": "object:paper.evolution",
+    "chapter.impl.01-web": "section:web",
+    "chapter.impl.02-system": "section:system",
+    "chapter.impl.03-registry-context": "section:system",
+    "chapter.impl.04-robot": "section:robot",
+    "chapter.impl.05-localization": "object:impl.robot.spatial",
+    "chapter.impl.06-navigation": "object:impl.robot.navigation",
+    "chapter.impl.07-manipulation": "object:impl.robot.manipulation",
+    "chapter.impl.08-motion": "section:body",
+    "chapter.impl.09-hal-sal": "section:hal-sal",
+    "chapter.impl.10-simulation": "section:simulation",
+    "chapter.impl.11-results": "section:feedback",
+    "chapter.impl.12-deployment": "section:deployment"
+  },
+  "view_parents": {
+    "view.paper.tool-interface-sample": "object:paper.s2.tool-interface",
+    "view.impl.assignment-sample": "section:robot-task",
+    "view.comparison.tool-assignment-sample": "section:comparison",
+    "view.paper.overview": "section:paper-overview",
+    "view.paper.harness": "object:paper.s2.harness",
+    "view.paper.execution-paths": "section:paper-execution",
+    "view.paper.agentic-loop": "section:paper-execution",
+    "view.paper.contracts": "section:paper-execution",
+    "view.paper.feedback-loops": "section:paper-execution",
+    "view.impl.overview": "section:implementation-overview",
+    "view.impl.system": "section:system",
+    "view.impl.robot": "section:robot",
+    "view.impl.localization": "object:impl.robot.spatial",
+    "view.impl.navigation": "object:impl.robot.navigation",
+    "view.impl.operation": "object:impl.robot.manipulation",
+    "view.impl.hal-sal": "section:hal-sal",
+    "view.impl.feedback": "section:feedback",
+    "view.impl.deployment": "section:deployment",
+    "view.comparison.overview": "section:comparison"
+  }
+}

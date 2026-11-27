@@ -1,0 +1,211 @@
+{
+  "kind": "engineering_interpretation",
+  "width": 1100,
+  "height": 900,
+  "nodes": [
+    {
+      "id": "section:web",
+      "title": "Web 用户入口",
+      "subtitle": "提出目标、检查计划、查看结果",
+      "input": "人的目标与确认",
+      "output": "规划请求与状态展示",
+      "x": 40,
+      "y": 40,
+      "width": 300,
+      "height": 180
+    },
+    {
+      "id": "section:system",
+      "title": "SystemApp",
+      "subtitle": "多机任务的组织与跟踪",
+      "input": "目标、事实与能力目录",
+      "output": "任务委托、进展与验证",
+      "x": 700,
+      "y": 40,
+      "width": 340,
+      "height": 180
+    },
+    {
+      "id": "section:robot",
+      "title": "RobotApp × 每台机器人",
+      "subtitle": "单机任务、能力与执行交接",
+      "input": "任务、目标与本机状态",
+      "output": "执行请求、进度与结果",
+      "x": 700,
+      "y": 360,
+      "width": 340,
+      "height": 180
+    },
+    {
+      "id": "section:hal-sal",
+      "title": "HAL / SAL 本体适配",
+      "subtitle": "按本体连接驱动与设备",
+      "input": "经准入的命令和配置",
+      "output": "命令应用与原生状态",
+      "x": 40,
+      "y": 360,
+      "width": 300,
+      "height": 180
+    },
+    {
+      "id": "section:simulation",
+      "title": "设备与仿真",
+      "subtitle": "物理状态、测量与显示",
+      "input": "设备命令与会话配置",
+      "output": "原生测量及仿真计数",
+      "x": 40,
+      "y": 680,
+      "width": 300,
+      "height": 180
+    },
+    {
+      "id": "section:deployment",
+      "title": "部署与会话",
+      "subtitle": "贯穿以上各部分的生命周期",
+      "input": "profile、角色与资源",
+      "output": "启动、状态和退出记录",
+      "x": 700,
+      "y": 680,
+      "width": 340,
+      "height": 180
+    }
+  ],
+  "edges": [
+    {
+      "id": "intent",
+      "label": "目标 / 确认",
+      "points": [
+        {
+          "x": 340,
+          "y": 105
+        },
+        {
+          "x": 700,
+          "y": 105
+        }
+      ],
+      "labelX": 520,
+      "labelY": 85,
+      "detail_edge": "edge.impl.overview.01"
+    },
+    {
+      "id": "display",
+      "label": "计划 / 任务状态",
+      "points": [
+        {
+          "x": 700,
+          "y": 175
+        },
+        {
+          "x": 340,
+          "y": 175
+        }
+      ],
+      "labelX": 520,
+      "labelY": 200,
+      "detail_edge": "edge.impl.overview.15"
+    },
+    {
+      "id": "assignment",
+      "label": "任务委托",
+      "points": [
+        {
+          "x": 820,
+          "y": 220
+        },
+        {
+          "x": 820,
+          "y": 360
+        }
+      ],
+      "labelX": 775,
+      "labelY": 290,
+      "detail_edge": "edge.impl.overview.06"
+    },
+    {
+      "id": "result",
+      "label": "进度 / 结果",
+      "points": [
+        {
+          "x": 980,
+          "y": 360
+        },
+        {
+          "x": 980,
+          "y": 220
+        }
+      ],
+      "labelX": 1030,
+      "labelY": 290,
+      "detail_edge": "edge.impl.result"
+    },
+    {
+      "id": "command",
+      "label": "本体执行请求",
+      "points": [
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 340,
+          "y": 420
+        }
+      ],
+      "labelX": 520,
+      "labelY": 400,
+      "detail_edge": "edge.impl.overview.11"
+    },
+    {
+      "id": "feedback",
+      "label": "原生状态 / 回执",
+      "points": [
+        {
+          "x": 340,
+          "y": 490
+        },
+        {
+          "x": 700,
+          "y": 490
+        }
+      ],
+      "labelX": 520,
+      "labelY": 515,
+      "detail_edge": "edge.impl.hal-sal.04"
+    },
+    {
+      "id": "apply",
+      "label": "设备命令",
+      "points": [
+        {
+          "x": 140,
+          "y": 540
+        },
+        {
+          "x": 140,
+          "y": 680
+        }
+      ],
+      "labelX": 90,
+      "labelY": 615,
+      "detail_edge": "edge.impl.hal-sal.03"
+    },
+    {
+      "id": "measure",
+      "label": "测量反馈",
+      "points": [
+        {
+          "x": 270,
+          "y": 680
+        },
+        {
+          "x": 270,
+          "y": 540
+        }
+      ],
+      "labelX": 315,
+      "labelY": 615,
+      "detail_edge": "edge.impl.hal-sal.07"
+    }
+  ]
+}

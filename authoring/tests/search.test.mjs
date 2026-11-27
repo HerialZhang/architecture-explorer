@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+const snapshot='snapshot.main-f49ff2d9d495.paper-v1';
+const docs=[{id:'a',kind:'module',ref:'a',snapshot_id:snapshot,title:'定位结果进入公共上下文',location:'风行·天枢 / 空间',text:'Lightning SpatialRuntime 定位质量',aliases:[]},{id:'b',kind:'interface',ref:'b',snapshot_id:snapshot,title:'ExecuteAssignment',location:'RobotApp',text:'单机任务',aliases:[]},{id:'c',kind:'module',ref:'c',snapshot_id:'other',title:'Lightning',location:'旧版',text:'定位',aliases:[]}];
+test('中文、英文模块及接口可匹配，结果不混入其他快照',async()=>{const {searchDocuments}=await import('../.local/test-build/search.js');assert.deepEqual(searchDocuments(docs,'Lightning 定位',snapshot).map(x=>x.id),['a']);assert.deepEqual(searchDocuments(docs,'SpatialRuntime',snapshot).map(x=>x.id),['a']);assert.deepEqual(searchDocuments(docs,'execute assignment',snapshot).map(x=>x.id),['b']);});
+test('空查询与不存在的概念不给出替代结果',async()=>{const {searchDocuments}=await import('../.local/test-build/search.js');assert.deepEqual(searchDocuments(docs,' ',snapshot),[]);assert.deepEqual(searchDocuments(docs,'不存在的能力XYZ',snapshot),[]);});

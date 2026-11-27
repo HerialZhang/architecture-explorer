@@ -1,0 +1,1038 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:architecture-explorer:content:v1",
+  "title": "Architecture learning content catalog version 1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/module"
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/interface"
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mapping"
+      }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/view"
+      }
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/flow"
+      }
+    },
+    "verifications": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/verification"
+      }
+    },
+    "optimization_proposals": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/chapter"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "sources",
+    "modules",
+    "interfaces",
+    "mappings",
+    "views",
+    "flows",
+    "verifications",
+    "optimization_proposals"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "field": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "meaning": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "meaning"
+      ],
+      "additionalProperties": false
+    },
+    "wire_type": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "source_ref",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "kind": {
+          "enum": [
+            "paper",
+            "code"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "line_range": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "anchor": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "capture_path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "git_blob_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "version",
+        "url",
+        "path",
+        "line_range",
+        "anchor",
+        "symbol",
+        "capture_path",
+        "sha256",
+        "git_blob_sha"
+      ],
+      "additionalProperties": false
+    },
+    "module": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "section": {
+          "enum": [
+            "paper",
+            "implementation"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "responsibilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "review_status": {
+          "enum": [
+            "source_reviewed",
+            "planned"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "object_kind": {
+          "enum": [
+            "module",
+            "functional_role",
+            "external_actor",
+            "artifact",
+            "process"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "section",
+        "title",
+        "summary",
+        "responsibilities",
+        "review_status",
+        "source_refs"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "endpoint_templates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "request_fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "feedback_fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "result_fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "wire_types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wire_type"
+          }
+        },
+        "request_semantics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "result_semantics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "lifecycle": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "failure_semantics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "units_and_frames": {
+          "type": "string"
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "protocol",
+        "version",
+        "endpoint_templates",
+        "request_fields",
+        "feedback_fields",
+        "result_fields",
+        "wire_types",
+        "request_semantics",
+        "result_semantics",
+        "preconditions",
+        "lifecycle",
+        "failure_semantics",
+        "units_and_frames",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "implementation_status": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "enum": [
+            "present",
+            "not_applicable",
+            "not_reviewed"
+          ]
+        },
+        "assembly": {
+          "enum": [
+            "not_reviewed",
+            "not_applicable",
+            "source_configuration_reviewed"
+          ]
+        },
+        "runtime": {
+          "enum": [
+            "not_run",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "assembly",
+        "runtime"
+      ],
+      "additionalProperties": false
+    },
+    "interface": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "section": {
+          "enum": [
+            "paper",
+            "implementation"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "owner_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "kind": {
+          "enum": [
+            "conceptual",
+            "ros_action",
+            "ros_service",
+            "ros_topic",
+            "http_json",
+            "python_api",
+            "process"
+          ]
+        },
+        "upstream_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "downstream_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "review_status": {
+          "enum": [
+            "source_reviewed",
+            "planned"
+          ]
+        },
+        "contract": {
+          "$ref": "#/$defs/contract"
+        },
+        "implementation_status": {
+          "$ref": "#/$defs/implementation_status"
+        },
+        "verification_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "section",
+        "title",
+        "summary",
+        "owner_id",
+        "kind",
+        "upstream_ids",
+        "downstream_ids",
+        "source_refs",
+        "review_status",
+        "contract",
+        "implementation_status",
+        "verification_refs"
+      ],
+      "additionalProperties": false
+    },
+    "mapping": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "from_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "to_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "relation": {
+          "enum": [
+            "responsibility_correspondence",
+            "partial_correspondence",
+            "no_correspondence_in_reviewed_scope",
+            "not_reviewed"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "covered": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "not_covered": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "reviewed_scope": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "title": {
+          "type": "string"
+        },
+        "comparison": {
+          "$ref": "#/$defs/mapping_comparison"
+        }
+      },
+      "required": [
+        "id",
+        "from_ids",
+        "to_ids",
+        "relation",
+        "rationale",
+        "covered",
+        "not_covered",
+        "reviewed_scope",
+        "source_refs"
+      ],
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "from_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "to_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "interface_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mapping_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "relation": {
+          "enum": [
+            "request",
+            "feedback",
+            "call",
+            "data",
+            "control",
+            "conceptual_correspondence"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "from_id",
+        "to_id",
+        "interface_id",
+        "mapping_id",
+        "relation",
+        "label",
+        "source_refs"
+      ],
+      "additionalProperties": false
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "member_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "member_ids"
+      ],
+      "additionalProperties": false
+    },
+    "view": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "section": {
+          "enum": [
+            "paper",
+            "implementation",
+            "comparison"
+          ]
+        },
+        "level": {
+          "enum": [
+            "overview",
+            "local",
+            "comparison"
+          ]
+        },
+        "scope_note": {
+          "type": "string"
+        },
+        "object_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "section",
+        "level",
+        "scope_note",
+        "object_ids",
+        "groups",
+        "edges"
+      ],
+      "additionalProperties": false
+    },
+    "flow_step": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "object_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "interface_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "evidence_meaning": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "explanation",
+        "object_ids",
+        "interface_ids",
+        "source_refs",
+        "evidence_meaning"
+      ],
+      "additionalProperties": false
+    },
+    "flow": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "section": {
+          "enum": [
+            "paper",
+            "implementation"
+          ]
+        },
+        "mode": {
+          "const": "teaching_source_trace"
+        },
+        "runtime_executed": {
+          "const": false
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/flow_step"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "section",
+        "mode",
+        "runtime_executed",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "scope": {
+          "enum": [
+            "paper_reading",
+            "source_trace",
+            "robot_runtime"
+          ]
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed",
+            "not_run",
+            "not_reviewed"
+          ]
+        },
+        "claim": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "scope",
+        "status",
+        "claim",
+        "source_refs",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "chapter": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "coverage_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "object_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "interface_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "view_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        },
+        "review_status": {
+          "enum": [
+            "source_reviewed",
+            "planned"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "path",
+        "coverage_id",
+        "object_ids",
+        "interface_ids",
+        "view_ids",
+        "claim_ids",
+        "source_refs",
+        "review_status"
+      ],
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "kind": {
+          "enum": [
+            "author_position",
+            "engineering_interpretation",
+            "teaching_example",
+            "code_observation"
+          ]
+        },
+        "chapter_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        },
+        "article_path": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "chapter_id",
+        "article_path",
+        "heading",
+        "source_refs"
+      ],
+      "additionalProperties": false
+    },
+    "comparison_pair": {
+      "type": "object",
+      "properties": {
+        "paper": {
+          "type": "string"
+        },
+        "implementation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paper",
+        "implementation"
+      ],
+      "additionalProperties": false
+    },
+    "mapping_comparison": {
+      "type": "object",
+      "properties": {
+        "responsibility": {
+          "$ref": "#/$defs/comparison_pair"
+        },
+        "inputs": {
+          "$ref": "#/$defs/comparison_pair"
+        },
+        "outputs": {
+          "$ref": "#/$defs/comparison_pair"
+        },
+        "execution": {
+          "$ref": "#/$defs/comparison_pair"
+        },
+        "verification": {
+          "$ref": "#/$defs/comparison_pair"
+        },
+        "evidence_scope": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "responsibility",
+        "inputs",
+        "outputs",
+        "execution",
+        "verification",
+        "evidence_scope"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

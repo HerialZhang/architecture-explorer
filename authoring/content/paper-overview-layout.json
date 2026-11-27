@@ -1,0 +1,126 @@
+{
+  "kind": "engineering_interpretation",
+  "width": 1100,
+  "height": 390,
+  "nodes": [
+    {
+      "id": "object:paper.s2",
+      "title": "S2 · 决定接下来做什么",
+      "subtitle": "基础模型与Harness共同组织任务",
+      "input": "意图、上下文与执行反馈",
+      "output": "下一步决定与能力选择",
+      "x": 20,
+      "y": 80,
+      "width": 300,
+      "height": 205
+    },
+    {
+      "id": "object:paper.s1",
+      "title": "S1 · 执行具体能力",
+      "subtitle": "技能、模块及可执行程序",
+      "input": "明确目标与合同内参数",
+      "output": "状态、观测与本体目标",
+      "x": 400,
+      "y": 80,
+      "width": 300,
+      "height": 205
+    },
+    {
+      "id": "object:paper.s0",
+      "title": "S0 · 本地连续控制",
+      "subtitle": "本体接口与本地反馈循环",
+      "input": "允许的控制目标与反馈",
+      "output": "控制输出与本体状态",
+      "x": 780,
+      "y": 80,
+      "width": 300,
+      "height": 205
+    }
+  ],
+  "edges": [
+    {
+      "id": "skill",
+      "label": "能力委托",
+      "points": [
+        {
+          "x": 320,
+          "y": 145
+        },
+        {
+          "x": 400,
+          "y": 145
+        }
+      ],
+      "labelX": 360,
+      "labelY": 127,
+      "detail_edge": "edge.paper.overview.skill"
+    },
+    {
+      "id": "target",
+      "label": "控制目标",
+      "points": [
+        {
+          "x": 700,
+          "y": 145
+        },
+        {
+          "x": 780,
+          "y": 145
+        }
+      ],
+      "labelX": 740,
+      "labelY": 127,
+      "detail_edge": "edge.paper.overview.control"
+    },
+    {
+      "id": "allowed-direct",
+      "label": "允许的直接S0调用",
+      "points": [
+        {
+          "x": 170,
+          "y": 80
+        },
+        {
+          "x": 170,
+          "y": 30
+        },
+        {
+          "x": 930,
+          "y": 30
+        },
+        {
+          "x": 930,
+          "y": 80
+        }
+      ],
+      "labelX": 550,
+      "labelY": 52,
+      "detail_edge": "edge.paper.overview.direct"
+    },
+    {
+      "id": "return",
+      "label": "执行状态与证据，经Harness进入后续决定",
+      "points": [
+        {
+          "x": 930,
+          "y": 285
+        },
+        {
+          "x": 930,
+          "y": 340
+        },
+        {
+          "x": 170,
+          "y": 340
+        },
+        {
+          "x": 170,
+          "y": 285
+        }
+      ],
+      "labelX": 550,
+      "labelY": 370,
+      "detail_edge": "edge.paper.overview.skill-result"
+    }
+  ]
+}

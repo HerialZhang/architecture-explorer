@@ -1,0 +1,547 @@
+{
+  "kind": "presentation_geometry",
+  "source_commit": "de811415a4e6fe5cdcd926ad5fda5ede95ad2ce8",
+  "diagramLayouts": {
+    "view.paper.overview": {
+      "height": 910,
+      "positions": {
+        "paper.actor.user": [
+          31,
+          1,
+          19,
+          8
+        ],
+        "paper.s2.foundation-model": [
+          31,
+          16,
+          19,
+          9
+        ],
+        "paper.s2.context": [
+          8,
+          31,
+          19,
+          10
+        ],
+        "paper.s2.tool-interface": [
+          31,
+          31,
+          19,
+          10
+        ],
+        "paper.s2.planner": [
+          54,
+          31,
+          18,
+          10
+        ],
+        "paper.s2.memory": [
+          8,
+          50,
+          19,
+          10
+        ],
+        "paper.s2.verifier": [
+          54,
+          50,
+          18,
+          10
+        ],
+        "paper.s1": [
+          31,
+          70,
+          19,
+          9
+        ],
+        "paper.s0": [
+          54,
+          70,
+          18,
+          9
+        ],
+        "paper.actor.body": [
+          54,
+          85,
+          18,
+          9
+        ],
+        "paper.actor.world": [
+          77,
+          85,
+          20,
+          9
+        ],
+        "paper.event-monitor": [
+          78,
+          37,
+          19,
+          13
+        ]
+      },
+      "groups": [
+        {
+          "id": "paper.s2",
+          "title": "S2 · 基础模型 + Harness",
+          "box": [
+            4,
+            13,
+            71,
+            52
+          ]
+        },
+        {
+          "id": "paper.s2.harness",
+          "title": "Embodied Harness · 五项职责",
+          "box": [
+            6,
+            27,
+            67,
+            35
+          ],
+          "kind": "harness"
+        }
+      ]
+    },
+    "view.paper.harness": {
+      "height": 650,
+      "positions": {
+        "paper.actor.user": [
+          3,
+          2,
+          20,
+          12
+        ],
+        "paper.actor.world": [
+          27,
+          2,
+          20,
+          12
+        ],
+        "paper.actor.body": [
+          51,
+          2,
+          20,
+          12
+        ],
+        "paper.s2.context": [
+          3,
+          34,
+          20,
+          14
+        ],
+        "paper.s2.foundation-model": [
+          29,
+          34,
+          20,
+          14
+        ],
+        "paper.s2.tool-interface": [
+          55,
+          34,
+          20,
+          14
+        ],
+        "paper.s1": [
+          80,
+          34,
+          18,
+          14
+        ],
+        "paper.s2.memory": [
+          3,
+          70,
+          20,
+          14
+        ],
+        "paper.s2.planner": [
+          29,
+          70,
+          20,
+          14
+        ],
+        "paper.s2.verifier": [
+          55,
+          70,
+          20,
+          14
+        ],
+        "paper.s0": [
+          80,
+          75,
+          18,
+          14
+        ]
+      },
+      "groups": []
+    },
+    "view.impl.overview": {
+      "height": 820,
+      "positions": {
+        "impl.web.browser": [
+          5,
+          2,
+          18,
+          8
+        ],
+        "impl.web.gateway": [
+          30,
+          2,
+          18,
+          8
+        ],
+        "impl.system.gateway": [
+          5,
+          25,
+          18,
+          9
+        ],
+        "impl.system.planner": [
+          30,
+          25,
+          18,
+          9
+        ],
+        "impl.system.compiler": [
+          55,
+          25,
+          18,
+          9
+        ],
+        "impl.system.team-runtime": [
+          80,
+          25,
+          18,
+          9
+        ],
+        "impl.robot.ros-node": [
+          80,
+          50,
+          18,
+          10
+        ],
+        "impl.robot.local-task-runtime": [
+          55,
+          50,
+          18,
+          10
+        ],
+        "impl.robot.capability-router": [
+          30,
+          50,
+          18,
+          10
+        ],
+        "impl.robot.navigation": [
+          5,
+          50,
+          18,
+          10
+        ],
+        "impl.robot.executor": [
+          5,
+          83,
+          18,
+          10
+        ],
+        "impl.robot.backend": [
+          30,
+          83,
+          18,
+          10
+        ],
+        "impl.sim.bridge": [
+          55,
+          83,
+          18,
+          10
+        ],
+        "impl.sim.world": [
+          80,
+          83,
+          18,
+          10
+        ]
+      },
+      "groups": [
+        {
+          "title": "SystemApp",
+          "box": [
+            2,
+            18,
+            96,
+            21
+          ]
+        },
+        {
+          "title": "RobotApp",
+          "box": [
+            2,
+            44,
+            96,
+            25
+          ]
+        },
+        {
+          "title": "HAL / SAL · 仿真",
+          "box": [
+            2,
+            75,
+            96,
+            23
+          ]
+        }
+      ]
+    },
+    "view.impl.assignment-sample": {
+      "height": 470,
+      "positions": {
+        "impl.system.team-runtime": [
+          4,
+          20,
+          25,
+          18
+        ],
+        "impl.system.robot-clients": [
+          37.5,
+          20,
+          25,
+          18
+        ],
+        "impl.system.assignment-callbacks": [
+          71,
+          20,
+          25,
+          18
+        ],
+        "impl.robot.ros-node": [
+          37.5,
+          65,
+          25,
+          18
+        ],
+        "impl.robot.local-task-runtime": [
+          4,
+          65,
+          25,
+          18
+        ],
+        "impl.robot.capability-router": [
+          71,
+          65,
+          25,
+          18
+        ]
+      },
+      "groups": [
+        {
+          "title": "SystemApp",
+          "box": [
+            1,
+            6,
+            98,
+            40
+          ]
+        },
+        {
+          "title": "RobotApp · 本地任务与能力路由",
+          "box": [
+            1,
+            55,
+            98,
+            41
+          ]
+        }
+      ]
+    },
+    "view.impl.system": {
+      "positions": {
+        "impl.system.gateway": [
+          5,
+          5,
+          32,
+          12
+        ],
+        "impl.system.planner": [
+          63,
+          5,
+          32,
+          12
+        ],
+        "impl.system.compiler": [
+          63,
+          29,
+          32,
+          14
+        ],
+        "impl.system.context": [
+          5,
+          29,
+          32,
+          14
+        ],
+        "impl.system.registry": [
+          5,
+          55,
+          32,
+          14
+        ],
+        "impl.system.team-runtime": [
+          63,
+          55,
+          32,
+          14
+        ],
+        "impl.system.robot-clients": [
+          63,
+          81,
+          32,
+          12
+        ],
+        "impl.robot.ros-node": [
+          5,
+          81,
+          32,
+          12
+        ]
+      },
+      "groups": []
+    },
+    "view.impl.robot": {
+      "positions": {
+        "impl.system.robot-clients": [
+          5,
+          4,
+          25,
+          12
+        ],
+        "impl.robot.ros-node": [
+          65,
+          4,
+          30,
+          12
+        ],
+        "impl.robot.local-task-runtime": [
+          65,
+          29,
+          30,
+          12
+        ],
+        "impl.robot.capability-router": [
+          65,
+          54,
+          30,
+          12
+        ],
+        "impl.robot.capability-client": [
+          5,
+          54,
+          25,
+          12
+        ],
+        "impl.robot.spatial": [
+          5,
+          81,
+          19,
+          12
+        ],
+        "impl.robot.navigation": [
+          29,
+          81,
+          19,
+          12
+        ],
+        "impl.robot.manipulation": [
+          53,
+          81,
+          19,
+          12
+        ],
+        "impl.robot.coordination": [
+          77,
+          81,
+          19,
+          12
+        ]
+      },
+      "groups": []
+    }
+  },
+  "straightRoutes": {
+    "edge.paper.overview.intent": "M405 90 L285 90 L285 360 L270 360",
+    "edge.paper.overview.observation": "M870 940 L870 980 L20 980 L20 360 L80 360",
+    "edge.paper.overview.context": "M175 310 L175 275 L385 275 L385 250",
+    "edge.paper.overview.decision": "M500 205 L630 205 L630 310",
+    "edge.paper.overview.call": "M425 250 L425 310",
+    "edge.paper.overview.skill": "M405 410 L405 700",
+    "edge.paper.overview.direct": "M500 360 L515 360 L515 815 L680 815 L680 790",
+    "edge.paper.overview.control": "M500 745 L540 745",
+    "edge.paper.overview.body": "M630 790 L630 850",
+    "edge.paper.overview.effect": "M720 895 L770 895",
+    "edge.paper.overview.body-state": "M600 850 L600 790",
+    "edge.paper.overview.state-up": "M540 770 L520 770 L520 655 L40 655 L40 380 L80 380",
+    "edge.paper.overview.skill-result": "M450 700 L450 675 L745 675 L745 550 L720 550",
+    "edge.paper.overview.evidence": "M175 410 L175 450 L630 450 L630 500",
+    "edge.paper.overview.verdict": "M720 575 L755 575 L755 185 L500 185",
+    "edge.paper.overview.plan": "M660 410 L660 475 L285 475 L285 390 L270 390",
+    "edge.paper.overview.remember": "M155 410 L155 500",
+    "edge.paper.overview.recall": "M195 500 L195 410",
+    "edge.paper.overview.monitor-user": "M500 50 L875 50 L875 370",
+    "edge.paper.overview.monitor-body": "M660 940 L660 960 L990 960 L990 520 L875 520 L875 500",
+    "edge.paper.overview.monitor-world": "M900 850 L900 500",
+    "edge.paper.overview.interrupt": "M780 400 L750 400",
+    "edge.paper.overview.timely-response": "M840 500 L840 660 L680 660 L680 700",
+    "edge.paper.harness.user": "M130 140 L130 340",
+    "edge.paper.harness.world": "M370 140 L370 220 L170 220 L170 340",
+    "edge.paper.harness.body": "M610 140 L610 260 L180 260 L180 340",
+    "edge.paper.harness.model": "M230 410 L290 410",
+    "edge.paper.harness.proposal": "M390 480 L390 700",
+    "edge.paper.harness.dispatch": "M490 410 L550 410",
+    "edge.paper.harness.skill": "M750 410 L800 410",
+    "edge.paper.harness.permitted": "M650 480 L650 550 L860 550 L860 750",
+    "edge.paper.harness.feedback": "M920 480 L920 590 L650 590 L650 700",
+    "edge.paper.harness.judge": "M160 480 L160 635 L600 635 L600 700",
+    "edge.paper.harness.adapt": "M550 770 L490 770",
+    "edge.paper.harness.plan-state": "M290 770 L250 770 L250 450 L230 450",
+    "edge.paper.harness.store": "M130 480 L130 700",
+    "edge.paper.harness.retrieve": "M90 700 L90 480",
+    "edge.impl.overview.01": "M230 60 L300 60",
+    "edge.impl.overview.02": "M390 100 L390 145 L140 145 L140 250",
+    "edge.impl.overview.03": "M230 295 L300 295",
+    "edge.impl.overview.04": "M480 295 L550 295",
+    "edge.impl.overview.05": "M730 295 L800 295",
+    "edge.impl.overview.06": "M890 340 L890 500",
+    "edge.impl.overview.07": "M800 550 L730 550",
+    "edge.impl.overview.08": "M550 550 L480 550",
+    "edge.impl.overview.09": "M300 550 L230 550",
+    "edge.impl.overview.10": "M140 600 L140 715 L270 715 L270 800 L140 800 L140 830",
+    "edge.impl.overview.11": "M230 875 L300 875",
+    "edge.impl.overview.12": "M480 875 L550 875",
+    "edge.impl.overview.13": "M730 875 L800 875",
+    "edge.impl.overview.14": "M890 930 L890 970 L640 970 L640 930",
+    "edge.impl.overview.15": "M890 250 L890 140 L140 140 L140 100",
+    "edge.impl.assign": "M290 290 L375 290",
+    "edge.impl.action": "M500 380 L500 650",
+    "edge.impl.submit": "M375 740 L290 740",
+    "edge.impl.capability": "M165 830 L165 900 L835 900 L835 830",
+    "edge.impl.result": "M580 650 L580 510 L835 510 L835 380",
+    "edge.impl.record": "M835 200 L835 100 L165 100 L165 200",
+    "edge.impl.system.01": "M370 110 L630 110",
+    "edge.impl.system.02": "M790 170 L790 290",
+    "edge.impl.system.03": "M630 350 L370 350",
+    "edge.impl.system.04": "M630 410 L500 410 L500 620 L370 620",
+    "edge.impl.system.05": "M790 430 L790 550",
+    "edge.impl.system.06": "M790 690 L790 810",
+    "edge.impl.system.07": "M630 870 L370 870",
+    "edge.impl.system.08": "M210 810 L210 690",
+    "edge.impl.robot.01": "M300 80 L650 80",
+    "edge.impl.robot.02": "M800 160 L800 290",
+    "edge.impl.robot.03": "M780 410 L780 540",
+    "edge.impl.robot.04": "M300 600 L650 600",
+    "edge.impl.robot.05": "M680 660 L680 720 L145 720 L145 810",
+    "edge.impl.robot.06": "M740 660 L740 740 L385 740 L385 810",
+    "edge.impl.robot.07": "M800 660 L800 760 L625 760 L625 810",
+    "edge.impl.robot.08": "M860 660 L860 780 L865 780 L865 810",
+    "edge.impl.robot.09": "M920 540 L920 410",
+    "edge.impl.robot.10": "M650 140 L300 140"
+  }
+}

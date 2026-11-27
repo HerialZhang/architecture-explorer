@@ -1,0 +1,397 @@
+{
+  "kind": "engineering_interpretation",
+  "snapshot_id": "snapshot.main-f49ff2d9d495.paper-v1",
+  "purpose": "面向初学者的阅读组织；不修改正式接口事实或运行结论",
+  "roles": [
+    {
+      "id": "impl.web.browser",
+      "name": "用户看目标和结果的窗口",
+      "input": "人的文字目标与确认",
+      "output": "规划请求、任务状态的显示",
+      "explain": "Web负责让人提出目标、检查计划、看到过程。浏览器不拥有电机或关节的控制权。"
+    },
+    {
+      "id": "impl.system.planner",
+      "name": "把目标变成计划提案",
+      "input": "用户目标、当前事实与能力目录",
+      "output": "等待编译和确认的计划提案",
+      "explain": "Planner回答“可以怎样完成”。模型提出的方案仍要经过结构化处理，不能直接当成机器人执行指令。"
+    },
+    {
+      "id": "impl.system.compiler",
+      "name": "把提案编译成可分派任务",
+      "input": "计划提案、技能模板与明确版本",
+      "output": "带步骤、依赖和目标条件的任务",
+      "explain": "这里的编译是把受约束任务结构展开。函数名里有compile，不等于生成并执行任意Python或C++程序。"
+    },
+    {
+      "id": "impl.system.team-runtime",
+      "name": "组织多台机器人的任务进度",
+      "input": "已确认的任务及机器人状态",
+      "output": "单机任务委托、任务图状态与后续判断",
+      "explain": "TeamRuntime决定把哪一部分交给哪台机器人，跟踪委托反馈，再推动依赖条件满足的下一步。"
+    },
+    {
+      "id": "impl.system.registry",
+      "name": "查清每台机器人能提供什么",
+      "input": "机器人身份与能力声明",
+      "output": "可查询的能力与技能目录",
+      "explain": "目录回答“可以请求哪些能力、用哪个合同”。注册成功只证明信息被登记，不证明某个运行provider已装好。"
+    },
+    {
+      "id": "impl.system.context",
+      "name": "保存大家当前共同认可的事实",
+      "input": "带来源、时间和身份的状态更新",
+      "output": "供规划、执行和展示读取的当前事实",
+      "explain": "ContextStore更像当前工作台：机器人在哪里、执行到哪一步、事实是否足够新。它不同于长期经验或一份日志。"
+    },
+    {
+      "id": "impl.system.evidence",
+      "name": "保存证据与可回查的经验",
+      "input": "事件、执行结果与关联证据",
+      "output": "可按来源和任务身份检索的记录",
+      "explain": "EvidenceStore与KnowledgeMemory承担持久记录及检索相关职责。文件存在、日志存在，不自动等于目标效果已经被证明。"
+    },
+    {
+      "id": "impl.system.verifier",
+      "name": "判断任务目标是否真的满足",
+      "input": "执行结果、目标条件与相关事实",
+      "output": "目标判断以及尚未解决的责任",
+      "explain": "Verifier问的是“目标达到没有”。Action结束、机械动作停止、用户意图满足是不同问题。运行内Verifier也不等于论文评价用的独立验收器。"
+    },
+    {
+      "id": "impl.robot.ros-node",
+      "name": "一台机器人的公开请求入口",
+      "input": "任务委托或明确能力请求",
+      "output": "受理、进度、结果与查询入口",
+      "explain": "RobotNode是公开服务边界。它让上层按统一合同请求这台机器人，不意味着所有本体使用同一个底层驱动。"
+    },
+    {
+      "id": "impl.robot.local-task-runtime",
+      "name": "把单机任务按依赖逐步推进",
+      "input": "包含多个TaskStep的Assignment",
+      "output": "当前可执行步骤和任务级状态",
+      "explain": "它处理“一组步骤如何继续”。它到CapabilityRouter是进程内调用，不是每一步都必须再经过一次ROS公开Action。"
+    },
+    {
+      "id": "impl.robot.capability-router",
+      "name": "把一个能力请求交给合适实现",
+      "input": "能力标识、具体目标与执行身份",
+      "output": "provider的执行状态和剩余责任",
+      "explain": "Router处理准入、身份和控制资源等条件，再进入已绑定的能力实现。不能用注册目录或配置路径冒充活动provider。"
+    },
+    {
+      "id": "impl.robot.spatial",
+      "name": "回答地图与机器人位姿问题",
+      "input": "地图、传感器输入、时间和外参",
+      "output": "带质量与身份的空间结果",
+      "explain": "SpatialRuntime可启动原生Lightning定位进程。启动进程、加载地图、消费连续输入、得到可信位姿、写回公共上下文，需要分别证明。"
+    },
+    {
+      "id": "impl.robot.navigation",
+      "name": "让机器人从当前位置到达目标",
+      "input": "可信定位/场景输入、目标和本体合同",
+      "output": "运动参考、到站条件与交接状态",
+      "explain": "导航规划的是怎样到达。到站、零运动、释放或取得控制权不是同一个事件；已有本体校准、锁和租约条件必须保留。"
+    },
+    {
+      "id": "impl.robot.manipulation",
+      "name": "完成抓取、放置等具体操作",
+      "input": "对象、目标、工具和持物上下文",
+      "output": "执行结果、持物/交接等剩余责任",
+      "explain": "操作不只是一条关节轨迹。目标、碰撞、当前本体状态和执行后还要承担什么责任，都影响是否算完成。"
+    },
+    {
+      "id": "impl.robot.perception",
+      "name": "从观测中形成目标相关信息",
+      "input": "显示端点、图像与感知会话请求",
+      "output": "会话状态和带来源的感知结果",
+      "explain": "本次核对的感知显示/会话有独立HTTP路径，不应为了图整齐而强塞进能力路由的每个分支。算法资格也不能由页面画面推定。"
+    },
+    {
+      "id": "impl.robot.executor",
+      "name": "把运动参考交给本地执行链",
+      "input": "导航或操作提出的运动参考",
+      "output": "本体可以应用的执行请求",
+      "explain": "执行器承接能力模块提出的参考；它还要经过本体网关，不能把“规划有结果”直接画成“电机已经执行”。"
+    },
+    {
+      "id": "impl.robot.body-gateway",
+      "name": "管理本体控制权与命令准入",
+      "input": "执行身份、租约、反馈与命令",
+      "output": "准入结果、锁/停止等回执",
+      "explain": "BodyGateway让不同能力有明确的控制权交接。取消请求、停止确认与释放责任要区分，不能直接删掉原有约束。"
+    },
+    {
+      "id": "impl.robot.backend",
+      "name": "把统一请求适配到具体本体",
+      "input": "经过准入的本地命令与状态请求",
+      "output": "具体驱动、策略或仿真设备的读写",
+      "explain": "HAL/SAL边界保留机型差异：关节映射、传感器、标定、策略和执行器。上层任务接口保持一致，底层实现按本体适配。"
+    },
+    {
+      "id": "impl.sim.world",
+      "name": "在仿真里真正推进物理状态",
+      "input": "已绑定到共同世界的设备命令",
+      "output": "原生测量、时间与积分计数",
+      "explain": "世界推进、设备反馈、定位估计和网页渲染不是同一件事。仿真真值必须表明来源，不能冒充定位算法的结果。"
+    },
+    {
+      "id": "impl.deployment.session",
+      "name": "管理这次运行的配置和退出",
+      "input": "显式profile、角色和会话配置",
+      "output": "进程生命周期、隔离与清理记录",
+      "explain": "服务入口回答“装什么、谁启动、怎样退出”。代码里有启动函数不等于P8当前已经运行；也不能停止无关服务来凑清理成功。"
+    },
+    {
+      "id": "impl.system.robot-clients",
+      "name": "对接各台机器人的公开接口",
+      "input": "明确机器人、单机委托、查询或控制请求",
+      "output": "ROS发送句柄、反馈回调及能力/上下文响应",
+      "explain": "RobotClients负责连接、版本选择与传输关联。任务怎样分派由TeamRuntime决定，本机能力怎样执行由RobotApp负责。"
+    },
+    {
+      "id": "impl.system.assignment-callbacks",
+      "name": "接收反馈并衔接任务验证",
+      "input": "匹配本次任务上下文的反馈或终态",
+      "output": "更新的节点/机器人状态与验证入口",
+      "explain": "AssignmentCallbacks是TeamRuntime的回调职责，不是另一台机器人或独立部署进程。它核对身份后回写状态，再衔接验证。"
+    },
+    {
+      "id": "impl.web.gateway",
+      "name": "转交网页请求并核对写入条件",
+      "input": "浏览器的目标、确认、查询或控制HTTP请求",
+      "output": "转发给System的载荷以及返回浏览器的响应",
+      "explain": "协同平台网关解包并核对LIVE等已有写入条件；它不生成机器人关节命令。"
+    },
+    {
+      "id": "impl.system.gateway",
+      "name": "接收系统级目标和控制请求",
+      "input": "规划、mission查询、控制等HTTP请求",
+      "output": "规划作业或System业务调用的响应",
+      "explain": "System交互网关是系统公开入口。规划、分派和状态存储由相应模块承担，不把整个SystemApp塞进一个HTTP路由。"
+    },
+    {
+      "id": "impl.robot.sensors",
+      "name": "读取本机测量与本体状态",
+      "input": "已绑定设备、模型、参考系和源时间",
+      "output": "领域能力可使用的测量与状态",
+      "explain": "SensorAdapters把设备输入接到本机领域模块，保留输入身份与时间。它本身不是定位算法，也不凭模型名字补造传感器。"
+    },
+    {
+      "id": "impl.robot.motion",
+      "name": "管理本机运动控制权",
+      "input": "能力执行身份、运动资源与交接请求",
+      "output": "owner/lease及允许的控制交接",
+      "explain": "MotionCoordinator管理谁可写及委托范围。释放租约是软件状态变化，设备是否停止还要继续看执行器、网关与后端回执。"
+    },
+    {
+      "id": "impl.sim.bridge",
+      "name": "把实例命令接到共同仿真世界",
+      "input": "本体命名轴、运行/实例身份和设备命令",
+      "output": "世界侧命令及对应实例的原生测量",
+      "explain": "仿真设备桥处理本体到共同世界的映射，不代替定位算法，也不拥有Web任务的规划职责。"
+    },
+    {
+      "id": "impl.robot.coordination",
+      "name": "与明确对端同步任务",
+      "input": "V5协同操作、sync_id与peer绑定",
+      "output": "同步进度、结果与关联对端状态",
+      "explain": "CoordinationRuntime只处理明确peer同步合同；不取得运动租约，不变成任意远端机器人控制入口。"
+    },
+    {
+      "id": "impl.robot.capability-client",
+      "name": "从文件发起明确能力请求",
+      "input": "带schema版本的请求文件或明确查询参数",
+      "output": "公开能力请求、评估/查询结果",
+      "explain": "这是显式CLI客户端，供调用已声明的公开能力合同。LocalTaskRuntime通常在进程内调用Router，不必每步绕过这个CLI。"
+    }
+  ],
+  "task_example": {
+    "kind": "teaching_example",
+    "title": "用一次“到展示台”的任务理解整条链",
+    "note": "以下是教学场景，不是本轮机器人运行记录，也不预设定位或导航已装配。",
+    "steps": [
+      "访客或操作员提出目标，Web把目标交给SystemApp。",
+      "规划器提出方案，编译器把方案变成有依赖的任务步骤。",
+      "TeamRuntime通过ExecuteAssignment把单机任务交给RobotApp。",
+      "LocalTaskRuntime推进步骤，CapabilityRouter请求已经绑定并满足条件的能力实现。",
+      "导航/操作提供运动参考，经执行器和本体网关，再到HAL/SAL与设备或仿真。",
+      "反馈进入公共上下文，系统判断目标和剩余责任，Web呈现结果。"
+    ]
+  },
+  "system_name": "风行·天枢系统",
+  "system_intro": [
+    "把人的目标变成可组织、可执行、可验证的机器人任务，是这套系统的主线。先认识各层分工，再进入两套App内部；同一个图框表示一项职责，不保证它就是独立进程或容器。",
+    "SystemApp组织跨机器人的目标、计划、资源、分派和验证；每台RobotApp管理本机任务、能力和控制交接。HAL/SAL把共同合同适配到具体身体，设备或仿真提供测量，Web让人提出目标、检查计划并理解结果。",
+    "“风行·天枢系统”是本网站的栏目名称。以下依然解读同一固定main快照；G1、G2、M20是本体适配案例，源码存在、运行装配和实际验证分别说明。"
+  ],
+  "glossary": [
+    [
+      "模块 / 接口 / 消息",
+      "模块负责一组事情；接口约定谁能怎样请求它；消息是请求、反馈或结果的数据结构。图框、连线、字段分别从这三种角度读。"
+    ],
+    [
+      "Action / Service / Topic",
+      "本快照中Action承担带反馈和终态的执行，Service用于请求/响应查询或控制，Topic发布状态与证据；进程内调用不必再过一次ROS网络。"
+    ],
+    [
+      "SystemApp",
+      "多机任务的组织者：目标、计划、分派、状态与验证。"
+    ],
+    [
+      "RobotApp",
+      "单台机器人的执行环境：公开入口、任务步骤、能力及本体资源。"
+    ],
+    [
+      "Plan / Mission",
+      "Plan是方案；Mission是该方案对应的某一次任务运行及状态。"
+    ],
+    [
+      "Assignment / TaskStep",
+      "Assignment是交给一台机器人的委托；TaskStep是其中一个带依赖的步骤。"
+    ],
+    [
+      "Capability / Provider",
+      "Capability是请求合同；Provider是实际承担该能力的实现，是否绑定及就绪需另查。"
+    ],
+    [
+      "Profile / Binding",
+      "Profile是明确的装配配置；Binding把模型、设备、实例或provider与合同关联。"
+    ],
+    [
+      "Context / Evidence / Memory",
+      "当前事实、此次运行证据、可持久回读知识，三类用途不同。"
+    ],
+    [
+      "Owner / Lease",
+      "谁拥有哪类控制资源的执行权及其租约；任务标识不自动授予控制权。"
+    ],
+    [
+      "HAL / SAL",
+      "实物硬件适配与仿真适配；不等于厂商SDK本身。"
+    ],
+    [
+      "Source / Assembly / Runtime",
+      "源码有实现、配置装配路径成立、实际运行得到证据，分别记录。"
+    ]
+  ],
+  "app_maps": {
+    "system": {
+      "title": "SystemApp 职责全景",
+      "input": "用户目标、机器人/设备范围、当前事实和技能目录",
+      "output": "明确Assignment、mission状态、验证与证据",
+      "note": "这是内部职责分区，不是部署进程图；下面的调用图进一步给出实际关系。",
+      "areas": [
+        {
+          "title": "目标入口与规划",
+          "description": "接收用户目标，维护可查询的规划作业；模型先提出方案。",
+          "objects": [
+            "impl.system.gateway",
+            "impl.system.planner"
+          ]
+        },
+        {
+          "title": "计划编译与确认",
+          "description": "展开技能、检查依赖及执行绑定，固定可审阅的计划版本。",
+          "objects": [
+            "impl.system.compiler"
+          ]
+        },
+        {
+          "title": "目录与当前事实",
+          "description": "查清实例能提供什么、哪些事实仍然有效，供编译和验证使用。",
+          "objects": [
+            "impl.system.registry",
+            "impl.system.context"
+          ]
+        },
+        {
+          "title": "分派与任务推进",
+          "description": "依赖和资源满足后发出单机委托，跟踪远端进度与终态。",
+          "objects": [
+            "impl.system.team-runtime",
+            "impl.system.robot-clients",
+            "impl.system.assignment-callbacks"
+          ]
+        },
+        {
+          "title": "目标验证",
+          "description": "关联能力结果及事实，判断目标满足、不满足或证据未知。",
+          "objects": [
+            "impl.system.verifier"
+          ]
+        },
+        {
+          "title": "持久记录与回读",
+          "description": "保存证据和知识；任务状态由公共查询链回到Web。",
+          "objects": [
+            "impl.system.evidence"
+          ]
+        }
+      ]
+    },
+    "robot": {
+      "title": "RobotApp 职责全景",
+      "input": "单机任务/能力目标、明确的执行身份及本机资源",
+      "output": "领域执行、控制反馈、终态与剩余责任",
+      "note": "每台机器人各自装配这一骨架。领域能力、控制边界、独立感知路径分别阅读，不把它们当成一条全部必经的串行链。",
+      "areas": [
+        {
+          "title": "公开请求与状态",
+          "description": "接收Assignment、能力和查询，公开反馈与结果。",
+          "objects": [
+            "impl.robot.ros-node",
+            "impl.robot.capability-client"
+          ]
+        },
+        {
+          "title": "本机任务与能力路由",
+          "description": "按步骤依赖推进任务，再把明确能力交给已绑定provider。",
+          "objects": [
+            "impl.robot.local-task-runtime",
+            "impl.robot.capability-router"
+          ]
+        },
+        {
+          "title": "领域能力",
+          "description": "空间、导航、操作及明确peer同步，各自承担不同的目标合同。",
+          "objects": [
+            "impl.robot.spatial",
+            "impl.robot.navigation",
+            "impl.robot.manipulation",
+            "impl.robot.coordination"
+          ]
+        },
+        {
+          "title": "本地控制与交接",
+          "description": "管理运动资源租约、应用参考、核对命令和STOP回执。",
+          "objects": [
+            "impl.robot.motion",
+            "impl.robot.executor",
+            "impl.robot.body-gateway"
+          ]
+        },
+        {
+          "title": "本体与传感资源",
+          "description": "按profile装配模型、轴、设备、策略和测量。",
+          "objects": [
+            "impl.robot.backend",
+            "impl.robot.sensors"
+          ]
+        },
+        {
+          "title": "独立感知会话",
+          "description": "本快照感知显示/会话走独立HTTP链，不强塞入能力Router。",
+          "objects": [
+            "impl.robot.perception"
+          ]
+        }
+      ]
+    }
+  },
+  "paper_intro": [
+    "先把论文读成一套责任分工：S2决定下一步并判断结果，S1承担被委托的技能/感知/规划，S0维持本地本体控制。Harness围绕模型组织上下文、工具、规划、记忆和验证。",
+    "下面按整体分工、Harness、三种执行路径、任务循环、执行契约、时间、中断和评价继续。图中概念接口讲的是责任与信息，不预设ROS端点；到风行·天枢系统部分才查看固定代码里的实际合同。"
+  ]
+}
