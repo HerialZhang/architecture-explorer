@@ -1,10 +1,10 @@
 {
-  "website_commit": "3e7341bb1a5eff07625cae622cfc7d9aaff50760",
+  "website_commit": "6c2783b326d6472ac5a8469572f25cb7929472b8",
   "snapshot_id": "snapshot.main-f49ff2d9d495.paper-v1",
   "paper": "2611.18359v1",
   "code": "f49ff2d9d49568f22100d7c3779abd654a442fbe",
   "robot_runtime_verified": false,
-  "artifact_sha256": "d533d98d24117c6118e33b0b6633a4db2f055a568139b1434dbe13bca2807fe3",
+  "artifact_sha256": "63fbbf83cbfe225090a805bc9b9bea2228da696a1c56089481e40a74d0c53aa4",
   "site_files": [
     {
       "path": "site/.nojekyll",
@@ -12,18 +12,18 @@
       "bytes": 0
     },
     {
-      "path": "site/assets/index-AxuHxI92.js",
-      "sha256": "98dd7389aadb3456d89a118ad50fec728014ac9fe8a41f7ddf3a189ae7d95b77",
-      "bytes": 1981758
-    },
-    {
       "path": "site/assets/index-pOUL3aCk.css",
       "sha256": "e215055ddf5eae1fd9030b60f2daa56961f1f4cd96bb76db1a6a0cddeeae750d",
       "bytes": 52545
     },
     {
+      "path": "site/assets/index-xwWe4fQI.js",
+      "sha256": "23a9df1c92c367b9f71e7711480331b5b947043cca4907935ae86936658c81dc",
+      "bytes": 1981838
+    },
+    {
       "path": "site/build-info.json",
-      "sha256": "006b336f705eb67f11d7c6c969ca9b83d8c36a3270a864d794492518d11aa027",
+      "sha256": "05170ec16ef95f02f1a30abe64a59c305b7575998be0259ab549373cf8245483",
       "bytes": 239
     },
     {
@@ -33,7 +33,7 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "b383ceb212cee4c097937ce434458fa0e5b0291702dc5b0898094d43b40327a3",
+      "sha256": "a6ade9472b755611bdd3d15e4d95203713b073a9ecf9ad4ff473bd6f04c9fef9",
       "bytes": 543
     },
     {
@@ -2470,8 +2470,8 @@
     },
     {
       "path": "authoring/src/components/ComparisonOverview.tsx",
-      "sha256": "7659d684874f9b06c8e56f1f25a3891a14b350666d3553741b53b7f1956f3dc3",
-      "bytes": 3092
+      "sha256": "ce0a10480abdd4de9f0066b79341efee298b30c3114cc7d90442cade6f5d0e6c",
+      "bytes": 3216
     },
     {
       "path": "authoring/src/components/Continuous.tsx",
@@ -2485,8 +2485,8 @@
     },
     {
       "path": "authoring/src/components/Diagram.tsx",
-      "sha256": "2787bf0cfa726bbe6a149b303e150ac42d68e8a5b508dd6cc11e4ffa20956da4",
-      "bytes": 5004
+      "sha256": "5db04e18a33c665ad1b4c427790197ebedf40dcd77b3dbc93cbb4378b2a3a60c",
+      "bytes": 5032
     },
     {
       "path": "authoring/src/components/MappingWorkbench.tsx",

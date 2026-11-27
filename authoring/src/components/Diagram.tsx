@@ -4,7 +4,7 @@ import {C,layouts,objects,name} from '../data';
 export function Diagram({id,onObject,onMapping,onEdge,selectedEdge,highlightIds=[],instance='main',selectedMapping}:{id:string;onObject:(id:string)=>void;onMapping:(id:string)=>void;onEdge:(id:string)=>void;selectedEdge?:string;highlightIds?:string[];instance?:string;selectedMapping?:string}){
  const view=C.views.find(v=>v.id===id)!,l=layouts.find(v=>v.id===id)!;
  const [hover,setHover]=useState<string|null>(null),[edgeHover,setEdgeHover]=useState<string|null>(null);
- if(id==='view.comparison.overview')return <ComparisonOverview instance={instance} selectedMapping={selectedMapping} onObject={onObject} onMapping={onMapping}/>;
+ if(id==='view.comparison.overview')return <ComparisonOverview instance={instance} selectedMapping={selectedMapping} highlightIds={highlightIds} onObject={onObject} onMapping={onMapping}/>;
  const highlighted=new Set(highlightIds);const comp=view.section==='comparison',edgeId=selectedEdge??edgeHover,chosen=view.edges.find(e=>e.id===edgeId);
  const box=(n:{x:number;y:number;width:number;height:number})=>({left:n.x/l.width*100+'%',top:n.y/l.height*100+'%',width:n.width/l.width*100+'%',height:n.height/l.height*100+'%'});
  return <figure className={'architecture '+(comp?'comparison-graph':'')} data-view-id={id}>
