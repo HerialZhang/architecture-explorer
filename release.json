@@ -1,10 +1,10 @@
 {
-  "website_commit": "6c2783b326d6472ac5a8469572f25cb7929472b8",
+  "website_commit": "a3a7160d68a18116f2d925f3924c4a7cbd550e2e",
   "snapshot_id": "snapshot.main-f49ff2d9d495.paper-v1",
   "paper": "2611.18359v1",
   "code": "f49ff2d9d49568f22100d7c3779abd654a442fbe",
   "robot_runtime_verified": false,
-  "artifact_sha256": "63fbbf83cbfe225090a805bc9b9bea2228da696a1c56089481e40a74d0c53aa4",
+  "artifact_sha256": "0bab3464cf0f095f407702fe7f7c696471b1cc91a2ea52a8f75b091b64679bfd",
   "site_files": [
     {
       "path": "site/.nojekyll",
@@ -23,7 +23,7 @@
     },
     {
       "path": "site/build-info.json",
-      "sha256": "05170ec16ef95f02f1a30abe64a59c305b7575998be0259ab549373cf8245483",
+      "sha256": "3495bba5ddda051aa55614ddcdf4ef396640994591dea924ab323852c6214f70",
       "bytes": 239
     },
     {
@@ -1295,8 +1295,8 @@
     },
     {
       "path": "authoring/docs/MAINTENANCE.public.md",
-      "sha256": "9f079c19c640c83703b34f742e259600e28636457b9c05cc5177b51f0e0d73c6",
-      "bytes": 6303
+      "sha256": "b6bafda08cb80ca613258802da2257b5349e4beaa72ab8838c7712261e31c906",
+      "bytes": 6726
     },
     {
       "path": "authoring/GLOSSARY.md",
@@ -2445,8 +2445,8 @@
     },
     {
       "path": "authoring/scripts/package-pages.mjs",
-      "sha256": "a7e4449e6c81d6409798b4e0c6855f7383380ca4a63629ac4f1ab9be55479abf",
-      "bytes": 5217
+      "sha256": "63f15eca62b29606f92940b48c3597c7bb7c1a4883f41f40b1a4b4626ac69312",
+      "bytes": 5308
     },
     {
       "path": "authoring/scripts/prepare-content.mjs",
