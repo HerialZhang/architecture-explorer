@@ -1,0 +1,207 @@
+[
+  {
+    "id": "H01.R01",
+    "chapter_id": "chapter.research.h02-r01",
+    "source_id": "source.paper-v1.harness-core",
+    "code_object_ids": [
+      "paper.s2.harness",
+      "impl.system.planner",
+      "impl.robot.local-task-runtime"
+    ],
+    "question_ids": [
+      "H01.Q01",
+      "H01.Q05"
+    ],
+    "status": "research_not_adopted",
+    "source_version": "2611.18359v1"
+  },
+  {
+    "id": "H01.R02",
+    "chapter_id": "chapter.research.h02-r02",
+    "source_id": "source.h02.r02",
+    "code_object_ids": [
+      "impl.system.planner",
+      "impl.system.team-runtime",
+      "impl.system.verifier"
+    ],
+    "question_ids": [
+      "H01.Q01",
+      "H01.Q05"
+    ],
+    "status": "research_not_adopted",
+    "source_version": "2609.27612v1"
+  },
+  {
+    "id": "H01.R03",
+    "chapter_id": "chapter.research.h02-r03",
+    "source_id": "source.h02.r03",
+    "code_object_ids": [
+      "impl.system.planner",
+      "impl.robot.local-task-runtime",
+      "impl.robot.motion"
+    ],
+    "question_ids": [
+      "H01.Q02",
+      "H01.Q05"
+    ],
+    "status": "research_not_adopted",
+    "source_version": "2609.40306v1"
+  },
+  {
+    "id": "H01.R04",
+    "chapter_id": "chapter.research.h02-r04",
+    "source_id": "source.h02.r04",
+    "code_object_ids": [
+      "impl.robot.navigation",
+      "impl.system.knowledge-memory",
+      "impl.system.verifier"
+    ],
+    "question_ids": [
+      "H01.Q03",
+      "H01.Q08"
+    ],
+    "status": "research_not_adopted",
+    "source_version": "2609.15195v1"
+  },
+  {
+    "id": "H01.R05",
+    "chapter_id": "chapter.research.h02-r05",
+    "source_id": "source.h02.r05",
+    "code_object_ids": [
+      "impl.harness.evolution",
+      "impl.harness.validation",
+      "impl.system.rsi-experiments"
+    ],
+    "question_ids": [
+      "H01.Q06",
+      "H01.Q07"
+    ],
+    "status": "research_not_adopted",
+    "source_version": "2611.22299v1"
+  },
+  {
+    "id": "H01.R06",
+    "chapter_id": "chapter.research.h02-r06",
+    "source_id": "source.h02.r06",
+    "code_object_ids": [
+      "impl.system.evidence-store",
+      "impl.harness.versions",
+      "impl.system.rsi-experiments"
+    ],
+    "question_ids": [
+      "H01.Q06",
+      "H01.Q07"
+    ],
+    "status": "research_not_adopted",
+    "source_version": "2603.28052v1"
+  },
+  {
+    "id": "H01.R07",
+    "chapter_id": "chapter.research.h02-r07",
+    "source_id": "source.h02.r07",
+    "code_object_ids": [
+      "impl.system.knowledge-memory",
+      "impl.harness.versions",
+      "impl.system.rsi-experiments"
+    ],
+    "question_ids": [
+      "H01.Q03",
+      "H01.Q07"
+    ],
+    "status": "research_not_adopted",
+    "source_version": "2611.18856v1"
+  },
+  {
+    "id": "H01.R08",
+    "chapter_id": "chapter.research.h02-r08",
+    "source_id": "source.h02.r08",
+    "code_object_ids": [
+      "impl.harness.context",
+      "impl.system.team-runtime",
+      "impl.robot.ros-node"
+    ],
+    "question_ids": [
+      "H01.Q01",
+      "H01.Q03"
+    ],
+    "status": "research_not_adopted",
+    "source_version": "2026-04-08; accessed 2026-11-30"
+  },
+  {
+    "id": "H01.R09",
+    "chapter_id": "chapter.research.h02-r09",
+    "source_id": "source.h02.r09",
+    "code_object_ids": [
+      "impl.harness.store",
+      "impl.system.verifier",
+      "impl.harness.api"
+    ],
+    "question_ids": [
+      "H01.Q03",
+      "H01.Q05"
+    ],
+    "status": "research_not_adopted",
+    "source_version": "2025-11-26; accessed 2026-11-30"
+  },
+  {
+    "id": "H01.R10",
+    "chapter_id": "chapter.research.h02-r10",
+    "source_id": "source.h02.r10",
+    "code_object_ids": [
+      "impl.harness.context",
+      "impl.system.registry",
+      "impl.system.knowledge-memory"
+    ],
+    "question_ids": [
+      "H01.Q04"
+    ],
+    "status": "research_not_adopted",
+    "source_version": "2025-09-29; accessed 2026-11-30"
+  },
+  {
+    "id": "H01.R11",
+    "chapter_id": "chapter.research.h02-r11",
+    "source_id": "source.h02.r11",
+    "code_object_ids": [
+      "impl.harness.evolution",
+      "impl.harness.validation",
+      "impl.system.verifier"
+    ],
+    "question_ids": [
+      "H01.Q06",
+      "H01.Q07"
+    ],
+    "status": "research_not_adopted",
+    "source_version": "2026-02-17; accessed 2026-11-30"
+  },
+  {
+    "id": "H01.R12",
+    "chapter_id": "chapter.research.h02-r12",
+    "source_id": "source.h02.r12",
+    "code_object_ids": [
+      "impl.harness.store",
+      "impl.system.knowledge-memory"
+    ],
+    "question_ids": [
+      "H01.Q03"
+    ],
+    "status": "research_not_adopted",
+    "source_version": "living documentation; accessed 2026-11-30"
+  },
+  {
+    "id": "H01.R13",
+    "chapter_id": "chapter.research.h02-r13",
+    "source_id": "source.h02.r13",
+    "code_object_ids": [
+      "impl.harness.api",
+      "impl.system.interaction",
+      "impl.robot.local-task-runtime"
+    ],
+    "question_ids": [
+      "H01.Q05",
+      "H01.Q08"
+    ],
+    "status": "research_not_adopted",
+    "source_version": "living documentation; accessed 2026-11-30"
+  }
+]

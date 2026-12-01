@@ -10,11 +10,11 @@
 
 ## 找到唯一内容定义
 
-- content/catalog.json：模块、75接口、来源、46映射、19正式图、原流程。稳定ID用于所有图、正文、窗口和搜索。
-- content/paper/*.md、content/implementation/*.md：22章正文。主要观点关联登记来源；作者观点、源码观察、工程解释和教学示例分开。
+- content/catalog.json：模块、148接口、来源、46映射、24正式图、原流程。稳定ID用于所有图、正文、窗口和搜索。
+- content/paper/*.md、content/implementation/*.md：26章正文。主要观点关联登记来源；作者观点、源码观察、工程解释和教学示例分开。
 - content/teaching-guide.json：中文角色解释和术语。
 - content/walkthroughs.json：四块10站业务教学、流程补充与结果验证；不是运行记录。
-- content/source-screens.json与public/source-images/<snapshot>/：219来源的固定节选截图、版本、展示范围及哈希。
+- content/source-screens.json与public/source-images/<snapshot>/：335来源的固定节选截图、版本、展示范围及哈希。
 - content/visual-layouts.json：已有调用图位置与正交线路；scripts/comparison-lanes.mjs按原代表边生成职责横排。当前每横排一个论文职责；完整多来源映射在工作台展示。
 - src/generated/content.json：构建生成，不手工修改。src/lib/route.ts定义可分享状态。
 
@@ -30,7 +30,7 @@
 
 ## 更新论文或源码版本
 
-先固定新的论文版本/代码commit、原文锚点/文件符号及SHA，另建新快照数据和source-images子目录，保留旧来源与旧发布包。重新核对变更接口、字段、对应和运行范围。当前网站只收录一套快照；新旧多版本选择器尚未实现，不能仅改URL的v参数伪装成新版本。
+先固定新的论文版本/代码commit、原文锚点/文件符号及SHA，另建新快照数据和source-images子目录，保留旧来源与旧发布包。重新核对变更接口、字段、对应和运行范围。当前编辑数据收录f08快照，旧f49快照由完整独立静态包保留。content/versions.json登记身份；src/lib/route.ts的archiveAddress仅识别明确旧v，不替换未知版本。旧包的资源保持独立，不把旧正文重新贴上新版标签。
 
 原始取证保存在经授权的本机/私有资料目录，不进入site或公开Git历史。已有公开包可以重建网站；重新核实原始机器人实现需要相应源码访问权限，不能由截图补造结论。
 
@@ -73,6 +73,6 @@ node scripts/package-pages.mjs /absolute/path/to/new-release
 
 ## 当前范围与遗留
 
-固定论文2611.18359v1、代码f49ff2d9d49568f22100d7c3779abd654a442fbe。界面是电脑端连续阅读/完整目录/单浮窗。P8装配、真实定位/导航/三机物理任务不在网站验收内。大主JS包及按需截图体积如release.json所列；未承诺移动端、跨浏览器长时压力或特定网络延迟。
+R03本机固定论文2611.18359v1、代码f08a69fee82977631da3e74e834739315a14a504；旧f49包与发布历史仍保留。本机新版尚未发布，公开结果以实际部署记录为准。界面是电脑端连续阅读/完整目录/单浮窗。P8装配、真实定位/导航/三机物理任务不在网站验收内。大主JS包及按需截图体积如release.json所列；未承诺移动端、跨浏览器长时压力或特定网络延迟。
 
 部署流程分为upload和deploy两个任务，deploy通过needs: upload等待制品任务完成；云端不构建网页。2026-11-27曾出现上传成功而紧随其后的制品查询返回0的失败，已保留原日志；采用官方推荐的独立发布任务，不加入自动重试或延时脚本。以后发生部署失败，先读取真实上传/发布日志再处理，不将旧成功记录替代本轮结果。

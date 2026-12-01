@@ -1,6 +1,7 @@
 import generated from './generated/content.json';
 import type {Catalog,Layout} from './types';
 export const C=generated.catalog as unknown as Catalog;
+export const versionIndex=generated.versions;
 export const layouts=generated.layouts as Layout[];
 export const guide=generated.guide;
 export const objects=new Map([...C.modules,...C.interfaces].map(o=>[o.id,o]));

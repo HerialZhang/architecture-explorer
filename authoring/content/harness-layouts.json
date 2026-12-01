@@ -1,0 +1,843 @@
+[
+  {
+    "id": "view.impl.h02-roles",
+    "width": 1000,
+    "height": 750,
+    "nodes": [
+      {
+        "id": "impl.system.interaction",
+        "x": 40,
+        "y": 30,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.harness.context",
+        "x": 590,
+        "y": 30,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.planner",
+        "x": 590,
+        "y": 220,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.compiler",
+        "x": 40,
+        "y": 220,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.team-runtime",
+        "x": 40,
+        "y": 410,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.robot.ros-node",
+        "x": 590,
+        "y": 410,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.robot.backend",
+        "x": 590,
+        "y": 600,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.verifier",
+        "x": 40,
+        "y": 600,
+        "width": 360,
+        "height": 100
+      }
+    ],
+    "edges": [
+      {
+        "id": "view.impl.h02-roles.edge.1",
+        "points": [
+          {
+            "x": 400,
+            "y": 80
+          },
+          {
+            "x": 590,
+            "y": 80
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-roles.edge.2",
+        "points": [
+          {
+            "x": 770,
+            "y": 130
+          },
+          {
+            "x": 770,
+            "y": 220
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-roles.edge.3",
+        "points": [
+          {
+            "x": 590,
+            "y": 270
+          },
+          {
+            "x": 400,
+            "y": 270
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-roles.edge.4",
+        "points": [
+          {
+            "x": 220,
+            "y": 320
+          },
+          {
+            "x": 220,
+            "y": 410
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-roles.edge.5",
+        "points": [
+          {
+            "x": 400,
+            "y": 460
+          },
+          {
+            "x": 590,
+            "y": 460
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-roles.edge.6",
+        "points": [
+          {
+            "x": 840,
+            "y": 510
+          },
+          {
+            "x": 840,
+            "y": 600
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-roles.edge.7",
+        "points": [
+          {
+            "x": 700,
+            "y": 510
+          },
+          {
+            "x": 700,
+            "y": 555
+          },
+          {
+            "x": 220,
+            "y": 555
+          },
+          {
+            "x": 220,
+            "y": 600
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "view.impl.h02-task",
+    "width": 1000,
+    "height": 580,
+    "nodes": [
+      {
+        "id": "impl.system.planner",
+        "x": 40,
+        "y": 30,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.compiler",
+        "x": 590,
+        "y": 30,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.team-runtime",
+        "x": 590,
+        "y": 230,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.robot.local-task-runtime",
+        "x": 40,
+        "y": 230,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.verifier",
+        "x": 40,
+        "y": 430,
+        "width": 360,
+        "height": 100
+      }
+    ],
+    "edges": [
+      {
+        "id": "view.impl.h02-task.edge.1",
+        "points": [
+          {
+            "x": 400,
+            "y": 80
+          },
+          {
+            "x": 590,
+            "y": 80
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-task.edge.2",
+        "points": [
+          {
+            "x": 770,
+            "y": 130
+          },
+          {
+            "x": 770,
+            "y": 230
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-task.edge.3",
+        "points": [
+          {
+            "x": 590,
+            "y": 280
+          },
+          {
+            "x": 400,
+            "y": 280
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-task.edge.4",
+        "points": [
+          {
+            "x": 220,
+            "y": 330
+          },
+          {
+            "x": 220,
+            "y": 430
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "view.impl.h02-scheduler",
+    "width": 1000,
+    "height": 580,
+    "nodes": [
+      {
+        "id": "impl.harness.lifecycle",
+        "x": 40,
+        "y": 30,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.harness.service",
+        "x": 590,
+        "y": 30,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.harness.api",
+        "x": 590,
+        "y": 230,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.harness.compiler",
+        "x": 40,
+        "y": 230,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.harness.scheduler",
+        "x": 590,
+        "y": 430,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.team-runtime",
+        "x": 40,
+        "y": 430,
+        "width": 360,
+        "height": 100
+      }
+    ],
+    "edges": [
+      {
+        "id": "view.impl.h02-scheduler.edge.1",
+        "points": [
+          {
+            "x": 400,
+            "y": 80
+          },
+          {
+            "x": 590,
+            "y": 80
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-scheduler.edge.2",
+        "points": [
+          {
+            "x": 770,
+            "y": 130
+          },
+          {
+            "x": 770,
+            "y": 230
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-scheduler.edge.3",
+        "points": [
+          {
+            "x": 590,
+            "y": 280
+          },
+          {
+            "x": 400,
+            "y": 280
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-scheduler.edge.4",
+        "points": [
+          {
+            "x": 770,
+            "y": 330
+          },
+          {
+            "x": 770,
+            "y": 430
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-scheduler.edge.5",
+        "points": [
+          {
+            "x": 590,
+            "y": 480
+          },
+          {
+            "x": 400,
+            "y": 480
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "view.impl.h02-evolution",
+    "width": 1000,
+    "height": 720,
+    "nodes": [
+      {
+        "id": "impl.harness.evolution",
+        "x": 40,
+        "y": 30,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.reflection",
+        "x": 40,
+        "y": 210,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.harness.validation",
+        "x": 40,
+        "y": 390,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.harness.versions",
+        "x": 40,
+        "y": 570,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.rsi-experiments",
+        "x": 590,
+        "y": 30,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.rsi.skill-evolution",
+        "x": 590,
+        "y": 210,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.rsi-business",
+        "x": 590,
+        "y": 390,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.rsi-skills",
+        "x": 590,
+        "y": 570,
+        "width": 360,
+        "height": 100
+      }
+    ],
+    "edges": [
+      {
+        "id": "view.impl.h02-evolution.edge.1",
+        "points": [
+          {
+            "x": 150,
+            "y": 130
+          },
+          {
+            "x": 150,
+            "y": 210
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-evolution.edge.2",
+        "points": [
+          {
+            "x": 300,
+            "y": 130
+          },
+          {
+            "x": 300,
+            "y": 165
+          },
+          {
+            "x": 470,
+            "y": 165
+          },
+          {
+            "x": 470,
+            "y": 355
+          },
+          {
+            "x": 220,
+            "y": 355
+          },
+          {
+            "x": 220,
+            "y": 390
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-evolution.edge.3",
+        "points": [
+          {
+            "x": 220,
+            "y": 490
+          },
+          {
+            "x": 220,
+            "y": 570
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-evolution.edge.4",
+        "points": [
+          {
+            "x": 700,
+            "y": 130
+          },
+          {
+            "x": 700,
+            "y": 210
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-evolution.edge.5",
+        "points": [
+          {
+            "x": 850,
+            "y": 130
+          },
+          {
+            "x": 850,
+            "y": 165
+          },
+          {
+            "x": 980,
+            "y": 165
+          },
+          {
+            "x": 980,
+            "y": 355
+          },
+          {
+            "x": 770,
+            "y": 355
+          },
+          {
+            "x": 770,
+            "y": 390
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-evolution.edge.6",
+        "points": [
+          {
+            "x": 590,
+            "y": 260
+          },
+          {
+            "x": 550,
+            "y": 260
+          },
+          {
+            "x": 550,
+            "y": 545
+          },
+          {
+            "x": 770,
+            "y": 545
+          },
+          {
+            "x": 770,
+            "y": 570
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "title": "A · 调度程序链",
+        "x": 15,
+        "y": 0,
+        "width": 495,
+        "height": 700
+      },
+      {
+        "title": "B · R4规划Skill链",
+        "x": 530,
+        "y": 0,
+        "width": 460,
+        "height": 700
+      }
+    ]
+  },
+  {
+    "id": "view.impl.h02-state",
+    "width": 1000,
+    "height": 930,
+    "nodes": [
+      {
+        "id": "impl.system.context",
+        "x": 40,
+        "y": 30,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.harness.context",
+        "x": 590,
+        "y": 120,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.team-runtime",
+        "x": 40,
+        "y": 400,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.harness.store",
+        "x": 590,
+        "y": 400,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.knowledge-memory",
+        "x": 40,
+        "y": 210,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.evidence-store",
+        "x": 40,
+        "y": 590,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.harness.evolution",
+        "x": 590,
+        "y": 590,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.harness.versions",
+        "x": 590,
+        "y": 780,
+        "width": 360,
+        "height": 100
+      }
+    ],
+    "edges": [
+      {
+        "id": "view.impl.h02-state.edge.1",
+        "points": [
+          {
+            "x": 400,
+            "y": 80
+          },
+          {
+            "x": 470,
+            "y": 80
+          },
+          {
+            "x": 470,
+            "y": 150
+          },
+          {
+            "x": 590,
+            "y": 150
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-state.edge.2",
+        "points": [
+          {
+            "x": 400,
+            "y": 450
+          },
+          {
+            "x": 590,
+            "y": 450
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-state.edge.3",
+        "points": [
+          {
+            "x": 400,
+            "y": 260
+          },
+          {
+            "x": 500,
+            "y": 260
+          },
+          {
+            "x": 500,
+            "y": 190
+          },
+          {
+            "x": 590,
+            "y": 190
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-state.edge.4",
+        "points": [
+          {
+            "x": 400,
+            "y": 640
+          },
+          {
+            "x": 590,
+            "y": 640
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-state.edge.5",
+        "points": [
+          {
+            "x": 770,
+            "y": 690
+          },
+          {
+            "x": 770,
+            "y": 780
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "view.impl.h02-tour",
+    "width": 1000,
+    "height": 580,
+    "nodes": [
+      {
+        "id": "impl.robot.navigation",
+        "x": 40,
+        "y": 30,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.robot.motion",
+        "x": 590,
+        "y": 30,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.interaction",
+        "x": 590,
+        "y": 230,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.web.audio",
+        "x": 40,
+        "y": 230,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.actor.user",
+        "x": 40,
+        "y": 430,
+        "width": 360,
+        "height": 100
+      },
+      {
+        "id": "impl.system.team-runtime",
+        "x": 590,
+        "y": 430,
+        "width": 360,
+        "height": 100
+      }
+    ],
+    "edges": [
+      {
+        "id": "view.impl.h02-tour.edge.1",
+        "points": [
+          {
+            "x": 400,
+            "y": 80
+          },
+          {
+            "x": 590,
+            "y": 80
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-tour.edge.2",
+        "points": [
+          {
+            "x": 770,
+            "y": 130
+          },
+          {
+            "x": 770,
+            "y": 230
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-tour.edge.3",
+        "points": [
+          {
+            "x": 590,
+            "y": 280
+          },
+          {
+            "x": 400,
+            "y": 280
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-tour.edge.4",
+        "points": [
+          {
+            "x": 220,
+            "y": 330
+          },
+          {
+            "x": 220,
+            "y": 430
+          }
+        ]
+      },
+      {
+        "id": "view.impl.h02-tour.edge.5",
+        "points": [
+          {
+            "x": 400,
+            "y": 480
+          },
+          {
+            "x": 590,
+            "y": 480
+          }
+        ]
+      }
+    ]
+  }
+]

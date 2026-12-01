@@ -1,5 +1,5 @@
 {
-  "snapshot_id": "snapshot.main-f49ff2d9d495.paper-v1",
+  "snapshot_id": "snapshot.main-f08a69fee829.paper-v1",
   "kind": "teaching_source_trace",
   "runtime_executed": false,
   "scope": "软件调用链用于教学；业务路线由用户给定，未核实站点坐标、动作绑定、语音/访客确认或三机运行。",
@@ -85,7 +85,7 @@
         "note": "第四块的展示内容待接入；不下载或运行任何模型。"
       }
     ],
-    "interaction_note": "首版预设路线，讲解后等待访客/操作员确认。讲解内容待接入；目前没有核实可直接使用的导览语音确认端点。",
+    "interaction_note": "首版预设路线，讲解后等待访客/操作员交互确认。新版main有通用语音、意图和tour控制入口，但实验室三机导览的实际装配与确认语义仍未在本轮运行核实。讲解内容待接入。",
     "robot_note": "以29轴G1作为导览示意本体，左右按G1面向过道时自身视角。G2/M20是同框架本体适配对象，具体业务分工与活动provider未核实。"
   },
   "primary_flow_ids": [
@@ -110,7 +110,11 @@
     "flow.paper.cancellation": "view.paper.feedback-loops",
     "flow.paper.layered": "view.paper.execution-paths",
     "flow.paper.direct": "view.paper.execution-paths",
-    "flow.paper.code-as-policy": "view.paper.execution-paths"
+    "flow.paper.code-as-policy": "view.paper.execution-paths",
+    "flow.impl.rsi-r4": "view.impl.rsi",
+    "flow.impl.real2sim": "view.impl.real2sim",
+    "flow.impl.voice": "view.impl.voice",
+    "flow.impl.recovery": "view.impl.recovery"
   },
   "enrichments": [
     {

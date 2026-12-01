@@ -1,4 +1,13 @@
-export const SNAPSHOT='snapshot.main-f49ff2d9d495.paper-v1';
+export const SNAPSHOT='snapshot.main-f08a69fee829.paper-v1';
+export const PREVIOUS_SNAPSHOT='snapshot.main-f49ff2d9d495.paper-v1';
+export function archiveAddress(href:string):string|null{
+ const current=new URL(href);
+ if(current.pathname.includes('/versions/'+PREVIOUS_SNAPSHOT+'/'))return null;
+ if(new URLSearchParams(current.hash.split('?')[1]).get('v')!==PREVIOUS_SNAPSHOT)return null;
+ const archive=new URL('./versions/'+PREVIOUS_SNAPSHOT+'/',current);
+ archive.hash=current.hash;
+ return archive.href;
+}
 export const SECTIONS=['paper-overview','harness','paper-execution','implementation-overview','web','system','robot','robot-task','capabilities','body','hal-sal','simulation','feedback','deployment','comparison','mapping-records','interface-index','optimization','walkthrough'] as const;
 export type Section=typeof SECTIONS[number];
 export type Focus={kind:'object'|'mapping'|'chapter'|'view'|'group'|'edge'|'lookup'|'source';id:string};

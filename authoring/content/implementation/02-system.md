@@ -1,6 +1,6 @@
 # 02 SystemApp怎样组织和跟踪任务
 
-代码快照：main `f49ff2d9d49568f22100d7c3779abd654a442fbe`。本章是源码阅读与教学说明，不是P8运行报告。
+代码快照：main `f08a69fee82977631da3e74e834739315a14a504`。本章是源码阅读与教学说明，不是P8运行报告。
 
 <!-- claim:claim.impl.w09.02-system -->
 ## SystemApp大架构：从组织任务到验证结果
@@ -29,7 +29,7 @@
 
 这里的“规划”包含模型提案、受约束编译和运行中任务推进三个环节。因此不能把TeamPlanner一个类当成全部SystemApp，也不能把SystemApp直接等同论文S2。
 
-依据：[TeamPlanner](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_planner/runtime.py#L6-L65)；[SystemPlanJobs](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_planner/lifecycle/jobs.py#L12-L851)；[PlanningService](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_planner/lifecycle/proposals.py#L20-L1733)；[compile_plan](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_planner/domain/compilation/graph.py#L85-L131)；[src/system_app/system_app/modules/team_runtime/runtime.py](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_runtime/runtime.py)；[compile_proposal](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_planner/domain/compilation/proposal.py#L17-L56)；[src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py)；[src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py)。
+依据：[TeamPlanner](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_planner/runtime.py#L6-L65)；[SystemPlanJobs](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_planner/lifecycle/jobs.py#L13-L920)；[PlanningService](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_planner/lifecycle/proposals.py#L22-L1914)；[compile_plan](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_planner/domain/compilation/graph.py#L85-L131)；[src/system_app/system_app/modules/team_runtime/runtime.py](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_runtime/runtime.py#L1-L355)；[compile_proposal](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_planner/domain/compilation/proposal.py#L17-L56)；[src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py#L1-L226)；[src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py#L1-L173)。
 
 <!-- claim:claim.impl.system.01 -->
 ## 模型提案、技能编译、运行分派
@@ -38,7 +38,7 @@
 
 TeamPlanner负责与配置的模型服务交互；PlanningService保存提案和预览；compile_plan将技能调用展开为经过验证的单机任务；TeamRuntime拥有mission执行和持久状态。把这四件事分开，才知道失败是在“没有想出计划”“计划不合法”“没有派出去”还是“设备没完成”。
 
-来源：[TeamPlanner](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_planner/runtime.py#L6-L65)；[SystemPlanJobs](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_planner/lifecycle/jobs.py#L12-L851)；[PlanningService](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_planner/lifecycle/proposals.py#L20-L1733)；[compile_plan](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_planner/domain/compilation/graph.py#L85-L131)；[src/system_app/system_app/modules/team_runtime/runtime.py](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_runtime/runtime.py)。
+来源：[TeamPlanner](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_planner/runtime.py#L6-L65)；[SystemPlanJobs](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_planner/lifecycle/jobs.py#L13-L920)；[PlanningService](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_planner/lifecycle/proposals.py#L22-L1914)；[compile_plan](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_planner/domain/compilation/graph.py#L85-L131)；[src/system_app/system_app/modules/team_runtime/runtime.py](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_runtime/runtime.py#L1-L355)。
 
 <!-- claim:claim.impl.system.02 -->
 ## 任务图如何成立
@@ -47,7 +47,7 @@ TeamPlanner负责与配置的模型服务交互；PlanningService保存提案和
 
 编译器解析PlanDraft，检查节点数量/标识/依赖和环，再通过SkillCatalog查指定版本。每个robot_id需要服务端execution_contexts，包括profile_bindings、description、public_interfaces和instance_id。能力合同版本与实例必须匹配。模型提案不能通过parameters覆盖服务端模型和执行身份。
 
-来源：[compile_plan](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_planner/domain/compilation/graph.py#L85-L131)；[compile_proposal](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_planner/domain/compilation/proposal.py#L17-L56)。
+来源：[compile_plan](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_planner/domain/compilation/graph.py#L85-L131)；[compile_proposal](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_planner/domain/compilation/proposal.py#L17-L56)。
 
 <!-- claim:claim.impl.system.03 -->
 ## 图是计划，mission是本次运行
@@ -56,7 +56,7 @@ TeamPlanner负责与配置的模型服务交互；PlanningService保存提案和
 
 TeamRuntime.submit接收请求与TeamPlan，repository持久保存任务；分派依赖、资源和在线实例检查后经RobotClients.send发出Assignment。回调更新node_states、robot_runs和进度。执行结果进入验证回调，任务可能处于VERIFYING、NEEDS_ATTENTION或COMPLETED_UNVERIFIED。
 
-来源：[src/system_app/system_app/modules/team_runtime/runtime.py](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_runtime/runtime.py)；[src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py)；[src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py)。
+来源：[src/system_app/system_app/modules/team_runtime/runtime.py](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_runtime/runtime.py#L1-L355)；[src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py#L1-L226)；[src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py#L1-L173)。
 
 <!-- claim:claim.impl.system.04 -->
 ## 命令作用域与取消
@@ -65,7 +65,7 @@ TeamRuntime.submit接收请求与TeamPlan，repository持久保存任务；分�
 
 系统控制可以影响mission或其中指定机器人的执行范围；单机步骤边界控制又通过ControlAssignment传递。它们不等于直接清除所有设备驱动。理解取消时，要继续看远端是否接受、能力是否终结、STOP是否确认、持物或交接责任是否仍在。
 
-来源：[src/system_app/system_app/modules/team_runtime/runtime.py](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_runtime/runtime.py)；[src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py)；[src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py](https://github.com/gao377/agentic-embodied-system/blob/f49ff2d9d49568f22100d7c3779abd654a442fbe/src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py)。
+来源：[src/system_app/system_app/modules/team_runtime/runtime.py](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_runtime/runtime.py#L1-L355)；[src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py#L1-L226)；[src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py#L1-L173)。
 
 ## 本章接口入口
 
@@ -79,3 +79,14 @@ TeamRuntime.submit接收请求与TeamPlan，repository持久保存任务；分�
 ## 阅读边界
 
 本章核对公开入口、主要委托链和配置条件；不声称枚举每个算法内部函数。源码存在、配置装配路径已阅读与实际运行验收分开记录。所有本轮接口runtime为not_run，P8为未核实。
+
+<!-- claim:claim.impl.r03.delta-02-system -->
+## 新版如何扩展原主链
+
+**源码观察 · 固定 main f08a69fee829**
+
+SystemApp现在还组织可选RSI、语音任务桥和单机故障恢复，原规划→编译→分派→验证主干继续复用。RSI固定目标合同，改的是workpiece-processing Skill的说明和受约束transition_rules；候选通过原阶段编译与mission提交进入RobotApp。
+
+动态修订仍使用control_id与expected_revision。特定直接做检测/出料的表达可规范化为跳过未启动工序；已完成放置、已启动设备和持物剩余责任仍按原合同检查。当前事实、长期知识、执行证据和候选版本仓要分别阅读。
+
+依据截图：[factory_execution.py · execute_round](https://github.com/gao377/agentic-embodied-system/blob/f08a69fee82977631da3e74e834739315a14a504/src/system_app/system_app/modules/evolution_manager/lifecycle/factory_execution.py#L12-L72)。

@@ -7,7 +7,7 @@ import {Diagram} from './components/Diagram';
 import {SourcePreview} from './components/SourceEvidence';
 import {SearchDialog} from './components/SearchDialog';
 import {selectMapping,selectStep} from './lib/learning';
-import {parseRoute,formatRoute,clearDetail,clearPopup,withPopup,SNAPSHOT} from './lib/route';
+import {parseRoute,formatRoute,clearDetail,clearPopup,withPopup,SNAPSHOT,PREVIOUS_SNAPSHOT,archiveAddress} from './lib/route';
 import type {Route,Focus,Detail,Section} from './lib/route';
 import type {SearchDocument} from './lib/search';
 
@@ -21,6 +21,7 @@ function rememberPosition(){
  if(entry?.url===location.hash)history.replaceState({...history.state,scrollReader:{...entry,y:scrollY,dialogY:document.querySelector('dialog')?.scrollTop??0}},'');
 }
 function sectionFor(anchor:string):Section{
+ if(anchor.startsWith('chapter.research.'))return 'optimization';
  if(anchor.startsWith('chapter.paper')||anchor.startsWith('object:paper')||anchor.startsWith('reference:paper')||anchor.startsWith('view:view.paper')||anchor==='paper-overview')return 'paper-overview';
  if(['comparison','mapping-records','interface-index','optimization','walkthrough'].includes(anchor))return anchor as Section;
  return 'implementation-overview';
@@ -53,7 +54,7 @@ export default function App(){
  }
  useEffect(()=>{
   const previous=history.scrollRestoration;history.scrollRestoration='manual';
-  const pop=()=>{if(lastUrl.current===location.hash)return;lastUrl.current=location.hash;setNav({parsed:parseRoute(location.hash),entry:entryHere(),action:'restore',saved:Boolean(history.state?.scrollReader)});};
+  const pop=()=>{const archive=archiveAddress(location.href);if(archive){location.replace(archive);return;}if(lastUrl.current===location.hash)return;lastUrl.current=location.hash;setNav({parsed:parseRoute(location.hash),entry:entryHere(),action:'restore',saved:Boolean(history.state?.scrollReader)});};
   window.addEventListener('popstate',pop);window.addEventListener('hashchange',pop);window.addEventListener('scroll',rememberPosition,{passive:true});
   return()=>{window.removeEventListener('popstate',pop);window.removeEventListener('hashchange',pop);window.removeEventListener('scroll',rememberPosition);history.scrollRestoration=previous;};
  },[]);
@@ -129,9 +130,10 @@ export default function App(){
  const link=(anchor:string,title:string,className='')=><a href={formatRoute({section:sectionFor(anchor),snapshot:SNAPSHOT,anchor})} className={className} data-reader-focus={'toc:'+anchor} onClick={e=>{e.preventDefault();jump(anchor);}}>{title}</a>;
  type Toc=typeof book.toc[number];const tree=(items:Toc[])=><ul>{items.map(item=><li key={item.anchor+item.title}>{link(item.anchor,item.title,active===item.anchor?'active':'')}{item.children.length>0&&tree(item.children)}</li>)}</ul>;
  const activePaper=active.startsWith('chapter.paper')||active==='paper-overview';
+ const activeOptimization=active==='optimization'||active.startsWith('chapter.research.');
  const shareRoute=isPopup?{...route!}:{...route!,section:sectionFor(active),anchor:active};if(shareRoute.anchor==='walkthrough'&&!shareRoute.flow){shareRoute.flow=lesson.flow.id;shareRoute.step=lesson.step.id;}
  const shareUrl=new URL(formatRoute(shareRoute),location.href).href;
- return <><header className="topbar"><div className="topbar-inner"><a className="brand" href={formatRoute({section:'paper-overview',snapshot:SNAPSHOT})} onClick={e=>{e.preventDefault();jump('paper-overview');}}><span className="brand-mark">⌘</span><span>具身架构图谱<small>AGENTIC ROBOTICS ATLAS</small></span></a><nav aria-label="主要部分">{link('paper-overview','论文架构',activePaper?'active':'')}{link('implementation-overview','风行·天枢系统',!activePaper&&active!=='optimization'?'active':'')}{link('optimization','架构优化 · 留空',active==='optimization'?'active':'')}</nav><span className="edition">论文v1 · main f49ff2d9d495</span><div className="reading-tools"><button data-reader-focus="open-global-search" onClick={()=>open({kind:'lookup',id:'all'})}>搜索</button><button data-reader-focus="copy-reading-link" onClick={()=>{navigator.clipboard.writeText(shareUrl).then(()=>setCopied(true));}}>{copied?'已复制':'复制链接'}</button><span className="copy-status" aria-live="polite">{copied?'当前版本与位置已写入链接':''}</span></div></div></header>
- <div className="reading-layout continuous-layout"><aside className="sidebar"><div className="sidebar-sticky"><div className="toc-label">阅读目录 · 点击定位</div><nav className="fixed-book-toc" aria-label="完整阅读目录">{tree(book.toc)}</nav><div className="sidebar-foot"><span>22章 · 75接口 · 46条对应</span><span>固定版本 · 教学与运行分别说明</span></div></div></aside><main className="continuous-main"><Continuous route={route!} highlightIds={highlightIds} onReference={reference} onSources={showSources} onSourceIds={sourceIds} onFilter={filter} onCompare={compare} onStep={chooseStep} onStop={chooseStop} onJump={jump}/></main></div>
- <DetailDialog detail={route!.detail} focusKey={isPopup?f?.kind+':'+f?.id:undefined} summary={summary} wide={f?.kind==='view'||f?.kind==='source'} object={object} sourceIds={refs} onClose={close} onBack={back} onDetail={detail} restoreY={nav.entry.dialogY} restoreFocus={nav.entry.focus} onScroll={rememberPosition} onSource={id=>sourceIds([id])}/><footer><span>连续阅读 · 固定来源 · 优化提案0项</span><span>论文2611.18359v1 · 源码f49ff2d9d495 · P8未核实</span></footer></>;
+ return <><header className="topbar"><div className="topbar-inner"><a className="brand" href={formatRoute({section:'paper-overview',snapshot:SNAPSHOT})} onClick={e=>{e.preventDefault();jump('paper-overview');}}><span className="brand-mark">⌘</span><span>具身架构图谱<small>AGENTIC ROBOTICS ATLAS</small></span></a><nav aria-label="主要部分">{link('paper-overview','论文架构',activePaper?'active':'')}{link('implementation-overview','风行·天枢系统',!activePaper&&!activeOptimization?'active':'')}{link('optimization','架构优化 · 研究',activeOptimization?'active':'')}</nav><span className="edition">论文v1 · main {C.sources.find(s=>s.kind==='code')!.version.slice(0,12)}</span><a className="version-link" data-reader-focus="previous-version" href={'./versions/'+PREVIOUS_SNAPSHOT+'/'+formatRoute({...route!,snapshot:PREVIOUS_SNAPSHOT,focus:undefined,detail:undefined,anchor:undefined,compare:undefined,member:undefined,flow:undefined,step:undefined,stop:undefined})}>旧版 f49</a><div className="reading-tools"><button data-reader-focus="open-global-search" onClick={()=>open({kind:'lookup',id:'all'})}>搜索</button><button data-reader-focus="copy-reading-link" onClick={()=>{navigator.clipboard.writeText(shareUrl).then(()=>setCopied(true));}}>{copied?'已复制':'复制链接'}</button><span className="copy-status" aria-live="polite">{copied?'当前版本与位置已写入链接':''}</span></div></div></header>
+ <div className="reading-layout continuous-layout"><aside className="sidebar"><div className="sidebar-sticky"><div className="toc-label">阅读目录 · 点击定位</div><nav className="fixed-book-toc" aria-label="完整阅读目录">{tree(book.toc)}</nav><div className="sidebar-foot"><span>{C.chapters.length}章 · {C.interfaces.length}接口 · {C.mappings.length}条对应</span><span>固定版本 · 教学与运行分别说明</span></div></div></aside><main className="continuous-main"><Continuous route={route!} highlightIds={highlightIds} onReference={reference} onSources={showSources} onSourceIds={sourceIds} onFilter={filter} onCompare={compare} onStep={chooseStep} onStop={chooseStop} onJump={jump}/></main></div>
+ <DetailDialog detail={route!.detail} focusKey={isPopup?f?.kind+':'+f?.id:undefined} summary={summary} wide={f?.kind==='view'||f?.kind==='source'} object={object} sourceIds={refs} onClose={close} onBack={back} onDetail={detail} restoreY={nav.entry.dialogY} restoreFocus={nav.entry.focus} onScroll={rememberPosition} onSource={id=>sourceIds([id])}/><footer><span>连续阅读 · 固定来源 · 优化提案0项</span><span>论文2611.18359v1 · 源码{C.sources.find(s=>s.kind==='code')!.version.slice(0,12)} · 当前运行未复验</span></footer></>;
 }

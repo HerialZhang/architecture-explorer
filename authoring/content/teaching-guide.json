@@ -1,6 +1,6 @@
 {
   "kind": "engineering_interpretation",
-  "snapshot_id": "snapshot.main-f49ff2d9d495.paper-v1",
+  "snapshot_id": "snapshot.main-f08a69fee829.paper-v1",
   "purpose": "面向初学者的阅读组织；不修改正式接口事实或运行结论",
   "roles": [
     {
@@ -205,6 +205,300 @@
       "input": "带schema版本的请求文件或明确查询参数",
       "output": "公开能力请求、评估/查询结果",
       "explain": "这是显式CLI客户端，供调用已声明的公开能力合同。LocalTaskRuntime通常在进程内调用Router，不必每步绕过这个CLI。"
+    },
+    {
+      "id": "impl.system.config",
+      "name": "System配置",
+      "input": "运行版本/配置源",
+      "output": "面向模块的固定配置",
+      "explain": "System配置。逻辑模块不等于独立进程；这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.system.equipment",
+      "name": "设备与产线执行",
+      "input": "设备动作/故障复位请求",
+      "output": "设备进度、回执和事实",
+      "explain": "设备与产线执行。逻辑模块不等于独立进程；这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.system.evidence-store",
+      "name": "证据归档",
+      "input": "执行证据与来源",
+      "output": "可引用的证据包/工件",
+      "explain": "证据归档。逻辑模块不等于独立进程；这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.system.rsi-experiments",
+      "name": "改进与实验编排",
+      "input": "固定目标/Skill/执行证据",
+      "output": "候选、轮次及原链新尝试",
+      "explain": "改进与实验编排。逻辑模块不等于独立进程；这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.system.interaction",
+      "name": "语言与交互编排",
+      "input": "文字/声音/会话/任务事件",
+      "output": "意图、澄清、任务请求与语音播放",
+      "explain": "语言与交互编排。逻辑模块不等于独立进程；这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.system.knowledge-memory",
+      "name": "持久知识",
+      "input": "记忆写入与检索请求",
+      "output": "带来源的长期知识",
+      "explain": "持久知识。逻辑模块不等于独立进程；这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.system.reflection",
+      "name": "失败归因与候选建议",
+      "input": "证据/原Skill/固定目标",
+      "output": "结构化归因与Skill候选",
+      "explain": "失败归因与候选建议。逻辑模块不等于独立进程；这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.robot.config",
+      "name": "机器人配置绑定",
+      "input": "本体profile/版本配置",
+      "output": "本机配置与适配参数",
+      "explain": "机器人配置绑定。逻辑模块不等于独立进程；这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.robot.evidence-buffer",
+      "name": "机器人侧证据缓冲",
+      "input": "能力观察与结果",
+      "output": "可回传证据引用",
+      "explain": "机器人侧证据缓冲。逻辑模块不等于独立进程；这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.robot.protection",
+      "name": "本体保护",
+      "input": "本体反馈/故障",
+      "output": "停止或保护状态，仍由原边界执行",
+      "explain": "本体保护。逻辑模块不等于独立进程；这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.robot.state-estimation",
+      "name": "本体状态估计",
+      "input": "反馈与传感测量",
+      "output": "本体状态估计；不自动等于全局定位",
+      "explain": "本体状态估计。逻辑模块不等于独立进程；这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.system.application",
+      "name": "SystemApp装配根",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "SystemApp装配根。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.sim.equipment-service",
+      "name": "SIM设备HTTP服务与物理owner队列",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "SIM设备HTTP服务与物理owner队列。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.system.rsi-business",
+      "name": "BusinessSessions：业务尝试与阶段",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "BusinessSessions：业务尝试与阶段。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.rsi.skill-evolution",
+      "name": "R4归因与候选reflect_experiment",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "R4归因与候选reflect_experiment。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.real2sim.media-builder",
+      "name": "五阶段媒体场景构建",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "五阶段媒体场景构建。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.system.rsi-skills",
+      "name": "PlanningSkillVersions：版本仓",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "PlanningSkillVersions：版本仓。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.system.fault-recovery",
+      "name": "单机恢复协调器",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "单机恢复协调器。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.interaction.bus",
+      "name": "Interaction总线与运行生命周期",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "Interaction总线与运行生命周期。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.web.audio",
+      "name": "浏览器声音采集与播放",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "浏览器声音采集与播放。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.web.rsi",
+      "name": "RSI实验与归档展示",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "RSI实验与归档展示。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.rsi.archive",
+      "name": "固定档案读取",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "固定档案读取。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.web.real2sim",
+      "name": "Real2Sim页面入口",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "Real2Sim页面入口。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.real2sim.service",
+      "name": "Real2Sim服务与任务状态",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "Real2Sim服务与任务状态。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.real2sim.pipeline",
+      "name": "独立六阶段参考场景校准",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "独立六阶段参考场景校准。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.real2sim.compiler",
+      "name": "SceneGraph到MjSpec",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "SceneGraph到MjSpec。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.real2sim.refiner",
+      "name": "场景参数迭代",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "场景参数迭代。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.real2sim.vlm",
+      "name": "Real2Sim直连worker客户端",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "Real2Sim直连worker客户端。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.real2sim.export",
+      "name": "快照和独立预演",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "快照和独立预演。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.model-gateway",
+      "name": "共享模型网关",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "共享模型网关。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.deployment.model-supervisor",
+      "name": "System角色内模型进程监督",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "System角色内模型进程监督。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.worker.vlm",
+      "name": "Real2Sim指定VLM worker",
+      "input": "对应接口的明确请求与固定配置",
+      "output": "带来源的结果、状态或产物",
+      "explain": "Real2Sim指定VLM worker。这里记录固定源码职责，运行装配与效果另行验证。"
+    },
+    {
+      "id": "impl.harness.context",
+      "name": "本次规划的上下文",
+      "input": "目标文字、ContextStore、执行上下文、能力目录、知识",
+      "output": "规划事实及给TeamPlanner的模型上下文",
+      "explain": "为这一次规划组合当前事实、能力、已有任务及相关知识；不把模型窗口当作状态数据库。"
+    },
+    {
+      "id": "impl.harness.lifecycle",
+      "name": "装配与定时驱动",
+      "input": "系统节点、data_dir、Harness配置",
+      "output": "服务、上下文订阅、tick定时器；退出时取消定时器并关闭改进服务",
+      "explain": "在SystemApp中装配专门调度与改进服务，绑定验证证明并驱动0.1秒调度回调。"
+    },
+    {
+      "id": "impl.harness.service",
+      "name": "可信场景与批次入口",
+      "input": "场景、request_id、版本选择；execution/sensing事实",
+      "output": "静态预览、准入原因、批次受理回执与driver状态",
+      "explain": "把已配置场景、版本和可信执行事实组合成可提交批次；网页读取不推进执行。"
+    },
+    {
+      "id": "impl.harness.api",
+      "name": "批次准入、控制与核对",
+      "input": "有限程序、受信任务绑定、运行身份、frame或控制请求",
+      "output": "持久批次状态；必要时转交原TaskControl",
+      "explain": "混入TeamRuntime的批次接口，准入、控制、推进和核对均复用原任务运行时。"
+    },
+    {
+      "id": "impl.harness.compiler",
+      "name": "有限调度程序编译",
+      "input": "system.harness.v1、bindings、已注册条件",
+      "output": "规范化program与bindings，或具体合同错误",
+      "explain": "检查有限JSON调度程序和任务绑定；每个binding一个RobotAssignmentNode，所有任务同一robot_id。"
+    },
+    {
+      "id": "impl.harness.scheduler",
+      "name": "条件门与任务分派",
+      "input": "批次状态、绑定任务与新鲜frame",
+      "output": "原任务提交或等待/观察；核对已有结果后推进批次",
+      "explain": "检查事实、条件门、依赖及持物责任；先保存分派意图，再提交原TeamRuntime。"
+    },
+    {
+      "id": "impl.harness.store",
+      "name": "持久批次和控制回执",
+      "input": "准入、分派意图、任务回执、控制记录",
+      "output": "system.harness-state.v1批次状态与历史",
+      "explain": "使用MissionRepository既有SQLite连接保存批次与控制回执；重启未终态批次要求结果核对。"
+    },
+    {
+      "id": "impl.harness.evolution",
+      "name": "调度程序改进外环",
+      "input": "批次证据、请求标识、候选及验证标识",
+      "output": "分析/候选/验证作业与版本采用结果",
+      "explain": "组织分析、有限调度候选、独立验证请求和版本采用；与R4规划Skill链分开。"
+    },
+    {
+      "id": "impl.harness.validation",
+      "name": "独立配对验证",
+      "input": "candidate_id、配置中的case/预算/身份、独立runner",
+      "output": "验证作业、配对报告及publication_proof",
+      "explain": "从配置冻结评价条件，通过指定runner比较候选和基线，再生成可追溯验证制品。"
+    },
+    {
+      "id": "impl.harness.versions",
+      "name": "候选与采用版本",
+      "input": "程序制品、candidate_id、validation_id、expected_active",
+      "output": "候选记录、当前版本或拒绝原因",
+      "explain": "保存调度程序候选、作用域与当前采用版本；采用要求对应的独立验证证明。"
     }
   ],
   "task_example": {
@@ -222,9 +516,9 @@
   },
   "system_name": "风行·天枢系统",
   "system_intro": [
-    "把人的目标变成可组织、可执行、可验证的机器人任务，是这套系统的主线。先认识各层分工，再进入两套App内部；同一个图框表示一项职责，不保证它就是独立进程或容器。",
-    "SystemApp组织跨机器人的目标、计划、资源、分派和验证；每台RobotApp管理本机任务、能力和控制交接。HAL/SAL把共同合同适配到具体身体，设备或仿真提供测量，Web让人提出目标、检查计划并理解结果。",
-    "“风行·天枢系统”是本网站的栏目名称。以下依然解读同一固定main快照；G1、G2、M20是本体适配案例，源码存在、运行装配和实际验证分别说明。"
+    "先看整体：Web把目标交给SystemApp组织，RobotApp按公开任务执行，HAL/SAL连接具体本体；结果经验证回到公共上下文与全局态势。",
+    "然后分别读SystemApp与RobotApp总图，再顺着定位、导航、操作与运控逐层向下。RSI、Real2Sim、语音、故障恢复各有专项图，避免把不同闭环混成一条线。",
+    "当前固定源码为main f08a69fee829。P8源码身份已核实；服务实际装配、模型和物理运行未在本次网站更新复验。"
   ],
   "glossary": [
     [
@@ -274,6 +568,22 @@
     [
       "Source / Assembly / Runtime",
       "源码有实现、配置装配路径成立、实际运行得到证据，分别记录。"
+    ],
+    [
+      "RSI候选",
+      "固定目标下的规划Skill版本；登记、试验和全局采用分开。"
+    ],
+    [
+      "Real2Sim作业",
+      "媒体场景生成或独立参考校准；产物不自动进入生产provider。"
+    ],
+    [
+      "播放确认",
+      "浏览器实际播放回执，区别于TTS合成结束。"
+    ],
+    [
+      "故障恢复回执",
+      "与原任务失败分开保存；SIM复位不等于自主返航。"
     ]
   ],
   "app_maps": {
@@ -326,7 +636,41 @@
           "title": "持久记录与回读",
           "description": "保存证据和知识；任务状态由公共查询链回到Web。",
           "objects": [
-            "impl.system.evidence"
+            "impl.system.evidence-store",
+            "impl.system.knowledge-memory"
+          ]
+        },
+        {
+          "title": "交互与任务桥",
+          "description": "声音/文字进入原规划与确认链；播放状态独立。",
+          "objects": [
+            "impl.system.interaction"
+          ]
+        },
+        {
+          "title": "固定目标下改进",
+          "description": "可选装配；证据归因、候选版本和原链试验，不直接控制关节。",
+          "objects": [
+            "impl.system.rsi-experiments",
+            "impl.rsi.skill-evolution",
+            "impl.system.rsi-skills",
+            "impl.system.rsi-business"
+          ]
+        },
+        {
+          "title": "设备与故障",
+          "description": "原任务失败后，单独处理所属线复位和恢复回执。",
+          "objects": [
+            "impl.system.equipment",
+            "impl.system.fault-recovery"
+          ]
+        },
+        {
+          "title": "配置与通用归因",
+          "description": "模块包职责不等于部署进程；RSI只复用明确构件。",
+          "objects": [
+            "impl.system.config",
+            "impl.system.reflection"
           ]
         }
       ]
@@ -385,6 +729,16 @@
           "description": "本快照感知显示/会话走独立HTTP链，不强塞入能力Router。",
           "objects": [
             "impl.robot.perception"
+          ]
+        },
+        {
+          "title": "状态、保护与证据",
+          "description": "本体估计、保护和执行证据分别承担职责，不替代全局定位。",
+          "objects": [
+            "impl.robot.config",
+            "impl.robot.state-estimation",
+            "impl.robot.protection",
+            "impl.robot.evidence-buffer"
           ]
         }
       ]

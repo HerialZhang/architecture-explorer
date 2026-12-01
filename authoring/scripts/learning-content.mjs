@@ -21,10 +21,10 @@ export function createSearchDocuments(c,chapters,lessons,book,guide){
   if(contract)words.push(...contract.request_semantics,...contract.result_semantics,...contract.preconditions,...contract.failure_semantics,...['request_fields','feedback_fields','result_fields'].flatMap(k=>contract[k].map(f=>f.name+' '+f.meaning)),...contract.wire_types.flatMap(w=>[w.name,...w.fields.map(f=>f.name)]));
   add(contract?'interface':'module',o.id,o.title,location,words.join(' '),[o.id,r?.name??'',o.id.startsWith('impl.system')?'SystemApp 天枢':o.id.startsWith('impl.robot')?'RobotApp':''],book.objectAnchors[o.id]);
  }
- for(const ch of c.chapters)add('chapter',ch.id,ch.title,(ch.id.startsWith('chapter.paper')?'论文架构':'风行·天枢系统')+' / 正文',plain(chapters.find(x=>x.id===ch.id).html),[ch.id],ch.id);
+ for(const ch of c.chapters)add('chapter',ch.id,ch.title,(ch.id.startsWith('chapter.paper')?'论文架构':ch.id.startsWith('chapter.research')?'Harness研究 / 待讨论':'风行·天枢系统')+' / 正文',plain(chapters.find(x=>x.id===ch.id).html),[ch.id],ch.id);
  for(const m of c.mappings)add('mapping',m.id,m.title,'论文与系统 / 双向对应',[m.rationale,...m.covered,...m.not_covered,...m.from_ids.map(id=>objects.get(id).title),...m.to_ids.map(id=>objects.get(id).title)].join(' '),[m.id],'comparison');
  for(const v of c.views)add('view',v.id,v.title,'架构图 / '+v.section,v.scope_note+' '+v.object_ids.map(id=>objects.get(id).title).join(' '),[v.id],book.inlineViews.includes(v.id)?'view:'+v.id:'interface-index');
  for(const f of lessons){add('flow',f.id,f.title,'任务讲解 / 教学流程',f.steps.map(s=>s.title+' '+s.explanation).join(' '),[f.id],'walkthrough',{flow_id:f.id,step_id:f.steps[0].id});for(const s of f.steps)add('step',s.id,s.title,'任务讲解 / '+f.title,[s.explanation,s.request,s.feedback,s.control].join(' '),[s.id,...s.interface_ids],'walkthrough',{flow_id:f.id,step_id:s.id});}
- for(const s of c.sources)add('source',s.id,s.title,(s.kind==='paper'?'论文':'源码')+'依据截图',s.path+' '+s.symbol+' '+s.anchor,[s.id],s.kind==='paper'?'paper-overview':'implementation-overview');
+ for(const s of c.sources)add('source',s.id,s.title,(s.kind==='paper'?'论文':s.kind==='research'?'补充研究':'源码')+'依据截图',s.path+' '+s.symbol+' '+s.anchor,[s.id],s.kind==='paper'?'paper-overview':s.kind==='research'?'optimization':'implementation-overview');
  assert.equal(new Set(documents.map(d=>d.id)).size,documents.length);return documents;
 }

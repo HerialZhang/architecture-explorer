@@ -140,7 +140,8 @@
         "kind": {
           "enum": [
             "paper",
-            "code"
+            "code",
+            "research"
           ]
         },
         "title": {
@@ -431,7 +432,9 @@
             "ros_topic",
             "http_json",
             "python_api",
-            "process"
+            "process",
+            "websocket",
+            "file_protocol"
           ]
         },
         "upstream_ids": {

@@ -1,0 +1,19 @@
+{
+  "current_snapshot": "snapshot.main-f08a69fee829.paper-v1",
+  "paper": "2611.18359v1",
+  "code_commit": "f08a69fee82977631da3e74e834739315a14a504",
+  "versions": [
+    {
+      "id": "snapshot.main-f08a69fee829.paper-v1",
+      "label": "新版 main f08a69fee829",
+      "path": "./",
+      "status": "local_review_not_published"
+    },
+    {
+      "id": "snapshot.main-f49ff2d9d495.paper-v1",
+      "label": "已发布旧版 main f49ff2d9d495",
+      "path": "./versions/snapshot.main-f49ff2d9d495.paper-v1/",
+      "status": "published_archive"
+    }
+  ]
+}
