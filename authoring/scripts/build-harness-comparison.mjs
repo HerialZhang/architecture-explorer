@@ -42,7 +42,7 @@ ${d.compiler?`<section id="compiler"><p class="eyebrow">把“原工装编译模
 <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-top"><span>架构细节 · 固定候选</span><form method="dialog"><button class="detail-button" aria-label="关闭详情，返回原位置">关闭并返回</button></form></div><div id="detail-body"></div></dialog><script type="module" src="comparison.js"></script></body></html>`;
 const panelIds=new Set(['plan',...d.overview.map(o=>'layer-'+o.id),...d.changes.map(c=>'change-'+c.slug),...d.contracts.map(c=>'interface-'+c.id),...d.remaining_visual.map(r=>'remaining-'+r.id)]);
 for(const [,id] of html.matchAll(/data-panel="([^"]+)"/g))assert(panelIds.has(id),`Missing detail object: ${id}`);
-fs.writeFileSync(dir+'/index.html',html);
+fs.writeFileSync(dir+(d.reader?'/comparison-records.html':'/index.html'),html);
 console.log(`Harness comparison: ${d.changes.length} comparisons, ${d.contracts.length} interfaces, ${d.sources.length} sources.`);
 
 }

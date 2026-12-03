@@ -621,7 +621,8 @@
         "factory-owner",
         "factory-host",
         "factory-lifecycle",
-        "factory-condition"
+        "factory-condition",
+        "factory-owner-binding"
       ],
       "before_flow": [
         [
@@ -662,7 +663,9 @@
       "downstream": "现有工装编译函数 → 原计划保存/提交",
       "input": "record、body、robots",
       "output": "原业务绑定记录与原 TaskRequest/计划关联",
-      "conditions": "本次轮次、物料、Skill、标定按原合同；确认仍固定 revision/hash。"
+      "conditions": "本次轮次、物料、Skill、标定按原合同；确认仍固定 revision/hash。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "preview",
@@ -671,7 +674,9 @@
       "downstream": "现有工装工作流/编译模块",
       "input": "context、robot_id、object_id；skill、base_goals、base_goals_hash",
       "output": "graph、summary、issues",
-      "conditions": "只构造业务预览；不取得机器人控制权，不独立保存计划。"
+      "conditions": "只构造业务预览；不取得机器人控制权，不独立保存计划。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "business",
@@ -680,7 +685,9 @@
       "downstream": "SystemPlanJobs.create_stage",
       "input": "已持久业务值、attempt、Planning Skill 版本",
       "output": "保存 stage 意图并提交原规划作业",
-      "conditions": "robot_id 来自业务绑定；package_ref 必须由目录核验，不改变普通用户选机。"
+      "conditions": "robot_id 来自业务绑定；package_ref 必须由目录核验，不改变普通用户选机。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "context",
@@ -689,7 +696,9 @@
       "downstream": "ContextStore、SkillCatalog、KnowledgeMemory",
       "input": "objective_text，include_memory、include_active、bound_package",
       "output": "本次规划上下文",
-      "conditions": "现场事实和历史知识有不同来源；普通目录不因此暴露所有内部包。"
+      "conditions": "现场事实和历史知识有不同来源；普通目录不因此暴露所有内部包。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "results",
@@ -698,7 +707,13 @@
       "downstream": "TeamRuntime.step_verified、EvidenceStore、TeamVerifier",
       "input": "当前 key、future、实际 CapabilityResult",
       "output": "保存已核身份结果，推进原目标验证",
-      "conditions": "必须属于当前实际 Assignment、能力请求及生产实例；旧回调不能覆盖。"
+      "conditions": "必须属于当前实际 Assignment、能力请求及生产实例；旧回调不能覆盖。",
+      "sources": [
+        "results",
+        "result-identity"
+      ],
+      "kind": "ROS结果适配器中的异步回调与存储方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "verifier",
@@ -707,7 +722,9 @@
       "downstream": "原谓词 evaluate 与 provider reports",
       "input": "goals、results、facts、provider_reports",
       "output": "VerificationReport：verdict、goals、snapshot_id、reason",
-      "conditions": "required 失败为 UNSATISFIED，证据缺失为 UNKNOWN。任务状态终止不自动等于目标满足。"
+      "conditions": "required 失败为 UNSATISFIED，证据缺失为 UNKNOWN。任务状态终止不自动等于目标满足。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "control",
@@ -716,7 +733,9 @@
       "downstream": "原单机控制发送/回执、责任保存",
       "input": "runtime、command",
       "output": "原控制受理与后续状态",
-      "conditions": "暂停/取消受理、实际终止、holding/剩余责任分开；不新增自动关仿真。"
+      "conditions": "暂停/取消受理、实际终止、holding/剩余责任分开；不新增自动关仿真。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "receipt",
@@ -725,7 +744,9 @@
       "downstream": "原计划执行入口 → MissionReceipt → task/rejected",
       "input": "确认消息及当前 plan/revision/hash",
       "output": "原接受/拒绝消息，具体 reason",
-      "conditions": "无接受回执不宣布执行；传输未知仍按原合同。"
+      "conditions": "无接受回执不宣布执行；传输未知仍按原合同。",
+      "kind": "进程内函数 / 方法",
+      "entry": "原文字/语音确认消息链"
     },
     {
       "id": "broadcast",
@@ -734,7 +755,9 @@
       "downstream": "原 LLMClient 和消息生成",
       "input": "state、recent_events、mode、知识片段/llm",
       "output": "summary，再经原 voice_speak/chat_answer",
-      "conditions": "未知、READY 进度由程序生成；模型调用成功不证明内容正确或任务完成。"
+      "conditions": "未知、READY 进度由程序生成；模型调用成功不证明内容正确或任务完成。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "startup",
@@ -743,7 +766,9 @@
       "downstream": "原 EvidenceArtifacts 不可变存储",
       "input": "node、config、args 等原装配参数",
       "output": "带 startup_id 的进程记忆发布回执",
-      "conditions": "不自动恢复任务，不清算物料/设备/身体责任。"
+      "conditions": "不自动恢复任务，不清算物料/设备/身体责任。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "adopt",
@@ -752,7 +777,13 @@
       "downstream": "publication_proof、artifact 校验、原 active 事务",
       "input": "候选、validation_id、expected_active；或目标历史版本",
       "output": "采用/回滚事件与 active 版本",
-      "conditions": "ADOPT 要独立 PASS、improved、同 scope/版本/来源；trial 不得回滚采用。"
+      "conditions": "ADOPT 要独立 PASS、improved、同 scope/版本/来源；trial 不得回滚采用。",
+      "sources": [
+        "adopt",
+        "rollback"
+      ],
+      "kind": "进程内函数 / 方法",
+      "entry": "原版本API；完整工装公开入口包括 POST /rsi/plan-adoptions"
     },
     {
       "id": "rsi-spec",
@@ -761,7 +792,9 @@
       "downstream": "PlanningMujocoPairs → 原证据存储/资格评价",
       "input": "request_id、candidate_id；固定 validation specification",
       "output": "独立报告 artifact；随后 publication_proof 查询",
-      "conditions": "旧两目标规格保留；新增完整R4固定合同。原配对与采用规则不变，完整factory运行器尚未装配。"
+      "conditions": "旧两目标规格保留；新增完整R4固定合同。原配对与采用规则不变，完整工装运行器已有源码接线；新安装与实际运行未验收。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "candidate-history",
@@ -770,7 +803,9 @@
       "downstream": "原SQLite evolution_jobs持久表",
       "input": "candidate_id；原候选作业的kind和身份",
       "output": "原batch_id；无记录时保留原空关联",
-      "conditions": "内部来源查询；不扩容公开列表、不新增缓存或数据库表，不猜测来源。"
+      "conditions": "内部来源查询；不扩容公开列表、不新增缓存或数据库表，不猜测来源。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "paired-qualification",
@@ -779,7 +814,9 @@
       "downstream": "原固定配对、身份、计数、责任与改进判定",
       "input": "固定spec、baseline/candidate结果、对应SHA",
       "output": "原verdict/improved/reasons与指标；UNKNOWN保留来源原因",
-      "conditions": "诊断文字不成为新增资格规则；缺证仍UNKNOWN，原失败与对照分母保留。"
+      "conditions": "诊断文字不成为新增资格规则；缺证仍UNKNOWN，原失败与对照分母保留。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "public-validation",
@@ -788,7 +825,9 @@
       "downstream": "原作业记录 → publication_proof → ArtifactRef读验",
       "input": "job_id；不可变原请求与验收标准引用",
       "output": "ValidationJob / ValidationReport，沿原reason传递完整缺项",
-      "conditions": "候选、scope、标准与报告身份按原合同核验；作业COMPLETED不等于验证PASS。"
+      "conditions": "候选、scope、标准与报告身份按原合同核验；作业COMPLETED不等于验证PASS。",
+      "kind": "类型化进程内查询接口",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "sim-contract",
@@ -797,7 +836,9 @@
       "downstream": "原配对结果、不可变来源artifact、验证报告",
       "input": "原physics/contact日志摘要、关闭metrics、native_stop、公共mission结果；保留来源SHA",
       "output": "facri.sim-contract-evidence.v1：四域coverage / observations / missing / source_files / public_refs",
-      "conditions": "离线覆盖说明；完整日志不等于完整任务证明。DIAGNOSTIC_ONLY与HOLD_OBJECT保留，总verdict为UNKNOWN。"
+      "conditions": "离线覆盖说明；完整日志不等于完整任务证明。DIAGNOSTIC_ONLY与HOLD_OBJECT保留，总verdict为UNKNOWN。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "paired-collect",
@@ -806,7 +847,9 @@
       "downstream": "原sources.json → EvidenceArtifacts → qualify_sources",
       "input": "原owner状态与输出目录中的实际文件",
       "output": "原文件SHA、解析/失败计数、异步命令身份模式、观察接触计数与日志关闭回执",
-      "conditions": "不启动新控制进程，不修改物理日志生产者；错误和截断保留，不填零、不把观察接触数当违规数。"
+      "conditions": "不启动新控制进程，不修改物理日志生产者；错误和截断保留，不填零、不把观察接触数当违规数。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "factory-spec",
@@ -815,7 +858,9 @@
       "downstream": "EvidenceArtifacts → check_factory_validation_contract",
       "input": "spec、artifacts、candidate；原公开请求仍为 request_id / candidate_id",
       "output": "固定合同通过，或明确拒绝；不运行机器人",
-      "conditions": "完整R4场景、package_ref、physical_scope、固定目标和接收端配置身份一致。"
+      "conditions": "完整R4场景、package_ref、physical_scope、固定目标和接收端配置身份一致。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "factory-evidence",
@@ -824,7 +869,9 @@
       "downstream": "EvidenceArtifacts.read_artifact → fixed_factory_stage_results",
       "input": "spec、business、artifacts；run_id、epoch、skill_sha256",
       "output": "goal_results、stage_evidence_refs、business_goals_satisfied、missing_stage_receipts",
-      "conditions": "核不可变回执SHA、mission/plan、run/epoch/instance/model/scene和剩余责任；目标满足不授予安全资格。"
+      "conditions": "核不可变回执SHA、mission/plan、run/epoch/instance/model/scene和剩余责任；目标满足不授予安全资格。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "factory-stages",
@@ -833,7 +880,9 @@
       "downstream": "verify_source_pickup / with_pickup_evidence / fixed_goal_results",
       "input": "contract、已读取的阶段回执、原完整编译计划",
       "output": "全部固定目标的核验结果，保留 PENDING / UNKNOWN / UNSATISFIED",
-      "conditions": "复用原取料与搬运分段；不删除缺失目标、不修改控制权。"
+      "conditions": "复用原取料与搬运分段；不删除缺失目标、不修改控制权。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "rsi-evaluate",
@@ -842,7 +891,9 @@
       "downstream": "工装回执消费者 → evaluate_pairs → 不可变报告",
       "input": "固定spec、运行器rows、candidate/baseline Skill SHA",
       "output": "资格报告、原来源reasons、factory_goal_checks与证据引用",
-      "conditions": "配对、来源、安全和责任规则保留；factory runner尚未装配。"
+      "conditions": "配对、来源、安全和责任规则保留；factory runner已有源码接线；新安装与实际运行未验收。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "compiler-load",
@@ -851,7 +902,9 @@
       "downstream": "SkillCatalog 原目录",
       "input": "catalog",
       "output": "已核验的 Skill manifest 与 workflow",
-      "conditions": "workpiece-processing 唯一、模板和 workflow 合同保持；包摘要继续核对。"
+      "conditions": "workpiece-processing 唯一、模板和 workflow 合同保持；包摘要继续核对。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "compiler-draft",
@@ -860,7 +913,9 @@
       "downstream": "原 compile_plan / finish_plan",
       "input": "config、definition、profiles；run_id、plan_id、skill、process_memory",
       "output": "PlanDraft：原工序、能力参数与资源",
-      "conditions": "不新增工序模板；保留站位、标定、模型与 Skill 验证。"
+      "conditions": "不新增工序模板；保留站位、标定、模型与 Skill 验证。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "profile-produce",
@@ -869,16 +924,20 @@
       "downstream": "factory_validation_plan → 原编译器",
       "input": "正常四机产物、Skill目录、角色/安装/授权/条件引用",
       "output": "固定 profile path/sha256；未安装或运行",
-      "conditions": "不生成生产授权；源码存在不等于 profile 已在角色装配。"
+      "conditions": "不生成生产授权；源码存在不等于 profile 已在角色装配。",
+      "kind": "宿主机CLI调用的进程内配置生产函数",
+      "entry": "deployment/factory_validation.py prepare"
     },
     {
       "id": "factory-runner",
       "title": "FactoryMujocoPairs.validate_request(...)",
       "caller": "原 PlanningSkillValidation / PublicMujocoPairs",
-      "downstream": "宿主机 paired_factory → factory_system",
+      "downstream": "核验后返回原 run_pairs 准入边界",
       "input": "固定 spec、baseline/candidate Skill",
-      "output": "配对来源、原封存回执和诊断",
-      "conditions": "复用原锁/预算/关闭责任；资源未关闭不进入下一variant；未知不补成功。"
+      "output": "校验通过返回 None；不符合原规格时抛出原 ValueError。配对结果由 run_pairs 返回。",
+      "conditions": "复用原锁/预算/关闭责任；资源未关闭不进入下一variant；未知不补成功。",
+      "kind": "运行器中的规格准入方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "factory-host",
@@ -887,7 +946,9 @@
       "downstream": "原 PlanningSkillValidation / EvolutionJobs / 版本与证据",
       "input": "核验的 profile、原持久 RSI 目录、请求与候选ID",
       "output": "原持久作业与报告",
-      "conditions": "原世界关闭后使用；本轮未运行。System角色没有Docker权限；角色自动跨宿主机调度未实现。"
+      "conditions": "原世界关闭后使用；本轮未运行。System角色没有Docker权限；角色自动跨宿主机调度未实现。",
+      "kind": "宿主机CLI调用的进程内验证入口",
+      "entry": "deployment/factory_validation.py validate（本轮未运行）"
     },
     {
       "id": "factory-lifecycle",
@@ -896,7 +957,9 @@
       "downstream": "PlanningExperiments / PlanningSkillValidation / publication_proof",
       "input": "原 planning config、Skill目录、模型profile、可选验证profile/trial",
       "output": "实验服务、验证作业/查询/采用接线",
-      "conditions": "配置显式启用；缺runner仍UNAVAILABLE；planning_only不允许物理验证。"
+      "conditions": "配置显式启用；缺runner仍UNAVAILABLE；planning_only不允许物理验证。",
+      "kind": "进程内函数 / 方法",
+      "entry": "原SystemApp装配；公开验证查询/采用由原网关接入"
     },
     {
       "id": "selection",
@@ -905,7 +968,9 @@
       "downstream": "原 TeamPlan / validate_workpiece_cycle",
       "input": "正常四机编译产物、robots；run_id、scene_revision、skill",
       "output": "完整用户选机范围的 TeamPlan",
-      "conditions": "保持原 Skill、摘要、运行身份、生产线、依赖、资源与 ARM 校验。"
+      "conditions": "保持原 Skill、摘要、运行身份、生产线、依赖、资源与 ARM 校验。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     },
     {
       "id": "production",
@@ -914,7 +979,20 @@
       "downstream": "rebind_factory_cycle → 原 TaskRequest 构造",
       "input": "已选 TeamPlan、robots；run_id、request_id、business_graph、skill",
       "output": "绑定新生产轮次的 plan 与 production_cycle_id/material_refs slots",
-      "conditions": "复用既有重绑定；保留物料来源、目标、参数、资源与原工序。"
+      "conditions": "复用既有重绑定；保留物料来源、目标、参数、资源与原工序。",
+      "kind": "进程内函数 / 方法",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+    },
+    {
+      "id": "context-memory",
+      "title": "PlanningContext.context · 记忆检索段",
+      "kind": "进程内方法中的已核验调用段",
+      "caller": "PlanningContext.context",
+      "downstream": "memory.query → filter_process_memories → is_planning_knowledge",
+      "input": "include_memory；MemoryQuery 的 kinds、entity_refs、limit；当前config/map_ref",
+      "output": "functional_memory 与 memory_role=HISTORICAL_CONTEXT_NOT_LIVE_FACTS",
+      "conditions": "源码核验于调用者；历史记录按当前实体和适用性筛选。无记忆时仍按当前事实组织，不把历史位置当作现场事实。",
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
     }
   ],
   "sources": [
@@ -1638,7 +1716,7 @@
       "excerpt": "  62  def execute(launcher,profile,request,case,*,port,deadline,result,api):\n  63      from embodied_core.harness import digest\n  64      contract=profile['factory_contract'];prefix='factory.'+digest(str(launcher.CURRENT))[:24]\n  65      config=api(port,'/rsi/plan-config')\n  66      scene=next(s for s in config['scenarios'] if s['scenario_id']=='rsi-r4-workpiece')\n  67      if any(scene['contract'].get(k)!=v for k,v in contract.items() if k!='goal_predicates'):\n  68          raise ValueError('PLANNING_FACTORY_CONTRACT_MISMATCH')\n  69      # The condition is pinned in the native receiver configuration, not produced by a wait.\n  70      # Occupied windows begin after A/B device receipts; waiting before A would never trigger them.\n  71      from system_app.modules.evolution_manager.infrastructure.validation.factory import receiver_digest\n  72      from system_app.modules.evolution_manager.infrastructure.validation.profile import pinned\n  73      expected_profile=receiver_digest(pinned(case['receiver_profile']))\n  74      context=api(port,'/planning-context')['context']\n  75      equipment={r['equipment_id']:r for r in context['equipment']}\n  76      if any(equipment[s]['receiver_condition']['profile_sha256']!=expected_profile for s in ('B4','C4')):\n  77          raise ValueError('RSI_RECEIVER_EXPERIMENT_CHANGED')\n  78      session=api(port,'/rsi/plan-sessions',dict(request_id=prefix,scenario_id='rsi-r4-workpiece',objective_text=scene['objective_text']))\n  79      if session['goal_contract']!=contract:raise ValueError('PLANNING_FACTORY_CONTRACT_MISMATCH')\n  80      path='/rsi/plan-sessions/'+quote(session['session_id'])\n  81      session=api(port,path+'/advance',dict(request_id=prefix+'.plan',expected_revision=session['revision']))\n  82      while session['state'] in ('CREATED','PLANNING','CHECKING'):\n  83          if not launcher.state().get('supervisor_alive') or time.monotonic()>=deadline:\n  84              raise TimeoutError('PLANNING_TRIAL_PLAN_UNKNOWN')\n  85          time.sleep(.2);session=api(port,path)\n  86      if session['state']!='AWAITING_EXECUTION':\n  87          result['factory_session']=session\n  88          raise ValueError('PLANNING_TRIAL_PLAN_REJECTED:'+session['state'])\n  89      if session['rounds'][0]['planning_skill']['sha256']!=request['skill_sha256']:"
     },
     {
-      "id": "factory-owner",
+      "id": "factory-owner-binding",
       "path": "deployment/paired_factory.py",
       "symbol": "bind",
       "signature": "bind(profile, request, case, root)",
@@ -1688,6 +1766,30 @@
       "excerpt_end": 31,
       "sha256": "1abac64f482d96bb527fe3773ae8510ae8980ed8e7e2e5cda52b58994005e8d4",
       "excerpt": "  19  def check_receiver_experiment(profile,origin):\n  20      if (set(profile)-{'condition'}!={'profile_id','windows'} or profile.get('condition') not in (None,'ALL_CLEAR') or profile['profile_id']!='RSI_R4_RECEIVER_V1'\n  21              or origin!='SIM'\n  22              or set(profile['windows'])!={'B4','C4'}):\n  23          raise ValueError('RSI_RECEIVER_EXPERIMENT_INVALID')\n  24      for station,window in profile['windows'].items():\n  25          if (set(window)!={'after_station','blocked_for_s','reason'}\n  26                  or window['after_station'] != {'B4':'A4','C4':'B4'}[station]\n  27                  or type(window['blocked_for_s']) not in (int,float)\n  28                  or not np.isfinite(window['blocked_for_s'])\n  29                  or (window['blocked_for_s']!=0 if profile.get('condition')=='ALL_CLEAR' else window['blocked_for_s']<=0)\n  30                  or not isinstance(window['reason'],str) or not window['reason']):\n  31              raise ValueError('RSI_RECEIVER_WINDOW_INVALID')"
+    },
+    {
+      "id": "context-memory",
+      "path": "src/system_app/system_app/modules/team_planner/application/planning/context.py",
+      "symbol": "context",
+      "signature": "context(self, objective_text='', *, include_memory=True, include_active=False, bound_package=None)",
+      "line": 116,
+      "end_line": 153,
+      "excerpt_end": 147,
+      "sha256": "3624484ab40ddb35635dfb597fe8c055ff30a6adf0d951b07fd2fcf6469eb508",
+      "excerpt": " 116          entities = tuple([*facts['stations'], *expected, *(r['equipment_id'] for r in facts['equipment'])])\n 117          records = memory.query(MemoryQuery(kinds=('knowledge','procedure'),\n 118                                            entity_refs=entities, limit=6)) if memory else ()\n 119          if memory:\n 120              from embodied_core.spatial import MapRef\n 121              from system_app.modules.knowledge_memory import filter_process_memories\n 122              current_map=MapRef(**self.config['map_ref']) if self.config.get('map_ref') else None\n 123              records=filter_process_memories(memory,records,config=self.config,map_ref=current_map)\n 124          facts['functional_memory'] = [dict(record_id=r.record_id, kind=r.kind, text=r.text,\n 125              source_uri=r.source_uri, origin=r.origin, recorded_at_ns=r.recorded_at_ns,\n 126              entity_refs=r.entity_refs) for r in records\n 127              if is_planning_knowledge(r)]\n 128          facts['memory_role'] = 'HISTORICAL_CONTEXT_NOT_LIVE_FACTS'\n 129          if self.config.get('process_memory_applicability'):facts['process_memory_applicability']=dict(self.config['process_memory_applicability'])\n 130          if self.config.get('execution_scope') == 'CONTRACT_DEBUG_NO_PHYSICS':\n 131              facts['execution_scope'] = 'CONTRACT_DEBUG_NO_PHYSICS'\n 132              facts['capability_readiness_scope'] = 'CONTRACT_RECEPTION_ONLY_NOT_PHYSICAL_PROVIDER'\n 133              facts['object_source'] = 'DEBUG_CONFIG_NOT_LIVE_WORLD'\n 134          if self.config.get('production_workflow'):\n 135              from copy import deepcopy\n 136              facts['production_workflow'] = deepcopy(self.config['production_workflow'])\n 137          if self.config.get('map_ref'):\n 138              facts['map_ref'] = dict(self.config['map_ref'])\n 139          if self.availability_reader is not None:\n 140              facts['station_availability'] = self.availability_reader(facts)\n 141          # Bind occupancy/identity while preserving fresh sensing checks on every read.\n 142          # A new frame alone must not stale a still-correct plan.\n 143          semantic = dict(facts)\n 144          semantic.pop(\"sim_time_s\", None)\n 145          if 'station_availability' in facts:\n 146              semantic['station_availability'] = {station:{key:row.get(key) for key in\n 147                  ('state','run_id','epoch','scene_revision','model_identity')}",
+      "source_note": "此节选核验于固定产品的调用者文件；这里不展开提供者或重构起点的完整实现。"
+    },
+    {
+      "id": "context-enrich",
+      "path": "src/system_app/system_app/modules/team_planner/application/planning/context.py",
+      "symbol": "context",
+      "signature": "context(self, objective_text='', *, include_memory=True, include_active=False, bound_package=None)",
+      "line": 155,
+      "end_line": 153,
+      "excerpt_end": 175,
+      "sha256": "3624484ab40ddb35635dfb597fe8c055ff30a6adf0d951b07fd2fcf6469eb508",
+      "excerpt": "",
+      "source_note": "此节选核验于固定产品的调用者文件；这里不展开提供者或重构起点的完整实现。"
     }
   ],
   "presentation": {
@@ -2034,5 +2136,727 @@
       "interface-adopt",
       "retained"
     ]
-  ]
+  ],
+  "reader": {
+    "revision": "six-duties-v1",
+    "duties": [
+      {
+        "id": "dialogue",
+        "number": "01",
+        "title": "会话与对话状态",
+        "question": "我们现在在谈哪件事？",
+        "answer": "接续目标、追问、确认和控制意图。",
+        "steps": [
+          "conversation-binding",
+          "conversation-confirm"
+        ]
+      },
+      {
+        "id": "context",
+        "number": "02",
+        "title": "当前上下文",
+        "question": "眼下真实情况是什么？",
+        "answer": "组织本次决策需要的现场事实。",
+        "steps": [
+          "context-now",
+          "context-progress"
+        ]
+      },
+      {
+        "id": "memory",
+        "number": "03",
+        "title": "记忆与知识",
+        "question": "以前有什么可靠内容可用？",
+        "answer": "按来源和适用性使用历史经验。",
+        "steps": [
+          "memory-qualified",
+          "memory-kinds"
+        ]
+      },
+      {
+        "id": "planning",
+        "number": "04",
+        "title": "Skill、规划与编译",
+        "question": "这件事应该怎样组织？",
+        "answer": "把业务做法变成明确计划与版本。",
+        "steps": [
+          "planning-compiler",
+          "planning-input"
+        ]
+      },
+      {
+        "id": "execution",
+        "number": "05",
+        "title": "执行事实与业务核验",
+        "question": "实际做到哪里，完成了吗？",
+        "answer": "关联本次结果，核对固定业务目标。",
+        "steps": [
+          "execution-owners",
+          "execution-verdict"
+        ]
+      },
+      {
+        "id": "improvement",
+        "number": "06",
+        "title": "改进、验证与采用",
+        "question": "以后是否应该换一种做法？",
+        "answer": "基于证据比较，再决定采用版本。",
+        "steps": [
+          "evolution-provenance",
+          "evolution-adoption"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "conversation-binding",
+        "title": "先确定我们在谈哪件事",
+        "question": "一句“所有机器人”，怎样接回刚才的任务？",
+        "status": "原交互沿用 · 绑定已修复",
+        "current": "原对话状态接续目标与追问；业务阶段把已绑定 robot_id 和 package_ref 继续传给规划。",
+        "before": "普通选机和追问本来就有；已绑定的业务进入 stage/jobs 时曾丢失身份信息。",
+        "purpose": "用户补充的信息能接回同一任务，内部阶段也能使用已核实的绑定。",
+        "current_flow": [
+          {
+            "title": "目标与追问",
+            "subtitle": "原交互 / 会话状态"
+          },
+          {
+            "title": "业务绑定",
+            "subtitle": "BusinessSessions._new_stage"
+          },
+          {
+            "title": "本次规划作业",
+            "subtitle": "SystemPlanJobs.create_stage"
+          }
+        ],
+        "before_flow": [
+          {
+            "title": "目标与选机",
+            "subtitle": "原普通入口已存在"
+          },
+          {
+            "title": "已绑定的业务",
+            "subtitle": "进入 stage / jobs"
+          },
+          {
+            "title": "绑定信息遗漏",
+            "subtitle": "部分内部请求再次缺项"
+          }
+        ],
+        "interfaces": [
+          "business",
+          "context"
+        ],
+        "changes": [
+          "binding"
+        ],
+        "example": {
+          "user": "开始工装加工。／所有机器人。",
+          "system": "把“所有机器人”补入当前任务。若内部业务已绑定四号，后续阶段继续携带该身份。",
+          "meaning": "普通选机保持；修复的是绑定在调用链中丢失。"
+        },
+        "refs": [
+          "jobs"
+        ]
+      },
+      {
+        "id": "conversation-confirm",
+        "title": "确认、拒绝和取消都指向当前任务",
+        "question": "“确认执行”之后，系统究竟接受了什么？",
+        "status": "已修改 · 确认与控制合同沿用",
+        "current": "确认仍绑定 plan/revision/hash；拒绝携带原 reason。取消后，被取代的暂停/恢复回调不再覆盖当前状态。",
+        "before": "底层已有拒绝原因，交互转发曾丢失；旧控制回调也可能晚于取消返回并写回。",
+        "purpose": "对话给出准确原因和当前进展，同时保留真实执行方的控制与责任回执。",
+        "current_flow": [
+          {
+            "title": "确认明确版本",
+            "subtitle": "plan / revision / hash"
+          },
+          {
+            "title": "返回原受理或拒绝",
+            "subtitle": "SystemTaskNode + reason"
+          },
+          {
+            "title": "跟踪当前控制意图",
+            "subtitle": "原 scoped_control"
+          }
+        ],
+        "before_flow": [
+          {
+            "title": "确认 / 暂停 / 取消",
+            "subtitle": "原入口和控制链"
+          },
+          {
+            "title": "旧回执或拒绝返回",
+            "subtitle": "异步返回"
+          },
+          {
+            "title": "交互信息失真",
+            "subtitle": "具体原因丢失 / 状态被覆盖"
+          }
+        ],
+        "interfaces": [
+          "receipt",
+          "control"
+        ],
+        "changes": [
+          "interaction",
+          "control"
+        ],
+        "example": {
+          "user": "确认执行。／先取消四号的任务。",
+          "system": "分别报告任务是否受理、拒绝的具体原因，以及取消是否已由执行方确认。",
+          "meaning": "“收到请求”“受理任务”“实际停止”是不同事实。"
+        },
+        "refs": []
+      },
+      {
+        "id": "context-now",
+        "title": "先看现在，再决定下一步",
+        "question": "机器人、物料和设备此刻是什么情况？",
+        "status": "原事实链沿用 · 输入职责已整理",
+        "current": "PlanningContext.context 读取当前快照、能力、设备和责任，核实例与 run/scene 身份后组织本次输入。",
+        "before": "原来已有公共事实与规划快照；此次没有新建一套世界模型，也没有用历史记录替换现场。",
+        "purpose": "同一任务的决定能依据当前可用机器人、物料和设备，而不只依据一句话。",
+        "current_flow": [
+          {
+            "title": "当前公共事实",
+            "subtitle": "ContextStore / 执行与设备来源"
+          },
+          {
+            "title": "核本次身份与可用性",
+            "subtitle": "PlanningContext.context"
+          },
+          {
+            "title": "本次规划上下文",
+            "subtitle": "context + context_token"
+          }
+        ],
+        "before_flow": [
+          {
+            "title": "现场事实",
+            "subtitle": "原公共上下文"
+          },
+          {
+            "title": "规划快照",
+            "subtitle": "原 PlanningContext"
+          },
+          {
+            "title": "本轮整理其职责",
+            "subtitle": "保留原事实与身份合同"
+          }
+        ],
+        "interfaces": [
+          "context"
+        ],
+        "changes": [],
+        "example": {
+          "user": "现在可以送到加工区了吗？",
+          "system": "结合本次设备接收状态、物料持有者、机器人能力和剩余责任作判断。",
+          "meaning": "上下文回答“现在是什么情况”；历史经验只提供参考。"
+        },
+        "refs": []
+      },
+      {
+        "id": "context-progress",
+        "title": "让重启记录和播报跟随事实",
+        "question": "为什么重启了，或模型回答了，不等于任务做完？",
+        "status": "已修改 · 事实与表达分开",
+        "current": "每次启动使用自己的 startup_id 回执；非执行阶段的进度由状态生成，模型负责相应解释。",
+        "before": "同 case 重启的不可变记录可能发生身份冲突；部分进度文字依赖模型，不能保证与状态一致。",
+        "purpose": "把启动身份、任务进度与自然语言说明分清，避免把一段流畅回答当作执行结果。",
+        "current_flow": [
+          {
+            "title": "各次启动的记录",
+            "subtitle": "独立 startup_id"
+          },
+          {
+            "title": "实际生命周期状态",
+            "subtitle": "规划 / 待确认 / 执行"
+          },
+          {
+            "title": "按事实表达进度",
+            "subtitle": "BroadcastScheduler.summarize"
+          }
+        ],
+        "before_flow": [
+          {
+            "title": "重复初始化 / 状态输入",
+            "subtitle": "原启动与播报路径"
+          },
+          {
+            "title": "记录身份或措辞冲突",
+            "subtitle": "曾有已保存反例"
+          },
+          {
+            "title": "用户难判断实际进展",
+            "subtitle": "说明与事实可能脱节"
+          }
+        ],
+        "interfaces": [
+          "startup",
+          "broadcast"
+        ],
+        "changes": [
+          "startup",
+          "progress"
+        ],
+        "example": {
+          "user": "刚才重启后，现在到哪一步了？",
+          "system": "从当前状态和保存记录说明进度；没有本次执行事实时，不把历史成功说成现在完成。",
+          "meaning": "启动记录用于追溯；执行中责任恢复仍需单独验收。"
+        },
+        "refs": []
+      },
+      {
+        "id": "memory-qualified",
+        "title": "把相关记忆带进来，但保留它的身份",
+        "question": "以前发生过什么，怎样帮助这一次？",
+        "status": "已修改 · 统一知识资格判断",
+        "current": "按本次实体查询 knowledge/procedure，筛选过程适用性，再用 is_planning_knowledge 统一排除对话和纯解释内容。",
+        "before": "上下文与 enrich 曾分别判断知识资格，规则存在重复维护；历史知识也容易与当前事实混淆。",
+        "purpose": "可靠经验可以参与规划，同时保留来源、适用范围和“历史参考”的角色。",
+        "current_flow": [
+          {
+            "title": "相关历史记录",
+            "subtitle": "按实体与记录类型检索"
+          },
+          {
+            "title": "统一资格与适用性",
+            "subtitle": "filter / is_planning_knowledge"
+          },
+          {
+            "title": "本次历史参考",
+            "subtitle": "functional_memory · 非现场事实"
+          }
+        ],
+        "before_flow": [
+          {
+            "title": "持久知识已有保存",
+            "subtitle": "原 KnowledgeMemory"
+          },
+          {
+            "title": "两处分别判断资格",
+            "subtitle": "context / enrich"
+          },
+          {
+            "title": "规则重复维护",
+            "subtitle": "更难保持同一解释"
+          }
+        ],
+        "interfaces": [
+          "context-memory",
+          "context"
+        ],
+        "changes": [
+          "context"
+        ],
+        "example": {
+          "user": "上次工装在 B4，这次也从那里拿吗？",
+          "system": "上次记录是历史参考；本次工装位置仍读取当前上下文。",
+          "meaning": "这次改的是知识进入规划的边界，没有新建一个“记住一切”的系统。"
+        },
+        "refs": [
+          "knowledge"
+        ]
+      },
+      {
+        "id": "memory-kinds",
+        "title": "把经验、Skill、进度和证据放在正确位置",
+        "question": "为什么聊天记录、业务做法和执行证据要分开？",
+        "status": "原职责沿用 · 本页明确区分",
+        "current": "会话保存对话接续；任务记录保存本次进度；Skill 提供业务做法；EvidenceArtifacts 保存可核验的原始事实。",
+        "before": "这些部件原来已经存在；不能把它们统称为一份记忆，再从任意历史文字推断当前状态。",
+        "purpose": "以后查询“以前怎么做”“这次做到哪”“凭什么说成功”，都有合适的依据。",
+        "current_flow": [
+          {
+            "title": "业务做法",
+            "subtitle": "SkillCatalog + 原 Skill"
+          },
+          {
+            "title": "当前任务与进度",
+            "subtitle": "计划 / mission / 执行记录"
+          },
+          {
+            "title": "原始证据",
+            "subtitle": "不可变 ArtifactRef / 回执"
+          }
+        ],
+        "before_flow": [
+          {
+            "title": "原会话、Skill、存储",
+            "subtitle": "功能早已存在"
+          },
+          {
+            "title": "用途需要划清",
+            "subtitle": "职责说明层面的整理"
+          },
+          {
+            "title": "不是一次新建记忆库",
+            "subtitle": "没有宣称自动学习全部经历"
+          }
+        ],
+        "interfaces": [
+          "compiler-load",
+          "factory-evidence"
+        ],
+        "changes": [],
+        "example": {
+          "user": "你为什么说这一段完成了？",
+          "system": "依据这次任务的执行与目标核验记录回答；标准工序则来自对应 Skill。",
+          "meaning": "“做法”“进度”“历史经验”“原始证据”各有用途。"
+        },
+        "refs": []
+      },
+      {
+        "id": "planning-compiler",
+        "title": "场景提供业务内容，公共层组织计划",
+        "question": "“原工装编译模块”到底是哪几个函数？",
+        "status": "已修改 · 原工序与算法沿用",
+        "current": "workpiece_workflow 读 Skill/构造预览；factory_full_cycle 编译、选线、绑物料。PlanningService 保存版本、确认与提交。",
+        "before": "PlanningService 同时承担较多工装选择、轮次绑定、业务预览和公共生命周期组织。",
+        "purpose": "新场景可提供自己的业务构造，复用公共生命周期；成熟工装内容继续使用。",
+        "current_flow": [
+          {
+            "title": "工装业务真源与预览",
+            "subtitle": "workpiece_workflow.py"
+          },
+          {
+            "title": "原工序与本轮绑定",
+            "subtitle": "factory_full_cycle.py"
+          },
+          {
+            "title": "公共计划生命周期",
+            "subtitle": "PlanningService → TaskRequest"
+          }
+        ],
+        "before_flow": [
+          {
+            "title": "PlanningService",
+            "subtitle": "接收业务目标"
+          },
+          {
+            "title": "工装构造与公共组织混合",
+            "subtitle": "选择 / 轮次 / 预览"
+          },
+          {
+            "title": "保存、确认、提交",
+            "subtitle": "在同一组织位置承载"
+          }
+        ],
+        "interfaces": [
+          "compiler-load",
+          "compiler-draft",
+          "selection",
+          "production",
+          "planning"
+        ],
+        "changes": [
+          "planning"
+        ],
+        "example": {
+          "user": "以后换成实验室导览，要复制整套规划服务吗？",
+          "system": "导览提供站点、顺序和完成条件；公共层继续负责计划版本、确认与提交。",
+          "meaning": "这里说明复用方向；实验室当前是否装配完成须另行核实。"
+        },
+        "refs": [
+          "preview",
+          "compiler-rebind"
+        ]
+      },
+      {
+        "id": "planning-input",
+        "title": "把正确的包与预算交给原规划器",
+        "question": "模型最终看到什么，允许输出多少？",
+        "status": "已修改 · 原模型用途合同保持",
+        "current": "业务绑定包沿原调用链进入上下文，经 SkillCatalog 核验后参与输入；普通规划输出与时间预算对齐原网关用途。",
+        "before": "业务内部包不一定在普通发现目录；传递遗漏会导致输入缺包。请求方的 2048 上界也曾与普通网关 1024 冲突。",
+        "purpose": "规划器用正确的业务内容；合法请求能进入原边界，非法输入继续明确拒绝。",
+        "current_flow": [
+          {
+            "title": "业务绑定与目录核验",
+            "subtitle": "package_ref → 原 get/read"
+          },
+          {
+            "title": "组织本次模型输入",
+            "subtitle": "PlanningContext / enrich"
+          },
+          {
+            "title": "使用原用途预算",
+            "subtitle": "普通用途上限 1024 token / 60 s"
+          }
+        ],
+        "before_flow": [
+          {
+            "title": "业务绑定 / 请求配置",
+            "subtitle": "上游输入"
+          },
+          {
+            "title": "包传递或预算不一致",
+            "subtitle": "内部包缺失 / 2048 vs 1024"
+          },
+          {
+            "title": "请求在调用前被拒绝",
+            "subtitle": "未证明模型真正参与"
+          }
+        ],
+        "interfaces": [
+          "business",
+          "context"
+        ],
+        "changes": [],
+        "example": {
+          "user": "我指定的业务为什么没进入规划？",
+          "system": "先核绑定包与输入来源，再核用途配置；不靠扩大上限或静默截断让请求通过。",
+          "meaning": "普通任务预算与 RSI 反思用途是不同合同；这里没有合并成一个额度。"
+        },
+        "refs": [
+          "context-enrich",
+          "jobs"
+        ]
+      },
+      {
+        "id": "execution-owners",
+        "title": "全场组织与单机能力各归其位",
+        "question": "SystemApp 和 RobotApp 分别在做什么？",
+        "status": "沿用原执行链 · 没有重写操作运控",
+        "current": "SystemApp 组织依赖、资源和任务；RobotApp 兑现公开 Assignment，调用原 provider；HAL/SAL 适配具体本体和执行器。",
+        "before": "原公开执行、定位导航、操作运控与本体适配已存在；本次重构保留这条成熟能力链。",
+        "purpose": "多机器人共享任务组织，本体差异留在能力和适配边界，减少场景之间重复实现。",
+        "current_flow": [
+          {
+            "title": "SystemApp / TeamRuntime",
+            "subtitle": "组织全场、分派与跟踪"
+          },
+          {
+            "title": "RobotApp / 原 Assignment",
+            "subtitle": "兑现单机能力"
+          },
+          {
+            "title": "原 provider / HAL·SAL",
+            "subtitle": "定位、导航、操作、运控与本体"
+          }
+        ],
+        "before_flow": [
+          {
+            "title": "原 SystemApp",
+            "subtitle": "已有任务组织"
+          },
+          {
+            "title": "原 RobotApp",
+            "subtitle": "已有公开能力链"
+          },
+          {
+            "title": "原操作运控与适配",
+            "subtitle": "保持，不标为本轮新增"
+          }
+        ],
+        "interfaces": [
+          "planning",
+          "control",
+          "results"
+        ],
+        "changes": [],
+        "example": {
+          "user": "导航到位了，是不是加工任务就完成了？",
+          "system": "到位是其中一项能力事实，整个任务仍要核对后续工序和固定业务目标。",
+          "meaning": "全场任务完成由业务目标判断，不由单个能力返回替代。"
+        },
+        "refs": []
+      },
+      {
+        "id": "execution-verdict",
+        "title": "先认结果身份，再判断业务完成",
+        "question": "上一轮迟到的回执，会不会污染这一轮？",
+        "status": "已修改 · 结果与验收职责收敛",
+        "current": "ExecutionResults 核当前 Assignment/能力请求，再关联事实；保留未替换机器人的合法结果。TeamVerifier 汇总固定业务目标。",
+        "before": "旧缓存与查询回调可能命中复用步骤；任务级目标汇总也存在重复职责。",
+        "purpose": "同一结果属于哪次任务更明确，执行结束与业务完成各有依据。",
+        "current_flow": [
+          {
+            "title": "当前派发身份",
+            "subtitle": "Assignment + 能力请求"
+          },
+          {
+            "title": "关联实际执行事实",
+            "subtitle": "ExecutionResults"
+          },
+          {
+            "title": "核固定业务目标",
+            "subtitle": "TeamVerifier → 三态结论"
+          }
+        ],
+        "before_flow": [
+          {
+            "title": "步骤名称再次使用",
+            "subtitle": "旧 Assignment 已被替换"
+          },
+          {
+            "title": "旧缓存 / 异步查询晚到",
+            "subtitle": "仍可能写回当前步骤"
+          },
+          {
+            "title": "目标汇总职责分散",
+            "subtitle": "更难解释最终结论"
+          }
+        ],
+        "interfaces": [
+          "results",
+          "verifier"
+        ],
+        "changes": [
+          "results"
+        ],
+        "example": {
+          "user": "为什么不能直接拿刚才成功的抓取结果？",
+          "system": "先确认它属于当前实际请求；未替换机器人的合法结果仍可保留。",
+          "meaning": "收到输入、受理任务、执行结束、业务目标满足，是四个不同判断。"
+        },
+        "refs": []
+      },
+      {
+        "id": "evolution-provenance",
+        "title": "从原证据定位原因，并选对比较基线",
+        "question": "一个失败，究竟应该修改哪一层？",
+        "status": "已修改 · 来源与基线更明确",
+        "current": "候选从持久记录查回原批次；UNKNOWN 保留具体缺项。多代候选与当前 active 祖先比较，谱系父版本单独保留。",
+        "before": "只扫描最近 100 条作业可能丢旧候选来源；部分 UNKNOWN 原因被汇总裁掉；V2 曾误取未采用 V1 作基线。",
+        "purpose": "先分清规划、接口、环境和能力问题，再决定改什么；比较对象与证据能追溯。",
+        "current_flow": [
+          {
+            "title": "原任务批次与失败",
+            "subtitle": "持久 candidate_batch / 原证据"
+          },
+          {
+            "title": "保留确切缺项",
+            "subtitle": "UNKNOWN + reasons"
+          },
+          {
+            "title": "选择采用对照基线",
+            "subtitle": "当前 active 祖先 ≠ 谱系父版本"
+          }
+        ],
+        "before_flow": [
+          {
+            "title": "最近作业窗口",
+            "subtitle": "旧来源可能查不到"
+          },
+          {
+            "title": "汇总裁掉部分原因",
+            "subtitle": "只剩笼统 UNKNOWN"
+          },
+          {
+            "title": "候选直接对父版本",
+            "subtitle": "父版本可能尚未采用"
+          }
+        ],
+        "interfaces": [
+          "candidate-history",
+          "public-validation",
+          "rsi-spec"
+        ],
+        "changes": [
+          "provenance",
+          "reasons",
+          "baseline"
+        ],
+        "example": {
+          "user": "V2 是在 V1 上改的，为什么还要和 V0 比？",
+          "system": "如果当前真正采用的是 V0，独立采用验证就应与 V0 对比；V1 仍保留在候选谱系中。",
+          "meaning": "候选继承关系和正式采用的对照对象，各自承担不同责任。"
+        },
+        "refs": []
+      },
+      {
+        "id": "evolution-adoption",
+        "title": "独立比较后，再决定是否采用",
+        "question": "“建议看起来更好”，怎样变成正式版本？",
+        "status": "代码接线已实现 · 安装与运行待验",
+        "current": "固定完整工装 profile，经宿主机原 factory owner 取得独立回执；原验证与 publication_proof 判断，adopt/rollback 保留资格。",
+        "before": "旧两个目标运行器不能承担完整工装；缺正式 profile/owner/lifecycle 接线。trial 也曾可通过 rollback 绕过资格。",
+        "purpose": "改进必须证明没有漏目标或责任，再进入正式版本；软件检查不会自动授予独立资格。",
+        "current_flow": [
+          {
+            "title": "固定目标与来源",
+            "subtitle": "完整 profile / 原编译器"
+          },
+          {
+            "title": "独立 baseline / candidate",
+            "subtitle": "原 owner · trial 不改 active"
+          },
+          {
+            "title": "原资格与版本采用",
+            "subtitle": "publication_proof / expected_active"
+          }
+        ],
+        "before_flow": [
+          {
+            "title": "旧两个目标验证",
+            "subtitle": "与完整工装范围不同"
+          },
+          {
+            "title": "完整工装接线缺项",
+            "subtitle": "配置 / owner / 生命周期"
+          },
+          {
+            "title": "版本资格存在反例",
+            "subtitle": "trial 回滚可能成为 active"
+          }
+        ],
+        "interfaces": [
+          "profile-produce",
+          "factory-host",
+          "factory-evidence",
+          "paired-qualification",
+          "sim-contract",
+          "adopt"
+        ],
+        "changes": [
+          "rollback",
+          "safety",
+          "factory"
+        ],
+        "example": {
+          "user": "新的接续做法已经通过软件检查，可以直接采用吗？",
+          "system": "还要核实际独立配对、安全与剩余责任。目前完整证据不足，资格仍是 UNKNOWN。",
+          "meaning": "宿主机显式入口已有代码；角色自动跨宿主机调度未实现，新安装和真实运行尚待验收。"
+        },
+        "refs": []
+      }
+    ],
+    "intro": "从一段对话出发，看系统怎样接续需求、理解现场、利用经验、组织执行，并用证据判断完成与改进。",
+    "memory_types": [
+      [
+        "对话状态",
+        "现在在追问选机",
+        "接续这段对话"
+      ],
+      [
+        "当前上下文",
+        "这次谁持有工装",
+        "支持此刻决策"
+      ],
+      [
+        "任务进度",
+        "本任务哪些目标已满足",
+        "继续同一任务"
+      ],
+      [
+        "历史记忆",
+        "过去发生过什么",
+        "提供有来源的经验"
+      ],
+      [
+        "Skill",
+        "标准业务怎样做",
+        "提供工序与做法"
+      ],
+      [
+        "原始证据",
+        "这次请求、回执与核验",
+        "支持追溯和结论"
+      ]
+    ]
+  }
 }

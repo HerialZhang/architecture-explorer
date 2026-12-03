@@ -1,10 +1,10 @@
 {
-  "website_commit": "83b66aba393ee2c875d0d9879b92b570c461803d",
+  "website_commit": "98ff9a94112c3736813086114fb62330191f61c4",
   "snapshot_id": "snapshot.main-f08a69fee829.paper-v1",
   "paper": "2611.18359v1",
   "code": "f08a69fee82977631da3e74e834739315a14a504",
   "robot_runtime_verified": false,
-  "artifact_sha256": "00cd599f731139325e796ce71c0781b01436f805b354cbb336263394e5765c58",
+  "artifact_sha256": "5aacda42c1824f1e9942bc7ef3902715544c2006de185795c22db082e1f5d2f8",
   "site_files": [
     {
       "path": "site/.nojekyll",
@@ -17,13 +17,13 @@
       "bytes": 52976
     },
     {
-      "path": "site/assets/index-S4S-8t_y.js",
-      "sha256": "46bea645b66c79d60bc9b979dc8b58cb11b637838b2622bd236d185ca9cb5de6",
-      "bytes": 3021173
+      "path": "site/assets/index-BhHoSpy0.js",
+      "sha256": "374e3d784bd03cfe3fc79704d24a71a2b528894430c3366a83cddc398f53723d",
+      "bytes": 3021178
     },
     {
       "path": "site/build-info.json",
-      "sha256": "98ca7122d9d70cace91d72fe65b73abdb7889a4dfc4a9f5ef8bd365ff4af2477",
+      "sha256": "2363456ab4657c2d08803a57724a79a63061b2c074b712f21654198be733ae26",
       "bytes": 239
     },
     {
@@ -138,8 +138,13 @@
     },
     {
       "path": "site/candidates/harness-fcf0e4ce/candidate.json",
-      "sha256": "f5bc1ae5f2a53f6f092489b8d6de63c89b9c3cf71cb1d0f6014b857e5c42f97c",
-      "bytes": 197317
+      "sha256": "65985312e88ba9f9893dd460263a77a44ec36f96e947c6b9efe3cfc5207b0235",
+      "bytes": 232988
+    },
+    {
+      "path": "site/candidates/harness-fcf0e4ce/comparison-records.html",
+      "sha256": "e67868cd1166fd4bc7aef11bfd9d6e57a1cd8899460f2c88461cfc3e2db2bb7f",
+      "bytes": 53935
     },
     {
       "path": "site/candidates/harness-fcf0e4ce/comparison.css",
@@ -148,18 +153,23 @@
     },
     {
       "path": "site/candidates/harness-fcf0e4ce/comparison.js",
-      "sha256": "9e997cc7a53394fb30fb61dff3ac5e33d16a84e0d192a7c78016cbee5bad046b",
-      "bytes": 4384
+      "sha256": "f10abef8732df5eb560519ad77084f4009d63cc0fbc3aa7f84f9c5ac15c9d5bf",
+      "bytes": 5567
     },
     {
       "path": "site/candidates/harness-fcf0e4ce/index.html",
-      "sha256": "96167a30ad2b543ace3ac0ec9ca24fc17d923ffca37402f3a8fb7d06527552b1",
-      "bytes": 53705
+      "sha256": "2e4c5c468638d065b716f3bf1488b561b51f9409c8a50f3e1aa854d394dd8ed8",
+      "bytes": 64684
     },
     {
       "path": "site/candidates/harness-fcf0e4ce/plan.md",
       "sha256": "baca3dbb61c9065526c6e2afdfc13482ff8d601a981746736ffad8221227aea7",
       "bytes": 25266
+    },
+    {
+      "path": "site/candidates/harness-fcf0e4ce/reader.css",
+      "sha256": "ca5bcfeb65b8449047af568e91cb66886f8f2cbf9170c1d2998a61be48e6e22d",
+      "bytes": 11111
     },
     {
       "path": "site/credits.txt",
@@ -168,7 +178,7 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "d7044599798673a2bcc313fdd8a57f061ee8e654a5352a3d66199f674aa8d75c",
+      "sha256": "b23f178c6f2ccab73bb718f3c7643280f2ba7ac718c38d0e30fcb6dea3e3e308",
       "bytes": 543
     },
     {
@@ -4350,8 +4360,8 @@
     },
     {
       "path": "authoring/docs/MAINTENANCE.public.md",
-      "sha256": "eb847bd4bc4f6bb24812ca5b2a9bb548bde420013d796d8b99101867a7b76c74",
-      "bytes": 6988
+      "sha256": "696e00324f3c7ac8b12f72a2a774b393797e8b16b1d16668444bd436ce49b58c",
+      "bytes": 8008
     },
     {
       "path": "authoring/GLOSSARY.md",
@@ -4370,8 +4380,8 @@
     },
     {
       "path": "authoring/package.json",
-      "sha256": "28deed07066ab6c77966d879346e3f886113d9b15cc3a319d060d108de8c2091",
-      "bytes": 953
+      "sha256": "145e43b9a15f83acc374bc8ea8f9de9c0cc79055cb3ff35e825e508c393786ef",
+      "bytes": 994
     },
     {
       "path": "authoring/public/candidates/harness-3469b9775/candidate.css",
@@ -4485,8 +4495,13 @@
     },
     {
       "path": "authoring/public/candidates/harness-fcf0e4ce/candidate.json",
-      "sha256": "f5bc1ae5f2a53f6f092489b8d6de63c89b9c3cf71cb1d0f6014b857e5c42f97c",
-      "bytes": 197317
+      "sha256": "65985312e88ba9f9893dd460263a77a44ec36f96e947c6b9efe3cfc5207b0235",
+      "bytes": 232988
+    },
+    {
+      "path": "authoring/public/candidates/harness-fcf0e4ce/comparison-records.html",
+      "sha256": "e67868cd1166fd4bc7aef11bfd9d6e57a1cd8899460f2c88461cfc3e2db2bb7f",
+      "bytes": 53935
     },
     {
       "path": "authoring/public/candidates/harness-fcf0e4ce/comparison.css",
@@ -4495,18 +4510,23 @@
     },
     {
       "path": "authoring/public/candidates/harness-fcf0e4ce/comparison.js",
-      "sha256": "9e997cc7a53394fb30fb61dff3ac5e33d16a84e0d192a7c78016cbee5bad046b",
-      "bytes": 4384
+      "sha256": "f10abef8732df5eb560519ad77084f4009d63cc0fbc3aa7f84f9c5ac15c9d5bf",
+      "bytes": 5567
     },
     {
       "path": "authoring/public/candidates/harness-fcf0e4ce/index.html",
-      "sha256": "96167a30ad2b543ace3ac0ec9ca24fc17d923ffca37402f3a8fb7d06527552b1",
-      "bytes": 53705
+      "sha256": "2e4c5c468638d065b716f3bf1488b561b51f9409c8a50f3e1aa854d394dd8ed8",
+      "bytes": 64684
     },
     {
       "path": "authoring/public/candidates/harness-fcf0e4ce/plan.md",
       "sha256": "baca3dbb61c9065526c6e2afdfc13482ff8d601a981746736ffad8221227aea7",
       "bytes": 25266
+    },
+    {
+      "path": "authoring/public/candidates/harness-fcf0e4ce/reader.css",
+      "sha256": "ca5bcfeb65b8449047af568e91cb66886f8f2cbf9170c1d2998a61be48e6e22d",
+      "bytes": 11111
     },
     {
       "path": "authoring/public/source-images/h02-20261130/source.h02.c01.png",
@@ -8395,8 +8415,13 @@
     },
     {
       "path": "authoring/scripts/build-harness-comparison.mjs",
-      "sha256": "5b5830cf2f4d7bb644ecae7742b7324a0fe1e4623b37546b3829e3ed9c99725a",
-      "bytes": 14401
+      "sha256": "eaf9bfa4f3e712b0aaad8679ebe34c51778b0c75f60da92fe83f1a67e46ae2d6",
+      "bytes": 14439
+    },
+    {
+      "path": "authoring/scripts/build-harness-reader.mjs",
+      "sha256": "de44dda17d6a2d6476919b42914734300ce4ea74fb2137e222cd8620f314d03e",
+      "bytes": 12929
     },
     {
       "path": "authoring/scripts/chapter-html.mjs",
@@ -8460,8 +8485,8 @@
     },
     {
       "path": "authoring/src/components/Continuous.tsx",
-      "sha256": "a28c55f246117dc6051b82ffaba6ca3f76b290847bf8235d4f7ec97fbb2fd4c1",
-      "bytes": 8969
+      "sha256": "4f560dbc809f7cd844cca5331584c9cafb8cace48f2f4d0ea1fada91a8e12d9b",
+      "bytes": 8974
     },
     {
       "path": "authoring/src/components/Details.tsx",
