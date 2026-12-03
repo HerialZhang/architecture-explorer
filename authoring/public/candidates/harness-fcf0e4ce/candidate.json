@@ -669,7 +669,9 @@
       "module_id": "planning",
       "symbol": "PlanningService.bind_factory_batch",
       "path": "src/system_app/system_app/modules/team_planner/lifecycle/proposals.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "PlanningService",
+      "purpose": "把正常发布使用的工装计划按本次选机、生产轮次和物料重新绑定，再交回原计划生命周期。"
     },
     {
       "id": "preview",
@@ -684,7 +686,9 @@
       "module_id": "planning",
       "symbol": "build_workpiece_preview",
       "path": "src/system_app/system_app/modules/team_planner/domain/compilation/workpiece_workflow.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "工装编译层 build_workpiece_preview",
+      "purpose": "把用户指定的工装意图与机器人整理成业务预览，让用户能核对原工序和角色。"
     },
     {
       "id": "business",
@@ -696,10 +700,12 @@
       "conditions": "robot_id 来自业务绑定；package_ref 必须由目录核验，不改变普通用户选机。",
       "kind": "进程内函数 / 方法",
       "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
-      "module_id": "jobs",
+      "module_id": "business-sessions",
       "symbol": "BusinessSessions._new_stage",
       "path": "src/system_app/system_app/modules/team_planner/lifecycle/business.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "BusinessSessions",
+      "purpose": "为通用业务会话创建下一阶段，固定业务上下文和 Planning Skill 后调用原规划作业。"
     },
     {
       "id": "context",
@@ -714,7 +720,9 @@
       "module_id": "context",
       "symbol": "PlanningContext.context",
       "path": "src/system_app/system_app/modules/team_planner/application/planning/context.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "PlanningContext",
+      "purpose": "把本次可用的机器人、现场事实、Skill 目录和相关历史参考组装为规划输入。"
     },
     {
       "id": "results",
@@ -733,7 +741,9 @@
       "module_id": "verification",
       "symbol": "ExecutionResults._received / _store_result",
       "path": "src/system_app/system_app/adapters/ros/verification_results.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "ExecutionResults",
+      "purpose": "收集并核对当前 Assignment 的能力结果，避免旧任务事件或旧异步查询覆盖本轮事实。"
     },
     {
       "id": "verifier",
@@ -748,7 +758,9 @@
       "module_id": "verification",
       "symbol": "TeamVerifier.verify_mission",
       "path": "src/system_app/system_app/modules/team_verifier/runtime.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "TeamVerifier",
+      "purpose": "按完整计划的目标汇总机器人、设备和感知证据，给出满足、不满足或未知。"
     },
     {
       "id": "control",
@@ -763,7 +775,9 @@
       "module_id": "team",
       "symbol": "scoped_control.control",
       "path": "src/system_app/system_app/modules/team_runtime/application/scoped_control.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "TeamRuntime 的 scoped_control",
+      "purpose": "把暂停、恢复和取消作用到用户选定的机器人范围，跟踪受理、实际结束与剩余责任。"
     },
     {
       "id": "receipt",
@@ -775,10 +789,12 @@
       "conditions": "无接受回执不宣布执行；传输未知仍按原合同。",
       "kind": "进程内函数 / 方法",
       "entry": "原文字/语音确认消息链",
-      "module_id": "interaction",
+      "module_id": "task-node",
       "symbol": "SystemTaskNode._execute_request",
       "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/task.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "SystemTaskNode",
+      "purpose": "核对本会话的执行确认与计划版本，调用原执行入口，并把受理或拒绝原因交回对话。"
     },
     {
       "id": "broadcast",
@@ -790,10 +806,12 @@
       "conditions": "未知、READY 进度由程序生成；模型调用成功不证明内容正确或任务完成。",
       "kind": "进程内函数 / 方法",
       "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
-      "module_id": "interaction",
+      "module_id": "broadcast-scheduler",
       "symbol": "BroadcastScheduler.summarize",
       "path": "src/system_app/system_app/modules/interaction_runtime/application/broadcast_scheduler.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "BroadcastScheduler",
+      "purpose": "依据当前任务事实与最近事件生成进度播报，必要时加入模型解释，保留事实进度的主导地位。"
     },
     {
       "id": "startup",
@@ -808,7 +826,9 @@
       "module_id": "deployment",
       "symbol": "prepare_planning",
       "path": "src/system_app/system_app/assembly.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "SystemApp 装配 prepare_planning",
+      "purpose": "装配原规划服务，并将本次启动使用的固定配置和输入身份保存为可追溯回执。"
     },
     {
       "id": "adopt",
@@ -827,7 +847,9 @@
       "module_id": "evolution",
       "symbol": "PlanningSkillVersions.adopt / rollback",
       "path": "src/system_app/system_app/modules/evolution_manager/infrastructure/storage/planning_skills.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "PlanningSkillVersions",
+      "purpose": "按原资格和历史证明采用或回滚 Skill 版本，阻止仅供试验的版本绕过采用流程。"
     },
     {
       "id": "rsi-spec",
@@ -842,7 +864,9 @@
       "module_id": "evolution",
       "symbol": "PlanningSkillValidation.request / evaluate",
       "path": "src/system_app/system_app/modules/evolution_manager/application/validation/planning.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "PlanningSkillValidation",
+      "purpose": "接收独立验证申请，固定候选、基线和验证规格，再评价原运行器返回的证据。"
     },
     {
       "id": "candidate-history",
@@ -857,7 +881,9 @@
       "module_id": "evolution",
       "symbol": "EvolutionJobs.candidate_batch",
       "path": "src/system_app/system_app/modules/evolution_manager/infrastructure/workers/jobs.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "EvolutionJobs",
+      "purpose": "沿候选找到原任务批次和不可变来源，使后续分析使用同一批证据。"
     },
     {
       "id": "paired-qualification",
@@ -872,7 +898,9 @@
       "module_id": "evolution",
       "symbol": "evaluate_pairs",
       "path": "src/system_app/system_app/modules/evolution_manager/domain/qualification.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "evaluate_pairs",
+      "purpose": "比较同条件 candidate/baseline 配对结果，判断改进与资格，不把缺证据算作通过。"
     },
     {
       "id": "public-validation",
@@ -887,7 +915,9 @@
       "module_id": "evolution",
       "symbol": "HarnessValidationPort.get_validation",
       "path": "src/system_app/system_app/modules/evolution_manager/application/validation/typed.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "HarnessValidationPort",
+      "purpose": "按验证身份读取公开资格报告及其来源，使调用方能追查 UNKNOWN 的具体缺口。"
     },
     {
       "id": "sim-contract",
@@ -902,7 +932,9 @@
       "module_id": "evolution",
       "symbol": "sim_contract_evidence(sources)",
       "path": "src/system_app/system_app/modules/evolution_manager/infrastructure/validation/reports.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "sim_contract_evidence",
+      "purpose": "汇总现有 SIM 合同中控制权、输入、碰撞检查及剩余责任的证据覆盖与缺项。"
     },
     {
       "id": "paired-collect",
@@ -917,7 +949,9 @@
       "module_id": "deployment",
       "symbol": "deployment/paired_run.collect(launcher, result)",
       "path": "deployment/paired_run.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "deployment.paired_run.collect",
+      "purpose": "在原独立 case 关闭后收集回执与来源，形成可核对的验证 artifacts。"
     },
     {
       "id": "factory-spec",
@@ -932,7 +966,9 @@
       "module_id": "evolution",
       "symbol": "check_factory_specification",
       "path": "src/system_app/system_app/modules/evolution_manager/application/validation/factory.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "check_factory_specification",
+      "purpose": "核对完整工装验证的场景、目标、Skill 和执行边界是否属于指定规格。"
     },
     {
       "id": "factory-evidence",
@@ -947,7 +983,9 @@
       "module_id": "evolution",
       "symbol": "factory_goal_evidence",
       "path": "src/system_app/system_app/modules/evolution_manager/application/validation/factory.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "factory_goal_evidence",
+      "purpose": "从不可变工装回执中提取完整业务目标的证据，并保留缺失阶段与剩余责任。"
     },
     {
       "id": "factory-stages",
@@ -962,7 +1000,9 @@
       "module_id": "planning",
       "symbol": "fixed_factory_stage_results",
       "path": "src/system_app/system_app/modules/team_planner/domain/factory_verification.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "fixed_factory_stage_results",
+      "purpose": "逐一检查固定完整工装阶段，防止候选删掉步骤后仍被判为完成。"
     },
     {
       "id": "rsi-evaluate",
@@ -977,7 +1017,9 @@
       "module_id": "evolution",
       "symbol": "PlanningSkillValidation.evaluate",
       "path": "src/system_app/system_app/modules/evolution_manager/application/validation/planning.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "PlanningSkillValidation",
+      "purpose": "把运行器返回的配对结果、工装目标和来源核验合成一份不可变资格报告。"
     },
     {
       "id": "compiler-load",
@@ -992,7 +1034,9 @@
       "module_id": "planning",
       "symbol": "load_workpiece_skill(catalog)",
       "path": "src/system_app/system_app/modules/team_planner/domain/compilation/workpiece_workflow.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "工装编译层 load_workpiece_skill",
+      "purpose": "从原 SkillCatalog 查找并核验工装 Skill 的 manifest 和工作流，保持包摘要约束。"
     },
     {
       "id": "compiler-draft",
@@ -1007,7 +1051,9 @@
       "module_id": "planning",
       "symbol": "full_cycle_draft(...)",
       "path": "src/system_app/system_app/modules/team_planner/domain/compilation/factory_full_cycle.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "工装编译层 full_cycle_draft",
+      "purpose": "依据原定义与执行 profile 生成完整工装 PlanDraft，保留工序、参数、依赖和资源。"
     },
     {
       "id": "profile-produce",
@@ -1022,7 +1068,9 @@
       "module_id": "evolution",
       "symbol": "prepare_factory_profile(inputs, catalog, directory)",
       "path": "src/system_app/system_app/modules/evolution_manager/infrastructure/validation/factory.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "prepare_factory_profile",
+      "purpose": "把原四机发布产物及身份引用整理为固定工装验证 profile；只生产配置，不运行机器人。"
     },
     {
       "id": "factory-runner",
@@ -1037,7 +1085,9 @@
       "module_id": "evolution",
       "symbol": "FactoryMujocoPairs.validate_request(...)",
       "path": "src/system_app/system_app/modules/evolution_manager/infrastructure/validation/factory.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "FactoryMujocoPairs",
+      "purpose": "在原运行器边界校验完整工装验证请求；通过后才允许进入原配对执行路径。"
     },
     {
       "id": "factory-host",
@@ -1052,7 +1102,9 @@
       "module_id": "deployment",
       "symbol": "validate_candidate(profile_ref, directory, request_id, candidate_id)",
       "path": "deployment/factory_validation.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "宿主机 validate_candidate",
+      "purpose": "显式把固定 profile 和候选交给原持久验证作业；与角色内自动调度分开。"
     },
     {
       "id": "factory-lifecycle",
@@ -1067,7 +1119,9 @@
       "module_id": "evolution",
       "symbol": "prepare_factory_rsi(...)",
       "path": "src/system_app/system_app/rsi_lifecycle.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "SystemApp 的 prepare_factory_rsi",
+      "purpose": "按显式配置装配原工装实验、验证查询和采用接线，不自动发起新实验。"
     },
     {
       "id": "selection",
@@ -1082,7 +1136,9 @@
       "module_id": "planning",
       "symbol": "select_factory_batch_plan(candidate, robots, ...)",
       "path": "src/system_app/system_app/modules/team_planner/domain/compilation/factory_full_cycle.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "工装编译层 select_factory_batch_plan",
+      "purpose": "从完整四机编译产物选择用户确认的机器人范围，保留原工序及跨节点关系。"
     },
     {
       "id": "production",
@@ -1097,7 +1153,9 @@
       "module_id": "planning",
       "symbol": "bind_factory_production(plan, robots, ...)",
       "path": "src/system_app/system_app/modules/team_planner/domain/compilation/factory_full_cycle.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "工装编译层 bind_factory_production",
+      "purpose": "复用原轮次重绑定，为计划关联新的生产轮次和物料身份，再构造原 TaskRequest。"
     },
     {
       "id": "context-memory",
@@ -1112,12 +1170,14 @@
       "module_id": "context",
       "symbol": "PlanningContext.context · 记忆检索段",
       "path": "src/system_app/system_app/modules/team_planner/application/planning/context.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "PlanningContext",
+      "purpose": "检索与当前实体相关的历史知识并筛选适用性，作为本次历史参考而非现场事实。"
     },
     {
       "id": "plan-jobs",
       "title": "SystemPlanJobs.create / create_stage",
-      "module_id": "jobs",
+      "module_id": "plan-jobs-runtime",
       "caller": "原规划 HTTP / 业务阶段调用者",
       "downstream": "_create → _plan_current → PlanningContext / TeamPlanner",
       "input": "普通 body：request_id、objective_text；create_stage 另收已绑定 business_context、planning_skill",
@@ -1131,7 +1191,9 @@
       ],
       "symbol": "SystemPlanJobs.create / create_stage",
       "path": "src/system_app/system_app/modules/team_planner/lifecycle/jobs.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "SystemPlanJobs",
+      "purpose": "创建普通规划作业或已绑定的通用业务阶段作业，组织后台规划、状态及澄清。"
     },
     {
       "id": "plan-execute",
@@ -1150,7 +1212,9 @@
       ],
       "symbol": "PlanningService.execute(plan_id, body)",
       "path": "src/system_app/system_app/modules/team_planner/lifecycle/proposals.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "PlanningService",
+      "purpose": "核对已确认计划的 revision、hash 和原准入条件，将固定请求与计划提交全场运行时。"
     },
     {
       "id": "team-submit",
@@ -1168,7 +1232,9 @@
       ],
       "symbol": "TeamRuntime.submit(request, plan)",
       "path": "src/system_app/system_app/modules/team_runtime/runtime.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "TeamRuntime",
+      "purpose": "接收 TaskRequest 与完整 TeamPlan，核对范围和资源，保存任务并尝试分派就绪节点。"
     },
     {
       "id": "team-dispatch",
@@ -1186,7 +1252,9 @@
       ],
       "symbol": "TeamRuntime._dispatch_ready(mission_id)",
       "path": "src/system_app/system_app/modules/team_runtime/runtime.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "TeamRuntime",
+      "purpose": "根据依赖、资源、控制状态和当前节点事实，选择接下来可以分派的任务节点。"
     },
     {
       "id": "robot-send",
@@ -1204,7 +1272,9 @@
       ],
       "symbol": "RobotClients.send(assignment, feedback_callback=…)",
       "path": "src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "RobotClients",
+      "purpose": "把当前 Assignment 编码为正确版本的 ROS Action，请求对应 RobotApp 执行并登记反馈回调。"
     },
     {
       "id": "assignment-wire",
@@ -1223,7 +1293,9 @@
       ],
       "symbol": "ExecuteAssignment / ExecuteAssignmentV5",
       "path": "src/embodied_interfaces/action/ExecuteAssignmentV5.action",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "ExecuteAssignment 的调用双方",
+      "purpose": "定义 SystemApp 向 RobotApp 委托一组步骤时，任务、反馈和终态如何跨进程传递。"
     },
     {
       "id": "robot-admission",
@@ -1242,7 +1314,9 @@
       ],
       "symbol": "RobotNode._execute → LocalTaskRuntime.submit",
       "path": "src/robot_app/robot_app/ros_node.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "RobotNode → LocalTaskRuntime",
+      "purpose": "将公开 Action 中的任务解码并提交单机运行时，再把本地进展与终态回给调用方。"
     },
     {
       "id": "local-advance",
@@ -1261,7 +1335,9 @@
       ],
       "symbol": "LocalTaskRuntime.tick → dispatch.advance",
       "path": "src/robot_app/robot_app/modules/local_task_runtime/application/dispatch.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "LocalTaskRuntime",
+      "purpose": "逐步推进已接受的单机任务图，检查条件、调用能力、读取结果并记录步骤事件。"
     },
     {
       "id": "capability-route",
@@ -1279,7 +1355,9 @@
       ],
       "symbol": "CapabilityRouter.execute_goal(request)",
       "path": "src/robot_app/robot_app/modules/local_task_runtime/lifecycle/router.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "CapabilityRouter",
+      "purpose": "验证一个能力请求，选择对应 provider，关联执行身份与原控制租约后启动能力。"
     },
     {
       "id": "assignment-callbacks",
@@ -1298,7 +1376,9 @@
       ],
       "symbol": "AssignmentCallbacks._feedback / _finished",
       "path": "src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "AssignmentCallbacks / TeamRuntime",
+      "purpose": "接收当前 Assignment 的进度和任务终态，核对身份后更新节点事实与责任。"
     },
     {
       "id": "execution-query",
@@ -1317,7 +1397,9 @@
       ],
       "symbol": "RobotClients.query_execution(…, version)",
       "path": "src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "RobotClients",
+      "purpose": "按 execution_id 和协议版本向 RobotApp 查询单个能力的反馈或终态，供系统核验。"
     },
     {
       "id": "context-facts",
@@ -1336,7 +1418,9 @@
       ],
       "symbol": "ContextStore.update_fact / snapshot",
       "path": "src/system_app/system_app/modules/context_store/runtime.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "ContextStore",
+      "purpose": "保存带身份和来源的当前事实，并按字段、实例和有效期读取一致的上下文快照。"
     },
     {
       "id": "mission-records",
@@ -1355,7 +1439,9 @@
       ],
       "symbol": "MissionRepository.admit / update / get",
       "path": "src/system_app/system_app/modules/team_runtime/infrastructure/storage/missions.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "MissionRepository",
+      "purpose": "持久保存请求、计划、任务视图、进度、控制和物料责任，供查询与重启对账。"
     },
     {
       "id": "motion-lease",
@@ -1374,7 +1460,9 @@
       ],
       "symbol": "MotionCoordinator.prepare / activate / transfer",
       "path": "src/robot_app/robot_app/modules/motion_coordinator/runtime.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "MotionCoordinator",
+      "purpose": "维护当前身体控制 owner 与有效 lease，完成准备、激活和受约束的交接。"
     },
     {
       "id": "action-trajectory",
@@ -1392,7 +1480,9 @@
       ],
       "symbol": "ActionExecutor.submit_trajectory(trajectory, lease)",
       "path": "src/robot_app/robot_app/modules/action_executor/runtime.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "ActionExecutor",
+      "purpose": "接收合法轨迹及控制租约，按原执行链采样和执行，并保留可查询的动作进展。"
     },
     {
       "id": "body-command",
@@ -1410,7 +1500,9 @@
       ],
       "symbol": "BodyGateway.write(command, lease)",
       "path": "src/robot_app/robot_app/modules/body_gateway/runtime.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "BodyGateway",
+      "purpose": "核对身体写入命令与租约，经原本体保护和 HAL/SAL 后端把命令送到执行器。"
     },
     {
       "id": "nav-provider",
@@ -1428,7 +1520,9 @@
       ],
       "symbol": "NavigationRuntime.start(request, execution_id, lease)",
       "path": "src/robot_app/robot_app/modules/navigation_runtime/runtime.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "NavigationRuntime",
+      "purpose": "为导航请求启动原导航会话，使用原地图、定位、模型和执行 profile 兑现导航能力。"
     },
     {
       "id": "manip-provider",
@@ -1446,7 +1540,9 @@
       ],
       "symbol": "ManipulationRuntime.start(request, execution_id, lease)",
       "path": "src/robot_app/robot_app/modules/manipulation_runtime/runtime.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "ManipulationRuntime",
+      "purpose": "为抓取、放置等操作请求启动原操作执行，保留场景、轨迹、持物与原失败语义。"
     },
     {
       "id": "spatial-provider",
@@ -1464,7 +1560,9 @@
       ],
       "symbol": "SpatialRuntime.start(request, execution_id, lease)",
       "path": "src/robot_app/robot_app/modules/spatial_runtime/runtime.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "SpatialRuntime",
+      "purpose": "为定位或建图请求启动原空间会话，提供可追溯的地图/位姿反馈，而非关节动作。"
     },
     {
       "id": "robot-catalog",
@@ -1482,7 +1580,9 @@
       ],
       "symbol": "RobotClients.refresh → GetEmbodimentStatus",
       "path": "src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "RobotClients",
+      "purpose": "周期查询 RobotApp 的本体/能力描述，更新系统机器人目录中的实现、就绪与依赖状态。"
     },
     {
       "id": "team-verdict",
@@ -1500,7 +1600,9 @@
       ],
       "symbol": "TeamRuntime.verified(mission_id, report)",
       "path": "src/system_app/system_app/modules/team_runtime/runtime.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "TeamRuntime",
+      "purpose": "接收 TeamVerifier 的业务核验报告，将满足、不满足或未知投影为原任务状态并持久保存。"
     },
     {
       "id": "knowledge-query",
@@ -1518,7 +1620,9 @@
       ],
       "symbol": "KnowledgeMemory.query(query)",
       "path": "src/system_app/system_app/modules/knowledge_memory/runtime.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "KnowledgeMemory",
+      "purpose": "按实体、记录类型和作用域检索持久历史知识，返回内容及其来源。"
     },
     {
       "id": "planning-model",
@@ -1536,7 +1640,9 @@
       ],
       "symbol": "SystemGatewayLLM.chat(messages, …)",
       "path": "src/system_app/system_app/modules/team_planner/infrastructure/model_gateway/planning_client.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "SystemGatewayLLM",
+      "purpose": "把受用途、身份和预算约束的规划请求交给共享模型 SDK，并返回模型输出与事件。"
     },
     {
       "id": "coord-provider",
@@ -1554,7 +1660,9 @@
       ],
       "symbol": "CoordinationRuntime.start(request, execution_id, lease)",
       "path": "src/robot_app/robot_app/modules/coordination_runtime/runtime.py",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "CoordinationRuntime",
+      "purpose": "沿已绑定的协同通道启动委派能力并回报结果；此分支不取得身体运动租约。"
     },
     {
       "id": "capability-wire",
@@ -1574,7 +1682,215 @@
       ],
       "symbol": "ExecuteCapabilityV5",
       "path": "src/embodied_interfaces/action/ExecuteCapabilityV5.action",
-      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "actor": "ExecuteCapability 的调用双方",
+      "purpose": "定义直接请求一个能力时的类型化请求、反馈和结果；与委托整组步骤的 Assignment 入口分开。"
+    },
+    {
+      "id": "conversation-bind",
+      "title": "SystemTaskNode.setup",
+      "symbol": "SystemTaskNode.setup",
+      "module_id": "task-node",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/task.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "kind": "进程内方法",
+      "entry": "SystemTaskNode.setup",
+      "caller": "InteractionRuntime 原节点装配",
+      "downstream": "原 Bus 的 task/request、task/execute_request 等订阅/服务",
+      "input": "原 Bus、会话与节点装配",
+      "output": "注册既有交互消息处理；此方法不创建机器人任务",
+      "conditions": "这是 interaction Node 的装配，不是新增 ROS Action。",
+      "sources": [
+        "conversation-bind",
+        "conversation-bind-0",
+        "conversation-bind-1"
+      ],
+      "actor": "SystemTaskNode",
+      "purpose": "装配已有任务消息订阅与服务，把请求、确认、澄清、查询和取消接到对应处理函数。"
+    },
+    {
+      "id": "conversation-submit",
+      "title": "SystemTaskNode._submit_agent",
+      "symbol": "SystemTaskNode._submit_agent",
+      "module_id": "task-node",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/task.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "kind": "进程内方法",
+      "entry": "SystemTaskNode._submit_agent",
+      "caller": "task/request → _submit（普通目标文本路径）",
+      "downstream": "Gateway.call → /agent/plans 或 /agent/plans/{id}/reply",
+      "input": "用户文本与当前交互身份；原 request_id/turn/澄清绑定",
+      "output": "保存 pending_plan；发布 task/plan 或原 task/rejected",
+      "conditions": "普通路径保持选机澄清；会话 owner、重置 epoch 与旧计划关联不能混用。",
+      "sources": [
+        "conversation-submit"
+      ],
+      "actor": "SystemTaskNode",
+      "purpose": "接续用户目标或澄清回答，经 Gateway 创建/更新规划，并保存本会话等待中的计划关联。"
+    },
+    {
+      "id": "plan-reply",
+      "title": "SystemPlanJobs.reply(plan_id, body)",
+      "symbol": "SystemPlanJobs.reply(plan_id, body)",
+      "module_id": "plan-jobs-runtime",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/jobs.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "kind": "进程内方法",
+      "entry": "SystemPlanJobs.reply(plan_id, body)",
+      "caller": "原 POST /agent/plans/{id}/reply；SystemTaskNode 澄清接续",
+      "downstream": "关联旧草稿与回答 → 原规划作业",
+      "input": "plan_id；request_id、objective_text、expected_revision",
+      "output": "原公开规划视图；保留原目标、问答与版本关联",
+      "conditions": "仅允许原可澄清状态和匹配 revision；修改后的草稿身份按原返回使用。",
+      "sources": [
+        "plan-reply"
+      ],
+      "actor": "SystemPlanJobs",
+      "purpose": "将用户回答关联回原草稿和 revision，在保留原目标与问答的基础上继续规划。"
+    },
+    {
+      "id": "plan-view",
+      "title": "SystemPlanJobs.get(plan_id)",
+      "symbol": "SystemPlanJobs.get(plan_id)",
+      "module_id": "plan-jobs-runtime",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/jobs.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "kind": "进程内方法",
+      "entry": "SystemPlanJobs.get(plan_id)",
+      "caller": "GET /agent/plans/{id}；SystemTaskNode._poll_plan",
+      "downstream": "原 _get / 公开作业与 PlanningService 计划读取",
+      "input": "plan_id 或原 current 查询",
+      "output": "原状态、摘要、事件、澄清或 READY 计划身份",
+      "conditions": "只读状态；READY、SUBMITTED 与实际执行分别说明。",
+      "sources": [
+        "plan-view",
+        "plan-view-0"
+      ],
+      "actor": "SystemPlanJobs",
+      "purpose": "读取规划作业或已固定计划的状态、事件和版本，供对话与 Web 展示。"
+    },
+    {
+      "id": "conversation-poll",
+      "title": "SystemTaskNode._poll → MissionSession.poll",
+      "symbol": "SystemTaskNode._poll → MissionSession.poll",
+      "module_id": "task-node",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/task.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "kind": "进程内方法",
+      "entry": "SystemTaskNode._poll → MissionSession.poll",
+      "caller": "原交互后台轮询线程",
+      "downstream": "规划状态、MissionSession.poll、通知与播报入口",
+      "input": "已有 pending_plan、request_id/mission_id 与当前 session 状态",
+      "output": "发布任务状态/进度/连接原因，并给播报读取本轮快照",
+      "conditions": "轮询读取事实，不重新发布物理任务；未知回执按原 request_id 对账。",
+      "sources": [
+        "conversation-poll",
+        "conversation-poll-0"
+      ],
+      "actor": "SystemTaskNode / MissionSession",
+      "purpose": "轮询已有关联的计划和任务状态，将公共事实交给页面、通知与播报读取。"
+    },
+    {
+      "id": "conversation-broadcast",
+      "title": "SystemTaskNode._maybe_run_broadcast",
+      "symbol": "SystemTaskNode._maybe_run_broadcast",
+      "module_id": "task-node",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/task.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "kind": "进程内方法",
+      "entry": "SystemTaskNode._maybe_run_broadcast",
+      "caller": "SystemTaskNode._poll 取得任务状态后",
+      "downstream": "持有的 BroadcastScheduler → summarize / build_broadcast_messages",
+      "input": "当前任务 state；最近事件、播报模式、历史知识片段",
+      "output": "原 chat/answer 与 voice/speak 消息；未到时机则不播报",
+      "conditions": "SystemTaskNode 负责调度并发布；Scheduler 不是另一个任务节点。",
+      "sources": [
+        "conversation-broadcast"
+      ],
+      "actor": "SystemTaskNode",
+      "purpose": "调用自己持有的播报助手，传入事实和知识，再将生成的内容发布为文字与语音请求。"
+    },
+    {
+      "id": "broadcast-claim",
+      "title": "BroadcastScheduler.claim_due_broadcast",
+      "symbol": "BroadcastScheduler.claim_due_broadcast",
+      "module_id": "broadcast-scheduler",
+      "path": "src/system_app/system_app/modules/interaction_runtime/application/broadcast_scheduler.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "kind": "进程内方法",
+      "entry": "BroadcastScheduler.claim_due_broadcast",
+      "caller": "SystemTaskNode._maybe_run_broadcast",
+      "downstream": "原最近事件窗口、模式间隔与发言状态判断",
+      "input": "任务 state、is_busy_speaking、原时钟",
+      "output": "到期返回 mode/max_chars/recent_events；否则 None",
+      "conditions": "只有原时机满足才取得播报机会；不改变任务状态、控制权或验收结论。",
+      "sources": [
+        "broadcast-claim"
+      ],
+      "actor": "BroadcastScheduler",
+      "purpose": "根据模式间隔、近期事件、任务状态和当前是否正在说话，判断本轮是否取得播报机会。"
+    },
+    {
+      "id": "business-start",
+      "title": "BusinessSessions.start(business_id, body)",
+      "symbol": "BusinessSessions.start(business_id, body)",
+      "module_id": "business-sessions",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/business.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "kind": "进程内方法",
+      "entry": "BusinessSessions.start(business_id, body)",
+      "caller": "原 /rsi/business-sessions/{id}/start",
+      "downstream": "固定原业务目标、版本与 attempt，后由 tick 推进",
+      "input": "已创建 business_id；request_id、expected_revision；可选原 trial 绑定",
+      "output": "带 attempt 与固定身份的业务会话文档",
+      "conditions": "此入口属于原可选业务/RSI 路径；普通 /agent/plans 请求不自动创建业务会话。",
+      "sources": [
+        "business-start",
+        "business-start-0"
+      ],
+      "actor": "BusinessSessions",
+      "purpose": "为已经确认的可选业务会话建立一次 attempt，固定目标、Skill 版本和运行身份。"
+    },
+    {
+      "id": "business-tick",
+      "title": "BusinessSessions.tick",
+      "symbol": "BusinessSessions.tick",
+      "module_id": "business-sessions",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/business.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "kind": "进程内方法",
+      "entry": "BusinessSessions.tick",
+      "caller": "原 BusinessLifecycle timer / 工装业务驱动",
+      "downstream": "通用 _step 或 FACTORY_SCOPES 的 _step_factory",
+      "input": "当前业务/attempt、阶段状态与原上下文/任务事实",
+      "output": "更新阶段/业务文档、来源证据及原 BLOCKED/NEEDS_ATTENTION 等结果",
+      "conditions": "只推进已存在的业务会话；通用阶段与工装固定阶段不是同一套构造。",
+      "sources": [
+        "business-tick"
+      ],
+      "actor": "BusinessSessions",
+      "purpose": "持续读取原业务阶段及任务事实，按通用或工装分支推进阶段、记录证据并保留未知原因。"
+    },
+    {
+      "id": "factory-stage-path",
+      "title": "BusinessSessions._step_factory → PlanningService.prepare_factory_stage",
+      "symbol": "BusinessSessions._step_factory → PlanningService.prepare_factory_stage",
+      "module_id": "business-sessions",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/business.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "kind": "进程内方法",
+      "entry": "BusinessSessions._step_factory → PlanningService.prepare_factory_stage",
+      "caller": "BusinessSessions.tick 的 FACTORY_SCOPES 分支",
+      "downstream": "prepare_factory_stage → PlanningService.execute → 原 TeamRuntime",
+      "input": "固定完整工装目标、当前阶段、接收端事实、原 Skill/完整计划",
+      "output": "既有阶段计划和 mission 回执，随后按原阶段结果推进",
+      "conditions": "不走通用 _new_stage/create_stage 路径；不由此授予独立验证资格。",
+      "sources": [
+        "factory-stage-path",
+        "factory-stage-path-0"
+      ],
+      "actor": "BusinessSessions → PlanningService",
+      "purpose": "按原完整工装阶段规则构造并提交阶段计划，再跟踪任务回执；不使用通用阶段的 create_stage。"
     }
   ],
   "sources": [
@@ -3038,6 +3354,294 @@
         "excerpt": "   8  class CapabilityEndpointsV5(CapabilityEndpoints):\n   9      action_type=ExecuteCapabilityV5\n  10      query_type=GetExecutionV5\n  11      assessment_type=AssessCapabilityV5\n  12      version=5\n  13      suffix='_v5'\n  14      decode=staticmethod(mapping.from_request_wire)\n  15      encode_feedback=staticmethod(mapping.to_feedback_wire)\n  16      encode_result=staticmethod(mapping.to_result_wire)",
         "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
       }
+    },
+    {
+      "line": 123,
+      "end_line": 150,
+      "signature": "def setup(self):",
+      "sha256": "a9c309de790968721a155ff886349ae954020ed44144d54c96570725c9bde91b",
+      "excerpt": " 123      def setup(self):\n 124          path = os.environ.get(\"EMBODIED_TOUR_BINDINGS\", \"\")\n 125          if path:\n 126              with open(path, encoding=\"utf-8\") as source:\n 127                  self.tour_bindings = json.load(source)\n 128          if hasattr(self.session, \"prerun\"):\n 129              self.session.prerun()\n 130          self.sub('perception/request', lambda msg: self.spawn(self._detect_objects, args=(msg,)))\n 131          self.sub('task/request', lambda msg: self.spawn(self._submit, args=(msg,)))\n 132          self.sub('tour/navigate', lambda msg: self.spawn(self._navigate, args=(msg,)))\n 133          self.sub('task/cancel', lambda msg: self.spawn(self._cancel, args=(msg,)))\n 134          self.svc('task/rollback', self._cancel)  # Cancel, never physical rollback.\n 135          self.svc('task/cancel_request', self._cancel_request)\n 136          self.svc('task/control_request', self._control_request)\n 137          self.svc('task/state', self._task_state)\n 138          self.svc('task/overview', self._overview)\n 139          self.svc('task/execute_request', self._execute_request)\n 140          self.svc('task/skip', self._skip)\n 141          self.svc('task/restore', lambda msg:self._skip(dict(msg, restore=True)))\n 142          self.svc('task/reset', self._reset_request)\n 143          self.svc('task/robot_status', self._robot_status)\n 144          self.svc('task/clarification', self._clarification)\n 145          self.svc('task/inspect_node', self._inspect_node_state)\n 146          self.svc('broadcast/set_mode', self._set_broadcast_mode)\n 147          self.svc('broadcast/get_state', lambda _msg: self.broadcast_scheduler.get_state())\n 148          self.sub('voice/utterance', self._mark_interaction_busy, log_recv=False)\n 149          self.sub('chat/answer', self._clear_interaction_busy_on_reply, log_recv=False)\n 150          self.sub('session/end', self._clear_clarification)",
+      "id": "conversation-bind",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/task.py",
+      "symbol": "SystemTaskNode.setup",
+      "before": {
+        "line": 123,
+        "end_line": 150,
+        "signature": "def setup(self):",
+        "sha256": "95f7c47541237a9452f1019a205b50f1d247a5be2b744a0b0ea6c3375d59296a",
+        "excerpt": " 123      def setup(self):\n 124          path = os.environ.get(\"EMBODIED_TOUR_BINDINGS\", \"\")\n 125          if path:\n 126              with open(path, encoding=\"utf-8\") as source:\n 127                  self.tour_bindings = json.load(source)\n 128          if hasattr(self.session, \"prerun\"):\n 129              self.session.prerun()\n 130          self.sub('perception/request', lambda msg: self.spawn(self._detect_objects, args=(msg,)))\n 131          self.sub('task/request', lambda msg: self.spawn(self._submit, args=(msg,)))\n 132          self.sub('tour/navigate', lambda msg: self.spawn(self._navigate, args=(msg,)))\n 133          self.sub('task/cancel', lambda msg: self.spawn(self._cancel, args=(msg,)))\n 134          self.svc('task/rollback', self._cancel)  # Cancel, never physical rollback.\n 135          self.svc('task/cancel_request', self._cancel_request)\n 136          self.svc('task/control_request', self._control_request)\n 137          self.svc('task/state', self._task_state)\n 138          self.svc('task/overview', self._overview)\n 139          self.svc('task/execute_request', self._execute_request)\n 140          self.svc('task/skip', self._skip)\n 141          self.svc('task/restore', lambda msg:self._skip(dict(msg, restore=True)))\n 142          self.svc('task/reset', self._reset_request)\n 143          self.svc('task/robot_status', self._robot_status)\n 144          self.svc('task/clarification', self._clarification)\n 145          self.svc('task/inspect_node', self._inspect_node_state)\n 146          self.svc('broadcast/set_mode', self._set_broadcast_mode)\n 147          self.svc('broadcast/get_state', lambda _msg: self.broadcast_scheduler.get_state())\n 148          self.sub('voice/utterance', self._mark_interaction_busy, log_recv=False)\n 149          self.sub('chat/answer', self._clear_interaction_busy_on_reply, log_recv=False)\n 150          self.sub('session/end', self._clear_clarification)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 47,
+      "end_line": 70,
+      "signature": "def __init__(self, bus=None, log=None, components=None):",
+      "sha256": "a9c309de790968721a155ff886349ae954020ed44144d54c96570725c9bde91b",
+      "excerpt": "  47      def __init__(self, bus=None, log=None, components=None):\n  48          super().__init__(bus, log, components)\n  49          comp = components or {}\n  50          self.gateway = comp.get('gateway') or Gateway()\n  51          self.session = comp.get('session') or MissionSession(\n  52              self.gateway, os.path.join(STATE_DIR, 'system_mission.json'))\n  53          self._component_owner = comp.get('_owner') or ComponentOwner()\n  54          self.llm = comp.get('llm')\n  55          self.broadcast_scheduler = comp.get('broadcast_scheduler') or BroadcastScheduler()\n  56          self._broadcast_mode_announced = False\n  57          self.lock = threading.RLock()\n  58          self.last_view = None\n  59          self.pending_navigation = None\n  60          self.pending_plan = None\n  61          self._pending_by_owner = {}\n  62          self.tour_bindings = {}\n  63          self._next_mission_discovery = 0.\n  64          self._mission_discovery_ambiguous = False\n  65          self._resetting=False\n  66          self._reset_epoch=0\n  67          self._interaction_busy_until = 0.0\n  68          self.notification_clock_id=uuid4().hex\n  69          self._announced_workpiece_inspections = []\n  70          self._aux_missions = {}",
+      "id": "conversation-bind-0",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/task.py",
+      "symbol": "SystemTaskNode.__init__",
+      "before": {
+        "line": 47,
+        "end_line": 70,
+        "signature": "def __init__(self, bus=None, log=None, components=None):",
+        "sha256": "95f7c47541237a9452f1019a205b50f1d247a5be2b744a0b0ea6c3375d59296a",
+        "excerpt": "  47      def __init__(self, bus=None, log=None, components=None):\n  48          super().__init__(bus, log, components)\n  49          comp = components or {}\n  50          self.gateway = comp.get('gateway') or Gateway()\n  51          self.session = comp.get('session') or MissionSession(\n  52              self.gateway, os.path.join(STATE_DIR, 'system_mission.json'))\n  53          self._component_owner = comp.get('_owner') or ComponentOwner()\n  54          self.llm = comp.get('llm')\n  55          self.broadcast_scheduler = comp.get('broadcast_scheduler') or BroadcastScheduler()\n  56          self._broadcast_mode_announced = False\n  57          self.lock = threading.RLock()\n  58          self.last_view = None\n  59          self.pending_navigation = None\n  60          self.pending_plan = None\n  61          self._pending_by_owner = {}\n  62          self.tour_bindings = {}\n  63          self._next_mission_discovery = 0.\n  64          self._mission_discovery_ambiguous = False\n  65          self._resetting=False\n  66          self._reset_epoch=0\n  67          self._interaction_busy_until = 0.0\n  68          self.notification_clock_id=uuid4().hex\n  69          self._announced_workpiece_inspections = []\n  70          self._aux_missions = {}",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 35,
+      "end_line": 43,
+      "signature": "def __init__(self, bus: Optional[Bus] = None, log: Optional[RunLogger] = None, components=None):",
+      "sha256": "b5c2a93793b8276a29ab239c05e7af64ae69802f46b2a499ba5423c287f665b5",
+      "excerpt": "  35      def __init__(self, bus: Optional[Bus] = None, log: Optional[RunLogger] = None, components=None):\n  36          self._bus, self._log = bus, log\n  37          self._prepared = False\n  38          owner = (components or {}).get(\"_model_gateway\")\n  39          self._owns_models = owner is None\n  40          self._model_gateway = owner or ModelGateway()\n  41          self._threads: List[threading.Thread] = []\n  42          self._thread_lock = threading.Lock()\n  43          self._running = True",
+      "id": "conversation-bind-1",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/base.py",
+      "symbol": "Node.__init__",
+      "before": {
+        "line": 35,
+        "end_line": 43,
+        "signature": "def __init__(self, bus: Optional[Bus] = None, log: Optional[RunLogger] = None, components=None):",
+        "sha256": "b5c2a93793b8276a29ab239c05e7af64ae69802f46b2a499ba5423c287f665b5",
+        "excerpt": "  35      def __init__(self, bus: Optional[Bus] = None, log: Optional[RunLogger] = None, components=None):\n  36          self._bus, self._log = bus, log\n  37          self._prepared = False\n  38          owner = (components or {}).get(\"_model_gateway\")\n  39          self._owns_models = owner is None\n  40          self._model_gateway = owner or ModelGateway()\n  41          self._threads: List[threading.Thread] = []\n  42          self._thread_lock = threading.Lock()\n  43          self._running = True",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 500,
+      "end_line": 531,
+      "signature": "def _submit_agent(self, msg):",
+      "sha256": "a9c309de790968721a155ff886349ae954020ed44144d54c96570725c9bde91b",
+      "excerpt": " 500          request_id = msg.get('request_id') or 'interaction-' + uuid4().hex\n 501          context = self._interaction_context(msg)\n 502          boundary_recorded = False\n 503          try:\n 504              if not reply and not concurrent_inspect:\n 505                  self._remember_status(context, 'PLANNING', request_id=request_id)\n 506                  boundary_recorded = True\n 507              body = {'request_id':request_id, 'objective_text':text}\n 508              if msg.get('continuation'):body['continuation']=msg['continuation']\n 509              if append_to:\n 510                  body['append_to'] = append_to\n 511              result = self.gateway.call('/agent/plans/'+reply['plan_id']+'/reply',\n 512                  dict(request_id=request_id,objective_text=text,expected_revision=reply['revision'])) if reply else self.gateway.call(\n 513                      '/agent/plans', body)\n 514          except (ValueError, OSError) as error:\n 515              if boundary_recorded:\n 516                  try:\n 517                      self._remember_status(context, 'NEEDS_ATTENTION', request_id=request_id)\n 518                  except (ValueError, OSError, TimeoutError) as status_error:\n 519                      self.log.log('error', turn, where='task_context_status', error=str(status_error))\n 520              self._reject(msg, '系统规划暂时不可用。', str(error))\n 521              return\n 522          with self.lock:\n 523              if reset_epoch!=self._reset_epoch:\n 524                  try:self.gateway.call('/agent/plans/'+result['plan_id']+'/cancel',{})\n 525                  except ValueError:\n 526                      if self.gateway.call('/agent/plans/'+result['plan_id']).get('status')!='CANCELED':raise\n 527                  return\n 528              if not reply:\n 529                  owner = _clarification_owner(msg)\n 530                  if owner:\n 531                      self._pending_by_owner.pop(owner, None)",
+      "id": "conversation-submit",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/task.py",
+      "symbol": "SystemTaskNode._submit_agent",
+      "before": {
+        "line": 421,
+        "end_line": 452,
+        "signature": "def _submit_agent(self, msg):",
+        "sha256": "95f7c47541237a9452f1019a205b50f1d247a5be2b744a0b0ea6c3375d59296a",
+        "excerpt": " 421      def _submit_agent(self, msg):\n 422          from ..session import model_context\n 423          if 'turn_epoch' in msg and not model_context.valid(msg):return\n 424          turn = msg.get('turn', '')\n 425          text = msg.get('text', '').strip()\n 426          if not text:\n 427              self._reject(msg, '请说明要完成的任务。', 'OBJECTIVE_INVALID')\n 428              return\n 429          reply = None\n 430          append_to = None\n 431          original_text = text\n 432          turns = []\n 433          insp_robots = self._workpiece_inspect_target_robot(msg, text)\n 434          concurrent_inspect = False\n 435          cancel_prior_preview = None\n 436          with self.lock:\n 437              if self._resetting:\n 438                  self._reject(msg,'正在取消任务并重置状态，请稍等。','RESET_IN_PROGRESS')\n 439                  return\n 440              reset_epoch=self._reset_epoch\n 441              if insp_robots is None and msg.get('reply_to_plan_id'):\n 442                  clar = self._clarification(msg)\n 443                  if clar and not clar.get('expired') and clar.get('plan_id') == msg['reply_to_plan_id']:\n 444                      if (clar.get('task_type') == 'workpiece-inspection'\n 445                              or self._workpiece_inspect_target_robot({}, clar.get('text', '')) is not None):\n 446                          from system_app.modules.interaction_runtime.application.intent.perception import workpiece_inspection_robots\n 447                          insp_robots = workpiece_inspection_robots(text) or ['robot_r1']\n 448              if insp_robots is not None:\n 449                  busy_r = next((r for r in insp_robots if self._is_robot_busy_in_missions(r)), None)\n 450                  if busy_r:\n 451                      self._reject(msg, f'{display_workpiece_robot_names(busy_r)}当前正在执行任务，请等待其完成后再发起工件检测。',\n 452                                   'WORKPIECE_INSPECT_ROBOT_BUSY')",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 162,
+      "end_line": 193,
+      "signature": "def reply(self, plan_id, body):",
+      "sha256": "29578ce23cf119b04673ea90830d8f696c6fdb51c3b19f704526202c727f6042",
+      "excerpt": " 162      def reply(self, plan_id, body):\n 163          if not isinstance(body,dict) or set(body) != {'request_id','objective_text','expected_revision'}:\n 164              raise ValueError('PLAN_REPLY_FIELDS_INVALID')\n 165          if type(body['expected_revision']) is not int or body['expected_revision'] < 1:\n 166              raise ValueError('PLAN_REPLY_REVISION_INVALID')\n 167          identifier(body['request_id'])\n 168          self.prerun()\n 169          with self.lock:\n 170              old = self.jobs.get(plan_id) or self._load(plan_id)\n 171              if not old:\n 172                  raise ValueError('PLAN_DRAFT_NOT_FOUND')\n 173              successor = old.get('superseded_by')\n 174              if successor:\n 175                  new = self.jobs.get(successor) or self._load(successor)\n 176                  if new and new['request']['request_id'] == body['request_id'] and new.get('reply_text') == body['objective_text']:\n 177                      return self._public(new)\n 178                  raise ValueError('PRODUCTION_DRAFT_SUPERSEDED')\n 179              draft = old.get('draft') or dict(id=plan_id, revision=1)\n 180              allowed = ('READY','NEEDS_CLARIFICATION') if old.get('task_type') == 'production' and old.get('planning_origin') != 'DETERMINISTIC_WORKPIECE_SKILL' else ('NEEDS_CLARIFICATION',)\n 181              if old['status'] not in allowed or body['expected_revision'] != draft['revision']:\n 182                  raise ValueError('PRODUCTION_DRAFT_REVISION_MISMATCH')\n 183              answer = body['objective_text']\n 184              if not isinstance(answer,str) or not 0 < len(answer.strip()) <= 4000:\n 185                  raise ValueError('PRODUCTION_REPLY_INVALID')\n 186              if is_service_operation(answer):\n 187                  raise ValueError('PLAN_OBJECTIVE_PLATFORM_OPERATION')\n 188              from copy import deepcopy\n 189              production = old.get('task_type') == 'production' and 'model_proposal' in old\n 190              previous = old.get('production_dialogue' if production else 'clarification_dialogue') or {}\n 191              original = previous.get('original_objective') or old['request']['objective_text']\n 192              turns = deepcopy(previous.get('turns') or [])\n 193              turns.append(dict(question=old.get('summary') or '', answer=answer))",
+      "id": "plan-reply",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/jobs.py",
+      "symbol": "SystemPlanJobs.reply",
+      "before": {
+        "line": 162,
+        "end_line": 193,
+        "signature": "def reply(self, plan_id, body):",
+        "sha256": "6943d12176b5bb04244b25854e132ee0a222e848c6c6f58208a8e9e9a4b4c880",
+        "excerpt": " 162      def reply(self, plan_id, body):\n 163          if not isinstance(body,dict) or set(body) != {'request_id','objective_text','expected_revision'}:\n 164              raise ValueError('PLAN_REPLY_FIELDS_INVALID')\n 165          if type(body['expected_revision']) is not int or body['expected_revision'] < 1:\n 166              raise ValueError('PLAN_REPLY_REVISION_INVALID')\n 167          identifier(body['request_id'])\n 168          self.prerun()\n 169          with self.lock:\n 170              old = self.jobs.get(plan_id) or self._load(plan_id)\n 171              if not old:\n 172                  raise ValueError('PLAN_DRAFT_NOT_FOUND')\n 173              successor = old.get('superseded_by')\n 174              if successor:\n 175                  new = self.jobs.get(successor) or self._load(successor)\n 176                  if new and new['request']['request_id'] == body['request_id'] and new.get('reply_text') == body['objective_text']:\n 177                      return self._public(new)\n 178                  raise ValueError('PRODUCTION_DRAFT_SUPERSEDED')\n 179              draft = old.get('draft') or dict(id=plan_id, revision=1)\n 180              allowed = ('READY','NEEDS_CLARIFICATION') if old.get('task_type') == 'production' and old.get('planning_origin') != 'DETERMINISTIC_WORKPIECE_SKILL' else ('NEEDS_CLARIFICATION',)\n 181              if old['status'] not in allowed or body['expected_revision'] != draft['revision']:\n 182                  raise ValueError('PRODUCTION_DRAFT_REVISION_MISMATCH')\n 183              answer = body['objective_text']\n 184              if not isinstance(answer,str) or not 0 < len(answer.strip()) <= 4000:\n 185                  raise ValueError('PRODUCTION_REPLY_INVALID')\n 186              if is_service_operation(answer):\n 187                  raise ValueError('PLAN_OBJECTIVE_PLATFORM_OPERATION')\n 188              from copy import deepcopy\n 189              production = old.get('task_type') == 'production' and 'model_proposal' in old\n 190              previous = old.get('production_dialogue' if production else 'clarification_dialogue') or {}\n 191              original = previous.get('original_objective') or old['request']['objective_text']\n 192              turns = deepcopy(previous.get('turns') or [])\n 193              turns.append(dict(question=old.get('summary') or '', answer=answer))",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 692,
+      "end_line": 698,
+      "signature": "def get(self, plan_id):",
+      "sha256": "29578ce23cf119b04673ea90830d8f696c6fdb51c3b19f704526202c727f6042",
+      "excerpt": " 692      def get(self, plan_id):\n 693          result = self._get(plan_id)\n 694          if plan_id == 'current' and result and result.get('task_type') not in ('perception', 'workpiece-inspection'):\n 695              perception = self.service.current(perception_only=True)\n 696              if perception:\n 697                  result = dict(result, perception_plan=perception)\n 698          return result",
+      "id": "plan-view",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/jobs.py",
+      "symbol": "SystemPlanJobs.get",
+      "before": {
+        "line": 694,
+        "end_line": 700,
+        "signature": "def get(self, plan_id):",
+        "sha256": "6943d12176b5bb04244b25854e132ee0a222e848c6c6f58208a8e9e9a4b4c880",
+        "excerpt": " 694      def get(self, plan_id):\n 695          result = self._get(plan_id)\n 696          if plan_id == 'current' and result and result.get('task_type') not in ('perception', 'workpiece-inspection'):\n 697              perception = self.service.current(perception_only=True)\n 698              if perception:\n 699                  result = dict(result, perception_plan=perception)\n 700          return result",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 1435,
+      "end_line": 1466,
+      "signature": "def _poll_plan(self):",
+      "sha256": "a9c309de790968721a155ff886349ae954020ed44144d54c96570725c9bde91b",
+      "excerpt": "1435      def _poll_plan(self):\n1436          with self.lock:\n1437              if self._resetting:return\n1438              pending = dict(self.pending_plan) if self.pending_plan else None\n1439          if not pending or pending['status'] not in ('PLANNING','READY'):\n1440              return\n1441          result = self.gateway.call('/agent/plans/' + pending['plan_id'])\n1442          if pending['status'] == 'READY' and result['status'] == 'CANCELED':\n1443              # The operator panel and voice both revise the same server-owned plan.\n1444              successor_id = result.get('superseded_by')\n1445              successor = self.gateway.call('/agent/plans/' + successor_id) if successor_id else None\n1446              with self.lock:\n1447                  if self.pending_plan != pending:\n1448                      return\n1449                  if (successor and successor.get('prior_plan_id') == pending['plan_id']\n1450                          and successor.get('status') in ('READY', 'CANCELED')\n1451                          and (successor.get('execution_eligible') is False or successor.get('factory_bound'))):\n1452                      self.pending_plan.update(plan_id=successor_id, status='READY',\n1453                                               draft_revision=successor['revision'])\n1454                  else:\n1455                      self.pending_plan = None\n1456              return\n1457          if result['status'] == pending['status']:\n1458              if (pending['status'] == 'PLANNING' and not pending.get('announced') and\n1459                      time.monotonic() >= pending.get('announce_after', float('inf'))):\n1460                  with self.lock:\n1461                      if self.pending_plan == pending:\n1462                          self.pending_plan['announced'] = True\n1463                          self.pub('task/plan', {'plan_id':pending['plan_id'], 'status':'PLANNING',\n1464                              'summary':'正在为您生成任务规划，请稍候。'}, turn=pending['turn'])\n1465              return\n1466          ask_execution = (result['status'] == 'READY'",
+      "id": "plan-view-0",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/task.py",
+      "symbol": "SystemTaskNode._poll_plan",
+      "before": {
+        "line": 1430,
+        "end_line": 1461,
+        "signature": "def _poll_plan(self):",
+        "sha256": "95f7c47541237a9452f1019a205b50f1d247a5be2b744a0b0ea6c3375d59296a",
+        "excerpt": "1430      def _poll_plan(self):\n1431          with self.lock:\n1432              if self._resetting:return\n1433              pending = dict(self.pending_plan) if self.pending_plan else None\n1434          if not pending or pending['status'] not in ('PLANNING','READY'):\n1435              return\n1436          result = self.gateway.call('/agent/plans/' + pending['plan_id'])\n1437          if pending['status'] == 'READY' and result['status'] == 'CANCELED':\n1438              # The operator panel and voice both revise the same server-owned plan.\n1439              successor_id = result.get('superseded_by')\n1440              successor = self.gateway.call('/agent/plans/' + successor_id) if successor_id else None\n1441              with self.lock:\n1442                  if self.pending_plan != pending:\n1443                      return\n1444                  if (successor and successor.get('prior_plan_id') == pending['plan_id']\n1445                          and successor.get('status') in ('READY', 'CANCELED')\n1446                          and (successor.get('execution_eligible') is False or successor.get('factory_bound'))):\n1447                      self.pending_plan.update(plan_id=successor_id, status='READY',\n1448                                               draft_revision=successor['revision'])\n1449                  else:\n1450                      self.pending_plan = None\n1451              return\n1452          if result['status'] == pending['status']:\n1453              if (pending['status'] == 'PLANNING' and not pending.get('announced') and\n1454                      time.monotonic() >= pending.get('announce_after', float('inf'))):\n1455                  with self.lock:\n1456                      if self.pending_plan == pending:\n1457                          self.pending_plan['announced'] = True\n1458                          self.pub('task/plan', {'plan_id':pending['plan_id'], 'status':'PLANNING',\n1459                              'summary':'正在为您生成任务规划，请稍候。'}, turn=pending['turn'])\n1460              return\n1461          ask_execution = (result['status'] == 'READY'",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 1149,
+      "end_line": 1169,
+      "signature": "def _poll(self):",
+      "sha256": "a9c309de790968721a155ff886349ae954020ed44144d54c96570725c9bde91b",
+      "excerpt": "1149      def _poll(self):\n1150          while self._running:\n1151              try:\n1152                  if self._resetting:\n1153                      time.sleep(.2)\n1154                      continue\n1155                  self._sync_broadcast_gateway()\n1156                  self._poll_plan()\n1157                  with self.lock:\n1158                      if not self.session.busy and time.monotonic() >= self._next_mission_discovery:\n1159                          self._next_mission_discovery = time.monotonic() + 2.\n1160                          self._adopt_active_mission()\n1161                      state = dict(self.session.poll())\n1162                  self._publish(state)\n1163                  self._poll_aux_missions()\n1164                  self._progress_notifications(state)\n1165                  self._dispatch_pending(state)\n1166                  self._maybe_run_broadcast(state)\n1167              except (ValueError, OSError) as error:\n1168                  self.pub('task/connection', {'available': False, 'reason': str(error)})\n1169              time.sleep(.5)",
+      "id": "conversation-poll",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/task.py",
+      "symbol": "SystemTaskNode._poll",
+      "before": {
+        "line": 1144,
+        "end_line": 1164,
+        "signature": "def _poll(self):",
+        "sha256": "95f7c47541237a9452f1019a205b50f1d247a5be2b744a0b0ea6c3375d59296a",
+        "excerpt": "1144      def _poll(self):\n1145          while self._running:\n1146              try:\n1147                  if self._resetting:\n1148                      time.sleep(.2)\n1149                      continue\n1150                  self._sync_broadcast_gateway()\n1151                  self._poll_plan()\n1152                  with self.lock:\n1153                      if not self.session.busy and time.monotonic() >= self._next_mission_discovery:\n1154                          self._next_mission_discovery = time.monotonic() + 2.\n1155                          self._adopt_active_mission()\n1156                      state = dict(self.session.poll())\n1157                  self._publish(state)\n1158                  self._poll_aux_missions()\n1159                  self._progress_notifications(state)\n1160                  self._dispatch_pending(state)\n1161                  self._maybe_run_broadcast(state)\n1162              except (ValueError, OSError) as error:\n1163                  self.pub('task/connection', {'available': False, 'reason': str(error)})\n1164              time.sleep(.5)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 91,
+      "end_line": 102,
+      "signature": "def poll(self):",
+      "sha256": "3395ca9c2a5567f43680266bb3eacdbfead67a0a00e65200a7908c8a472004bb",
+      "excerpt": "  91      def poll(self):\n  92          if not self.busy:\n  93              return self.state\n  94          mission_id = self.state.get('mission_id')\n  95          if not mission_id:\n  96              rows = self.gateway.call('/missions?request_id=' + self.state['request_id'])\n  97              if not rows:\n  98                  return self.state  # Operator reconciliation; do not issue the task again.\n  99              mission_id = rows[0]['mission_id']\n 100          self.state.update(self.gateway.call('/missions/' + mission_id))\n 101          self.save()\n 102          return self.state",
+      "id": "conversation-poll-0",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/system/mission_session.py",
+      "symbol": "MissionSession.poll",
+      "before": {
+        "line": 91,
+        "end_line": 102,
+        "signature": "def poll(self):",
+        "sha256": "3395ca9c2a5567f43680266bb3eacdbfead67a0a00e65200a7908c8a472004bb",
+        "excerpt": "  91      def poll(self):\n  92          if not self.busy:\n  93              return self.state\n  94          mission_id = self.state.get('mission_id')\n  95          if not mission_id:\n  96              rows = self.gateway.call('/missions?request_id=' + self.state['request_id'])\n  97              if not rows:\n  98                  return self.state  # Operator reconciliation; do not issue the task again.\n  99              mission_id = rows[0]['mission_id']\n 100          self.state.update(self.gateway.call('/missions/' + mission_id))\n 101          self.save()\n 102          return self.state",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 336,
+      "end_line": 367,
+      "signature": "def _maybe_run_broadcast(self, state):",
+      "sha256": "a9c309de790968721a155ff886349ae954020ed44144d54c96570725c9bde91b",
+      "excerpt": " 336      def _maybe_run_broadcast(self, state):\n 337          claimed = self.broadcast_scheduler.claim_due_broadcast(\n 338              state, is_busy_speaking=self._is_dialogue_or_tour_busy()\n 339          )\n 340          if not claimed:\n 341              return\n 342          mode, _max_chars, recent = claimed\n 343          snapshot = dict(state or {})\n 344  \n 345          def _worker():\n 346              from ..session import model_context\n 347              def _log_err(exc):\n 348                  try:\n 349                      self.log.log('error', where='broadcast_llm', error=f'{type(exc).__name__}: {exc}')\n 350                  except Exception:\n 351                      pass\n 352              try:\n 353                  entity_refs = ['domain.lvdt', 'domain.embodied_ai', 'topic.intro', 'topic.architecture', 'topic.lidar_safety']\n 354                  seen_refs = set(entity_refs)\n 355                  for row in (snapshot.get('robot_runs') or {}).values():\n 356                      if not isinstance(row, dict):\n 357                          continue\n 358                      stage = str(row.get('stage') or '').strip().upper()\n 359                      if stage in ('A', 'B', 'C', 'D', 'CH'):\n 360                          ref = f'stage.{stage}'\n 361                          if ref not in seen_refs:\n 362                              seen_refs.add(ref)\n 363                              entity_refs.append(ref)\n 364                      cap_id = str(row.get('capability_id') or '').strip()\n 365                      if cap_id:\n 366                          ref = f'cap.{cap_id}'\n 367                          if ref not in seen_refs:",
+      "id": "conversation-broadcast",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/task.py",
+      "symbol": "SystemTaskNode._maybe_run_broadcast",
+      "before": {
+        "line": 336,
+        "end_line": 367,
+        "signature": "def _maybe_run_broadcast(self, state):",
+        "sha256": "95f7c47541237a9452f1019a205b50f1d247a5be2b744a0b0ea6c3375d59296a",
+        "excerpt": " 336      def _maybe_run_broadcast(self, state):\n 337          claimed = self.broadcast_scheduler.claim_due_broadcast(\n 338              state, is_busy_speaking=self._is_dialogue_or_tour_busy()\n 339          )\n 340          if not claimed:\n 341              return\n 342          mode, _max_chars, recent = claimed\n 343          snapshot = dict(state or {})\n 344  \n 345          def _worker():\n 346              from ..session import model_context\n 347              def _log_err(exc):\n 348                  try:\n 349                      self.log.log('error', where='broadcast_llm', error=f'{type(exc).__name__}: {exc}')\n 350                  except Exception:\n 351                      pass\n 352              try:\n 353                  entity_refs = ['domain.lvdt', 'domain.embodied_ai', 'topic.intro', 'topic.architecture', 'topic.lidar_safety']\n 354                  seen_refs = set(entity_refs)\n 355                  for row in (snapshot.get('robot_runs') or {}).values():\n 356                      if not isinstance(row, dict):\n 357                          continue\n 358                      stage = str(row.get('stage') or '').strip().upper()\n 359                      if stage in ('A', 'B', 'C', 'D', 'CH'):\n 360                          ref = f'stage.{stage}'\n 361                          if ref not in seen_refs:\n 362                              seen_refs.add(ref)\n 363                              entity_refs.append(ref)\n 364                      cap_id = str(row.get('capability_id') or '').strip()\n 365                      if cap_id:\n 366                          ref = f'cap.{cap_id}'\n 367                          if ref not in seen_refs:",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 1213,
+      "end_line": 1232,
+      "signature": "def claim_due_broadcast(self, state: dict, *, is_busy_speaking: bool = False, now_mono=None):",
+      "sha256": "e43b613486ff06d985f73fe5809ea871c4c374c2c68647732e95140b9856b898",
+      "excerpt": "1213      def claim_due_broadcast(self, state: dict, *, is_busy_speaking: bool = False, now_mono=None):\n1214          \"\"\"Return (mode, max_chars, recent_window_events) if a broadcast should run now, else None.\"\"\"\n1215          now_m = self._clock() if now_mono is None else float(now_mono)\n1216          with self._lock:\n1217              self._prune_locked(now_m)\n1218              if self._summarizing or now_m < self._next_broadcast_mono:\n1219                  return None\n1220              mode = self._mode\n1221              cfg = MODE_CONFIG[mode]\n1222              recent = [row for row in self._events if row[0] >= now_m - cfg[\"window_s\"]]\n1223              mission_active = (state or {}).get(\"state\") in ACTIVE_MISSION_STATES\n1224              if not recent and not mission_active:\n1225                  self._next_broadcast_mono = now_m + cfg[\"interval_s\"]\n1226                  return None\n1227              if is_busy_speaking:\n1228                  # Defer without advancing timer or dropping buffered events.\n1229                  return None\n1230              self._summarizing = True\n1231              self._next_broadcast_mono = now_m + cfg[\"interval_s\"]\n1232              return mode, cfg[\"max_chars\"], recent",
+      "id": "broadcast-claim",
+      "path": "src/system_app/system_app/modules/interaction_runtime/application/broadcast_scheduler.py",
+      "symbol": "BroadcastScheduler.claim_due_broadcast",
+      "before": {
+        "line": 1212,
+        "end_line": 1231,
+        "signature": "def claim_due_broadcast(self, state: dict, *, is_busy_speaking: bool = False, now_mono=None):",
+        "sha256": "bd3f5c5f3afee3b4ca21969321b400cac3824ac3a5517027036c0eb2f4c2f8b4",
+        "excerpt": "1212      def claim_due_broadcast(self, state: dict, *, is_busy_speaking: bool = False, now_mono=None):\n1213          \"\"\"Return (mode, max_chars, recent_window_events) if a broadcast should run now, else None.\"\"\"\n1214          now_m = self._clock() if now_mono is None else float(now_mono)\n1215          with self._lock:\n1216              self._prune_locked(now_m)\n1217              if self._summarizing or now_m < self._next_broadcast_mono:\n1218                  return None\n1219              mode = self._mode\n1220              cfg = MODE_CONFIG[mode]\n1221              recent = [row for row in self._events if row[0] >= now_m - cfg[\"window_s\"]]\n1222              mission_active = (state or {}).get(\"state\") in ACTIVE_MISSION_STATES\n1223              if not recent and not mission_active:\n1224                  self._next_broadcast_mono = now_m + cfg[\"interval_s\"]\n1225                  return None\n1226              if is_busy_speaking:\n1227                  # Defer without advancing timer or dropping buffered events.\n1228                  return None\n1229              self._summarizing = True\n1230              self._next_broadcast_mono = now_m + cfg[\"interval_s\"]\n1231              return mode, cfg[\"max_chars\"], recent",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 134,
+      "end_line": 165,
+      "signature": "def start(self, business_id, body, *, trial_version=None):",
+      "sha256": "3f187b152d340a9f471bbcefe6ecdf5b2425e18f0e4140dccfc0ae330cbb6ca2",
+      "excerpt": " 134      def start(self, business_id, body, *, trial_version=None):\n 135          trial_version = trial_version or self.scene.get(\"trial_version\")\n 136          if set(body) != {\"request_id\", \"expected_revision\"}:\n 137              raise ValueError(\"BUSINESS_START_FIELDS_INVALID\")\n 138          identifier(body[\"request_id\"])\n 139          with self.repository.lock, self.repository.db:\n 140              value = self.get(business_id)\n 141              for attempt in value[\"attempts\"]:\n 142                  if attempt[\"start_request_id\"] == body[\"request_id\"]:\n 143                      if attempt[\"expected_revision\"] != body[\"expected_revision\"]:\n 144                          raise ValueError(\"BUSINESS_START_REQUEST_CONFLICT\")\n 145                      return value\n 146              if self.closed or value[\"state\"] not in (\"READY\", \"BLOCKED\", \"SUCCEEDED\", \"FAILED\", \"PAUSED\"):\n 147                  raise ValueError(\"BUSINESS_NOT_STARTABLE\")\n 148              if value[\"revision\"] != body[\"expected_revision\"]:\n 149                  raise ValueError(\"BUSINESS_REVISION_MISMATCH\")\n 150              if any(v[\"state\"] in ACTIVE or v[\"state\"] == \"NEEDS_ATTENTION\" for v in self.list()):\n 151                  raise ValueError(\"BUSINESS_OWNER_BUSY\")\n 152              if self.planning.team._harness.has_active_mission():\n 153                  raise ValueError(\"BUSINESS_ROBOT_BUSY\")\n 154              context = self._context()\n 155              if context.get(\"execution_scope\") == \"CONTRACT_DEBUG_NO_PHYSICS\":\n 156                  raise ValueError(\"BUSINESS_PHYSICAL_EXECUTION_REQUIRED\")\n 157              version = self.versions.get(trial_version) if trial_version else self.versions.active(value[\"scene_id\"])\n 158              if not version or version[\"scope\"] != self.scene[\"scope\"]:\n 159                  raise ValueError(\"BUSINESS_SKILL_SCOPE_MISMATCH\")\n 160              attempt = dict(attempt_id=\"attempt.\" + str(uuid4()), start_request_id=body[\"request_id\"],\n 161                  expected_revision=body[\"expected_revision\"], run_id=context[\"run_id\"], epoch=context[\"epoch\"],\n 162                  instance_id=context[\"instance_id\"], model_identity=context[\"model_identity\"],\n 163                  scene_revision=context[\"scene_revision\"], planning_skill_ref=version[\"skill\"],\n 164                  planning_skill_version=version[\"version_id\"], variant=\"candidate\" if trial_version else \"active\",\n 165                  goal_states={g[\"goal_id\"]: \"PENDING\" for g in value[\"contract\"][\"goals\"]},",
+      "id": "business-start",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/business.py",
+      "symbol": "BusinessSessions.start",
+      "before": {
+        "line": 134,
+        "end_line": 165,
+        "signature": "def start(self, business_id, body, *, trial_version=None):",
+        "sha256": "58c243fba47a5217e614ff807f8cda103c7bd48749c4fcfec1969ee37c32b157",
+        "excerpt": " 134      def start(self, business_id, body, *, trial_version=None):\n 135          trial_version = trial_version or self.scene.get(\"trial_version\")\n 136          if set(body) != {\"request_id\", \"expected_revision\"}:\n 137              raise ValueError(\"BUSINESS_START_FIELDS_INVALID\")\n 138          identifier(body[\"request_id\"])\n 139          with self.repository.lock, self.repository.db:\n 140              value = self.get(business_id)\n 141              for attempt in value[\"attempts\"]:\n 142                  if attempt[\"start_request_id\"] == body[\"request_id\"]:\n 143                      if attempt[\"expected_revision\"] != body[\"expected_revision\"]:\n 144                          raise ValueError(\"BUSINESS_START_REQUEST_CONFLICT\")\n 145                      return value\n 146              if self.closed or value[\"state\"] not in (\"READY\", \"BLOCKED\", \"SUCCEEDED\", \"FAILED\", \"PAUSED\"):\n 147                  raise ValueError(\"BUSINESS_NOT_STARTABLE\")\n 148              if value[\"revision\"] != body[\"expected_revision\"]:\n 149                  raise ValueError(\"BUSINESS_REVISION_MISMATCH\")\n 150              if any(v[\"state\"] in ACTIVE or v[\"state\"] == \"NEEDS_ATTENTION\" for v in self.list()):\n 151                  raise ValueError(\"BUSINESS_OWNER_BUSY\")\n 152              if self.planning.team._harness.has_active_mission():\n 153                  raise ValueError(\"BUSINESS_ROBOT_BUSY\")\n 154              context = self._context()\n 155              if context.get(\"execution_scope\") == \"CONTRACT_DEBUG_NO_PHYSICS\":\n 156                  raise ValueError(\"BUSINESS_PHYSICAL_EXECUTION_REQUIRED\")\n 157              version = self.versions.get(trial_version) if trial_version else self.versions.active(value[\"scene_id\"])\n 158              if not version or version[\"scope\"] != self.scene[\"scope\"]:\n 159                  raise ValueError(\"BUSINESS_SKILL_SCOPE_MISMATCH\")\n 160              attempt = dict(attempt_id=\"attempt.\" + str(uuid4()), start_request_id=body[\"request_id\"],\n 161                  expected_revision=body[\"expected_revision\"], run_id=context[\"run_id\"], epoch=context[\"epoch\"],\n 162                  instance_id=context[\"instance_id\"], model_identity=context[\"model_identity\"],\n 163                  scene_revision=context[\"scene_revision\"], planning_skill_ref=version[\"skill\"],\n 164                  planning_skill_version=version[\"version_id\"], variant=\"candidate\" if trial_version else \"active\",\n 165                  goal_states={g[\"goal_id\"]: \"PENDING\" for g in value[\"contract\"][\"goals\"]},",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 20,
+      "end_line": 25,
+      "signature": "def __init__(self, planning, jobs, versions, artifacts, scene, *, repository=None):",
+      "sha256": "3f187b152d340a9f471bbcefe6ecdf5b2425e18f0e4140dccfc0ae330cbb6ca2",
+      "excerpt": "  20      def __init__(self, planning, jobs, versions, artifacts, scene, *, repository=None):\n  21          self.planning, self.jobs, self.versions = planning, jobs, versions\n  22          self.artifacts, self.scene = artifacts, deepcopy(scene)\n  23          self.repository = repository if repository is not None else planning.team.repository\n  24          self.closed = False\n  25          self.prepared = False",
+      "id": "business-start-0",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/business.py",
+      "symbol": "BusinessSessions.__init__",
+      "before": {
+        "line": 20,
+        "end_line": 25,
+        "signature": "def __init__(self, planning, jobs, versions, artifacts, scene, *, repository=None):",
+        "sha256": "58c243fba47a5217e614ff807f8cda103c7bd48749c4fcfec1969ee37c32b157",
+        "excerpt": "  20      def __init__(self, planning, jobs, versions, artifacts, scene, *, repository=None):\n  21          self.planning, self.jobs, self.versions = planning, jobs, versions\n  22          self.artifacts, self.scene = artifacts, deepcopy(scene)\n  23          self.repository = repository if repository is not None else planning.team.repository\n  24          self.closed = False\n  25          self.prepared = False",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 294,
+      "end_line": 324,
+      "signature": "def tick(self):",
+      "sha256": "3f187b152d340a9f471bbcefe6ecdf5b2425e18f0e4140dccfc0ae330cbb6ca2",
+      "excerpt": " 294      def tick(self):\n 295          if self.closed:\n 296              return\n 297          with self.repository.lock, self.repository.db:\n 298              for value in self.list():\n 299                  if value[\"state\"] not in ACTIVE:\n 300                      if self._observe_receiver_recovery(value):\n 301                          self._save(value)\n 302                      continue\n 303                  try:\n 304                      if value[\"contract\"].get(\"scope\") in FACTORY_SCOPES:\n 305                          self._step_factory(value)\n 306                      else:\n 307                          self._step(value)\n 308                      value.pop(\"context_wait_started_ns\", None)\n 309                  except (ValueError, RuntimeError, OSError) as error:\n 310                      reason = str(error)\n 311                      if reason == \"PLANNING_CONTEXT_UNAVAILABLE\":\n 312                          value.setdefault(\"context_wait_started_ns\", time.time_ns())\n 313                          self._save(value)\n 314                          continue\n 315                      stage = value[\"attempt\"][\"stages\"][-1] if value[\"attempt\"][\"stages\"] else None\n 316                      if stage and stage[\"state\"] == \"PLANNING\":\n 317                          try:\n 318                              self._record_evidence(value, stage)\n 319                          except (KeyError, ValueError):\n 320                              pass\n 321                      uncertain = stage and stage[\"state\"] in (\"DISPATCHING\", \"EXECUTING\")\n 322                      state = \"NEEDS_ATTENTION\" if uncertain else \"BLOCKED\"\n 323                      self._end(value, state, reason, \"UNKNOWN\" if uncertain else \"PENDING_ATTRIBUTION\")\n 324                  self._save(value)",
+      "id": "business-tick",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/business.py",
+      "symbol": "BusinessSessions.tick",
+      "before": {
+        "line": 293,
+        "end_line": 323,
+        "signature": "def tick(self):",
+        "sha256": "58c243fba47a5217e614ff807f8cda103c7bd48749c4fcfec1969ee37c32b157",
+        "excerpt": " 293      def tick(self):\n 294          if self.closed:\n 295              return\n 296          with self.repository.lock, self.repository.db:\n 297              for value in self.list():\n 298                  if value[\"state\"] not in ACTIVE:\n 299                      if self._observe_receiver_recovery(value):\n 300                          self._save(value)\n 301                      continue\n 302                  try:\n 303                      if value[\"contract\"].get(\"scope\") in FACTORY_SCOPES:\n 304                          self._step_factory(value)\n 305                      else:\n 306                          self._step(value)\n 307                      value.pop(\"context_wait_started_ns\", None)\n 308                  except (ValueError, RuntimeError, OSError) as error:\n 309                      reason = str(error)\n 310                      if reason == \"PLANNING_CONTEXT_UNAVAILABLE\":\n 311                          value.setdefault(\"context_wait_started_ns\", time.time_ns())\n 312                          self._save(value)\n 313                          continue\n 314                      stage = value[\"attempt\"][\"stages\"][-1] if value[\"attempt\"][\"stages\"] else None\n 315                      if stage and stage[\"state\"] == \"PLANNING\":\n 316                          try:\n 317                              self._record_evidence(value, stage)\n 318                          except (KeyError, ValueError):\n 319                              pass\n 320                      uncertain = stage and stage[\"state\"] in (\"DISPATCHING\", \"EXECUTING\")\n 321                      state = \"NEEDS_ATTENTION\" if uncertain else \"BLOCKED\"\n 322                      self._end(value, state, reason, \"UNKNOWN\" if uncertain else \"PENDING_ATTRIBUTION\")\n 323                  self._save(value)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 506,
+      "end_line": 520,
+      "signature": "def _step_factory(self, value):",
+      "sha256": "3f187b152d340a9f471bbcefe6ecdf5b2425e18f0e4140dccfc0ae330cbb6ca2",
+      "excerpt": " 506          if decision==\"DEFER_AND_REOBSERVE\":\n 507              value[\"state\"]=attempt[\"state\"]=\"WAITING_RECEIVER\"\n 508              return\n 509          stage_id=value[\"business_id\"]+\".\"+next_stage\n 510          stage=dict(stage_id=stage_id,factory_stage=next_stage,state=\"DISPATCHING\",plan_id=\"plan.\"+stage_id)\n 511          attempt[\"stages\"].append(stage)\n 512          self._save(value)  # Durable dispatch intent; uncertainty never resubmits a physical command.\n 513          record=self.planning.prepare_factory_stage(value,stage)\n 514          receipt=self.planning.execute(record[\"plan_id\"],dict(revision=record[\"revision\"],hash=record[\"hash\"]))\n 515          if not receipt.get(\"accepted\"):\n 516              self._end(value,\"NEEDS_ATTENTION\",receipt.get(\"reason\",\"STAGE_REJECTED\"),\"UNKNOWN\")\n 517              return\n 518          stage.update(state=\"EXECUTING\",mission_id=receipt[\"mission_id\"],receipt=receipt)\n 519          value[\"state\"]=attempt[\"state\"]=\"EXECUTING\"\n 520          self._event(value,\"STAGE_EXECUTING\",stage=next_stage,mission_id=receipt[\"mission_id\"])",
+      "id": "factory-stage-path",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/business.py",
+      "symbol": "BusinessSessions._step_factory",
+      "before": {
+        "line": 410,
+        "end_line": 441,
+        "signature": "def _step_factory(self, value):",
+        "sha256": "58c243fba47a5217e614ff807f8cda103c7bd48749c4fcfec1969ee37c32b157",
+        "excerpt": " 410      def _step_factory(self, value):\n 411          from ..domain.factory_policy import STAGES, receiver_decision\n 412          from ..domain.factory_verification import fixed_goal_results\n 413          attempt=value[\"attempt\"]\n 414          stage=attempt[\"stages\"][-1] if attempt[\"stages\"] else None\n 415          if stage and stage[\"state\"]==\"DISPATCHING\":\n 416              self._end(value,\"NEEDS_ATTENTION\",\"BUSINESS_DISPATCH_RECEIPT_UNKNOWN\",\"UNKNOWN\")\n 417              return\n 418          if stage and stage[\"state\"]==\"EXECUTING\":\n 419              view=asdict(self.planning.team.get(stage[\"mission_id\"]))\n 420              stage[\"mission_result\"]=view\n 421              if view[\"state\"] not in TERMINAL_MISSIONS:\n 422                  if view[\"state\"]==\"NEEDS_ATTENTION\":\n 423                      self._end(value,\"NEEDS_ATTENTION\",view.get(\"reason\",\"\"),\"UNKNOWN\")\n 424                  return\n 425              if (view[\"state\"]==\"SUCCEEDED\" and stage[\"factory_stage\"]==\"A\"\n 426                      and value[\"contract\"].get(\"source_pickup_before_receiver\")):\n 427                  pickup_row=view[\"node_states\"][value[\"contract\"][\"robot_id\"]+\".transfer_ab\"]\n 428                  # Original tracker publishes node proof after the mission terminal callback.\n 429                  if not pickup_row.get(\"verification\") or not pickup_row.get(\"verification_artifact\"):\n 430                      return\n 431          context=self._factory_context(value[\"contract\"])\n 432          for key in (\"run_id\",\"epoch\",\"instance_id\",\"model_identity\",\"scene_revision\"):\n 433              if context.get(key) != attempt[key]:\n 434                  raise ValueError(\"BUSINESS_ATTEMPT_IDENTITY_CHANGED:\"+key)\n 435          if stage and stage[\"state\"]==\"EXECUTING\":\n 436              from ..domain.factory_pickup import verify_source_pickup, with_pickup_evidence\n 437              pickup=None\n 438              if view[\"state\"]==\"SUCCEEDED\" and value[\"contract\"].get(\"source_pickup_before_receiver\") and stage[\"factory_stage\"]==\"A\":\n 439                  pickup=verify_source_pickup(value[\"contract\"],view,context,value[\"factory\"][\"full_record\"][\"compiled\"])\n 440              proof=with_pickup_evidence(view,attempt.get(\"source_pickup\"),value[\"contract\"][\"robot_id\"])\n 441              results=fixed_goal_results(value[\"contract\"],proof)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 793,
+      "end_line": 805,
+      "signature": "def prepare_factory_stage(self, business, stage):",
+      "sha256": "df1a1ef203bda145ab84c7923d90a4128c71bcd7a1a154724a97ac24f77d34fe",
+      "excerpt": " 793      def prepare_factory_stage(self, business, stage):\n 794          from ..domain.factory_policy import stage_plan\n 795          source=business[\"factory\"][\"full_record\"]\n 796          compiled=stage_plan(source[\"compiled\"],stage[\"factory_stage\"],\n 797              business[\"attempt\"][\"completed_nodes\"],stage[\"plan_id\"],robot_id=business[\"contract\"][\"robot_id\"],\n 798              source_pickup=business[\"contract\"].get(\"source_pickup_before_receiver\",False),\n 799              holding=business[\"attempt\"].get(\"source_pickup\",{}).get(\"holding_context\"))\n 800          record=dict(deepcopy(source),plan_id=stage[\"plan_id\"],compiled=compiled,\n 801              hash=fingerprint(compiled),receipt=None,status=\"READY\",revision=1,\n 802              rsi_stage=dict(business_id=business[\"business_id\"],attempt_id=business[\"attempt\"][\"attempt_id\"]),\n 803              request=dict(source[\"request\"],request_id=stage[\"stage_id\"]))\n 804          self._save(record)\n 805          return self.get(record[\"plan_id\"])",
+      "id": "factory-stage-path-0",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/proposals.py",
+      "symbol": "PlanningService.prepare_factory_stage",
+      "before": {
+        "line": 832,
+        "end_line": 844,
+        "signature": "def prepare_factory_stage(self, business, stage):",
+        "sha256": "079a64034e95c81b066ef5344766ef1d088d274283f50d91751cf7be7a67fbc3",
+        "excerpt": " 832      def prepare_factory_stage(self, business, stage):\n 833          from ..domain.factory_policy import stage_plan\n 834          source=business[\"factory\"][\"full_record\"]\n 835          compiled=stage_plan(source[\"compiled\"],stage[\"factory_stage\"],\n 836              business[\"attempt\"][\"completed_nodes\"],stage[\"plan_id\"],robot_id=business[\"contract\"][\"robot_id\"],\n 837              source_pickup=business[\"contract\"].get(\"source_pickup_before_receiver\",False),\n 838              holding=business[\"attempt\"].get(\"source_pickup\",{}).get(\"holding_context\"))\n 839          record=dict(deepcopy(source),plan_id=stage[\"plan_id\"],compiled=compiled,\n 840              hash=fingerprint(compiled),receipt=None,status=\"READY\",revision=1,\n 841              rsi_stage=dict(business_id=business[\"business_id\"],attempt_id=business[\"attempt\"][\"attempt_id\"]),\n 842              request=dict(source[\"request\"],request_id=stage[\"stage_id\"]))\n 843          self._save(record)\n 844          return self.get(record[\"plan_id\"])",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
     }
   ],
   "presentation": {
@@ -4114,10 +4718,10 @@
     "modules": [
       {
         "id": "interaction",
-        "name": "SystemTaskNode / BroadcastScheduler",
+        "name": "交互职责分组（原入口）",
         "folder": "interaction_runtime",
         "owner": "SystemApp",
-        "role": "把文字/语音接成规划、澄清、确认和可理解的反馈。",
+        "role": "原合并展示入口：SystemTaskNode 接任务并持有 BroadcastScheduler。",
         "decision": "解释请求和事实；不自行判定全场目标成功。",
         "change": "拒绝 reason、进度措辞等已整理。",
         "interfaces": [
@@ -4127,14 +4731,19 @@
         "changes": [
           "interaction",
           "progress"
+        ],
+        "nature": "阅读分组；包含两个不同对象",
+        "children": [
+          "task-node",
+          "broadcast-scheduler"
         ]
       },
       {
         "id": "jobs",
-        "name": "SystemPlanJobs / BusinessSessions",
+        "name": "规划与业务职责分组（原入口）",
         "folder": "team_planner/lifecycle",
         "owner": "SystemApp",
-        "role": "组织规划作业、业务阶段和澄清输入。",
+        "role": "原合并展示入口：SystemPlanJobs 管规划作业；BusinessSessions 是可选业务会话。",
         "decision": "保存绑定来源；普通选机与执行确认仍按原合同。",
         "change": "业务选机和经核验 Planning Skill 输入接续。",
         "interfaces": [
@@ -4143,6 +4752,11 @@
         ],
         "changes": [
           "binding"
+        ],
+        "nature": "阅读分组；不是第二个 Node",
+        "children": [
+          "plan-jobs-runtime",
+          "business-sessions"
         ]
       },
       {
@@ -4491,6 +5105,85 @@
           "coord-provider"
         ],
         "changes": []
+      },
+      {
+        "id": "task-node",
+        "name": "SystemTaskNode",
+        "folder": "interaction_runtime/infrastructure/workers/task.py",
+        "owner": "交互运行时",
+        "nature": "交互 Node（Bus 消息处理单元，运行名 planner）",
+        "role": "接任务、接续澄清、请求执行确认，再通过 Gateway 调用 SystemApp；后台读取真实任务状态。",
+        "decision": "持有 pending_plan、会话 owner 与 MissionSession 关联；不保存全场最终事实仓库。",
+        "relations": "通过 self.broadcast_scheduler 持有播报助手；通过 Gateway 访问规划和任务 HTTP；不通过助手下发任务。",
+        "change": "职责与原调用保留；本轮将原阅读分组拆开解释。",
+        "interfaces": [
+          "receipt",
+          "conversation-bind",
+          "conversation-submit",
+          "conversation-poll",
+          "conversation-broadcast"
+        ],
+        "changes": [
+          "interaction"
+        ]
+      },
+      {
+        "id": "broadcast-scheduler",
+        "name": "BroadcastScheduler",
+        "folder": "interaction_runtime/application/broadcast_scheduler.py",
+        "owner": "交互运行时",
+        "nature": "SystemTaskNode 持有的普通 Python 对象",
+        "role": "判断播报时机，读取任务事实和事件，生成进度文字与解释。",
+        "decision": "持有播报模式、事件窗口和已讲主题历史；不持有机器人任务控制权。",
+        "relations": "被 SystemTaskNode._maybe_run_broadcast 调用；返回文字/消息内容，由 SystemTaskNode 发布到 chat/answer、voice/speak。",
+        "change": "职责与原调用保留；本轮将原阅读分组拆开解释。",
+        "interfaces": [
+          "broadcast",
+          "broadcast-claim"
+        ],
+        "changes": [
+          "progress"
+        ]
+      },
+      {
+        "id": "plan-jobs-runtime",
+        "name": "SystemPlanJobs",
+        "folder": "team_planner/lifecycle/jobs.py",
+        "owner": "SystemApp",
+        "nature": "SystemApp 的规划作业对象",
+        "role": "管理 create/create_stage、澄清 reply、后台规划与状态 get。",
+        "decision": "保存规划作业、草稿、问答和 plan_id/revision/hash 关联；不代替执行运行时。",
+        "relations": "普通请求由原 HTTP 网关调用 create/reply/get；通用 BusinessSessions 直接调用 create_stage。",
+        "change": "职责与原调用保留；本轮将原阅读分组拆开解释。",
+        "interfaces": [
+          "plan-jobs",
+          "plan-reply",
+          "plan-view"
+        ],
+        "changes": [
+          "binding"
+        ]
+      },
+      {
+        "id": "business-sessions",
+        "name": "BusinessSessions",
+        "folder": "team_planner/lifecycle/business.py",
+        "owner": "SystemApp",
+        "nature": "原可选业务会话对象（非人机对话 Node）",
+        "role": "保持完整业务目标、attempt 与阶段责任；按绑定的业务路径推进。",
+        "decision": "持有业务目标状态、attempt、阶段与证据引用；与交互会话不是一份状态。",
+        "relations": "持有原 jobs/planning/versions/artifacts；通用阶段调用 jobs.create_stage，工装固定阶段调用 planning.prepare_factory_stage/execute。",
+        "change": "职责与原调用保留；本轮将原阅读分组拆开解释。",
+        "interfaces": [
+          "business",
+          "business-start",
+          "business-tick",
+          "factory-stage-path"
+        ],
+        "changes": [
+          "binding",
+          "factory"
+        ]
       }
     ],
     "graphs": [
@@ -4503,7 +5196,7 @@
         "nodes": [
           {
             "id": "entry",
-            "module": "interaction",
+            "module": "task-node",
             "x": 350,
             "y": 40,
             "w": 500,
@@ -4634,7 +5327,7 @@
         "nodes": [
           {
             "id": "jobs",
-            "module": "jobs",
+            "module": "plan-jobs-runtime",
             "x": 40,
             "y": 65,
             "w": 300,
@@ -5125,8 +5818,10 @@
       {
         "duty": "会话与对话",
         "modules": [
-          "interaction",
-          "jobs"
+          "task-node",
+          "broadcast-scheduler",
+          "plan-jobs-runtime",
+          "business-sessions"
         ],
         "owns": "接续目标、用户选机、澄清与确认；反馈原拒绝原因。",
         "does_not": "不把“收到输入”或“计划就绪”说成机器人已经执行。",
@@ -5134,7 +5829,8 @@
           "interaction",
           "binding",
           "progress"
-        ]
+        ],
+        "id": "conversation"
       },
       {
         "duty": "当前上下文",
@@ -5148,7 +5844,8 @@
         "changes": [
           "context",
           "startup"
-        ]
+        ],
+        "id": "context"
       },
       {
         "duty": "记忆与知识",
@@ -5162,12 +5859,13 @@
         "changes": [
           "context",
           "binding"
-        ]
+        ],
+        "id": "memory"
       },
       {
         "duty": "规划与编译",
         "modules": [
-          "jobs",
+          "plan-jobs-runtime",
           "planning",
           "model"
         ],
@@ -5175,7 +5873,8 @@
         "does_not": "公共生命周期不直接包办每个场景的业务构造。",
         "changes": [
           "planning"
-        ]
+        ],
+        "id": "planning"
       },
       {
         "duty": "执行与业务核验",
@@ -5190,11 +5889,13 @@
         "changes": [
           "results",
           "control"
-        ]
+        ],
+        "id": "execution"
       },
       {
         "duty": "改进与采用",
         "modules": [
+          "business-sessions",
           "evolution",
           "deployment"
         ],
@@ -5207,9 +5908,1224 @@
           "rollback",
           "safety",
           "factory"
-        ]
+        ],
+        "id": "evolution"
       }
     ],
-    "scope": "本页清单覆盖普通任务主链、关键本体执行边界及本轮 Harness 修改接口；不是全仓所有内部函数的枚举。"
+    "scope": "本页清单覆盖普通任务主链、关键本体执行边界及本轮 Harness 修改接口；不是全仓所有内部函数的枚举。",
+    "interface_aliases": [
+      {
+        "old": "interaction",
+        "target": "task-node"
+      },
+      {
+        "old": "jobs",
+        "target": "plan-jobs-runtime"
+      }
+    ],
+    "conversation_graph": {
+      "id": "conversation-objects",
+      "level": "先拆开四个对象",
+      "title": "谁持有谁，谁调用谁",
+      "intro": "SystemTaskNode 的 Node 来自 interaction 内部 Bus 基类。其余三个是普通 Python 对象；图中的阅读分组不代表新增进程或 ROS 节点。",
+      "height": 560,
+      "nodes": [
+        {
+          "id": "task",
+          "module": "task-node",
+          "x": 40,
+          "y": 65,
+          "w": 460,
+          "h": 125,
+          "lines": [
+            "SystemTaskNode",
+            "交互 Node · 接续目标与确认"
+          ]
+        },
+        {
+          "id": "jobs",
+          "module": "plan-jobs-runtime",
+          "x": 700,
+          "y": 65,
+          "w": 460,
+          "h": 125,
+          "lines": [
+            "SystemPlanJobs",
+            "规划作业 · 创建 / 澄清 / 查询"
+          ]
+        },
+        {
+          "id": "broadcast",
+          "module": "broadcast-scheduler",
+          "x": 40,
+          "y": 365,
+          "w": 460,
+          "h": 125,
+          "lines": [
+            "BroadcastScheduler",
+            "被持有的对象 · 判断时机 / 生成播报"
+          ]
+        },
+        {
+          "id": "business",
+          "module": "business-sessions",
+          "x": 700,
+          "y": 365,
+          "w": 460,
+          "h": 125,
+          "lines": [
+            "BusinessSessions",
+            "可选业务会话 · attempt / stages"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "task-jobs",
+          "from_id": "task",
+          "to_id": "jobs",
+          "points": "500,128 700,128",
+          "interface": "conversation-submit",
+          "label": "HTTP 请求 / 回执",
+          "x": 535,
+          "y": 105,
+          "kind": "call"
+        },
+        {
+          "id": "task-broadcast",
+          "from_id": "task",
+          "to_id": "broadcast",
+          "points": "270,190 270,365",
+          "interface": "conversation-broadcast",
+          "label": "持有并直接调用",
+          "x": 290,
+          "y": 279,
+          "kind": "call"
+        },
+        {
+          "id": "business-jobs",
+          "from_id": "business",
+          "to_id": "jobs",
+          "points": "930,365 930,190",
+          "interface": "business",
+          "label": "通用阶段：create_stage",
+          "x": 950,
+          "y": 280,
+          "kind": "call"
+        }
+      ],
+      "note": "普通发布任务走上方入口。播报是读取任务事实的旁路。右下可选业务会话的通用阶段调用 create_stage；工装固定阶段另走 prepare_factory_stage / execute，后文单独说明。",
+      "compact": true
+    },
+    "process_flows": [
+      {
+        "id": "conversation",
+        "title": "会话与对话：从一句话到任务回执",
+        "answer": "人机对话接续者、规划作业、业务会话和进度播报各管一件事。普通任务、后台播报、可选业务入口分别看。",
+        "participants": [
+          "task-node",
+          "broadcast-scheduler",
+          "plan-jobs-runtime",
+          "business-sessions"
+        ],
+        "lanes": [
+          {
+            "id": "normal",
+            "title": "A · 普通发布任务",
+            "condition": "用户从原文字/语音入口提出工装目标；没有显式进入 RSI 业务会话。",
+            "steps": [
+              {
+                "id": "bind",
+                "interface": "conversation-bind",
+                "interfaces": [
+                  "conversation-bind"
+                ],
+                "title": "先接好原消息入口",
+                "when": "交互节点装配时，只做一次订阅/服务注册。",
+                "action": "task/request 交给 _submit；task/execute_request 交给 _execute_request。",
+                "handoff": "处理函数绑定在同一个 SystemTaskNode 上；这一步没有下发机器人任务。",
+                "next": "用户输入到来后进入目标接续。"
+              },
+              {
+                "id": "submit",
+                "interface": "conversation-submit",
+                "interfaces": [
+                  "conversation-submit"
+                ],
+                "title": "把目标交给规划作业",
+                "when": "收到普通 task/request；不是预置导览点绑定路径。",
+                "action": "保存用户目标与可信会话 owner，经 Gateway 发 POST /agent/plans。",
+                "handoff": "携带 request_id、objective_text；服务端接到 SystemPlanJobs.create。",
+                "next": "得到 plan_id 与规划状态，交互端保存 pending_plan。"
+              },
+              {
+                "id": "create",
+                "interface": "plan-jobs",
+                "interfaces": [
+                  "plan-jobs"
+                ],
+                "title": "创建和推进规划作业",
+                "when": "规划服务收到普通 create。",
+                "action": "作业进入原后台规划、上下文和业务编译路径；缺选机等信息时提出澄清。",
+                "handoff": "状态可能是 PLANNING、NEEDS_CLARIFICATION、READY 或原失败。",
+                "next": "缺信息时走下一步；信息齐备则直接进入计划读取。"
+              },
+              {
+                "id": "reply",
+                "interface": "plan-reply",
+                "interfaces": [
+                  "plan-reply"
+                ],
+                "title": "把回答接回同一个规划目标",
+                "when": "仅在原作业允许澄清且 revision 匹配时发生。",
+                "action": "SystemTaskNode 关联会话后，经 /agent/plans/{id}/reply 提交回答。",
+                "handoff": "传 request_id、objective_text、expected_revision；SystemPlanJobs 保留原目标和问答。",
+                "next": "使用返回的草稿/后继计划身份继续，不把回答当成另一个无关联任务。"
+              },
+              {
+                "id": "view",
+                "interface": "plan-view",
+                "interfaces": [
+                  "plan-view"
+                ],
+                "title": "读到 READY，向用户展示确认内容",
+                "when": "SystemTaskNode._poll_plan 查询 /agent/plans/{id}。",
+                "action": "读取服务端最新状态、摘要和固定计划身份；满足原条件才询问执行确认。",
+                "handoff": "返回 plan_id、revision、hash 及原计划/事件。",
+                "next": "READY 只表示计划就绪，等待用户确认。"
+              },
+              {
+                "id": "confirm",
+                "interface": "receipt",
+                "interfaces": [
+                  "receipt"
+                ],
+                "title": "用户确认后核对本会话和版本",
+                "when": "收到原确认执行请求。",
+                "action": "核会话 owner、确认有效性及当前计划版本，调用 /plans/{id}/execute。",
+                "handoff": "传的是当前 revision/hash；失败时保留原 reason 并发布 task/rejected。",
+                "next": "交给 PlanningService 执行提交；没有把“确认收到”写成“动作完成”。"
+              },
+              {
+                "id": "execute",
+                "interface": "plan-execute",
+                "interfaces": [
+                  "plan-execute"
+                ],
+                "title": "把固定计划交给全场运行时",
+                "when": "原计划可执行，身份/Skill/工序等准入保持。",
+                "action": "PlanningService 解析原 TaskRequest 与编译计划并调用 TeamRuntime.submit。",
+                "handoff": "原请求、完整 TeamPlan 和版本关联一起提交。",
+                "next": "等待任务受理回执，后续执行链见第五项职责。"
+              },
+              {
+                "id": "receipt",
+                "interface": "team-submit",
+                "interfaces": [
+                  "team-submit"
+                ],
+                "title": "返回系统受理结果",
+                "when": "全场范围、依赖、资源及原入口校验通过或拒绝。",
+                "action": "保存 mission 并尝试分派就绪节点，再返回 MissionReceipt。",
+                "handoff": "accepted、mission_id、state、reason 回到 SystemTaskNode/MissionSession。",
+                "next": "接受后读取同一个 mission 进展；拒绝则向用户解释原原因。"
+              },
+              {
+                "id": "read-progress",
+                "interface": "conversation-poll",
+                "interfaces": [
+                  "conversation-poll"
+                ],
+                "title": "后续对话接着真实任务状态走",
+                "when": "存在 pending_plan 或已关联 request_id/mission_id。",
+                "action": "_poll_plan 读规划，MissionSession.poll 读 /missions/{id}，必要时按 request_id 对账。",
+                "handoff": "将真实 state、reason、robot_runs 等交给页面和通知，不重复提交原任务。",
+                "next": "到终态后继续引用原验收与剩余责任；同一快照可供后台播报读取。"
+              }
+            ]
+          },
+          {
+            "id": "broadcast",
+            "title": "B · 后台播报旁路",
+            "condition": "任务运行或有近期事件时，由 SystemTaskNode 的后台轮询调用；不是新的任务发布链。",
+            "steps": [
+              {
+                "id": "read",
+                "interface": "conversation-poll",
+                "interfaces": [
+                  "conversation-poll"
+                ],
+                "title": "先取得任务事实",
+                "when": "沿原 session 的 mission 状态查询。",
+                "action": "从公共任务事实得到本轮快照，并收集原进度事件。",
+                "handoff": "state 与 recent events 是播报的事实输入。",
+                "next": "交给被持有的 BroadcastScheduler 判断本轮是否播报。"
+              },
+              {
+                "id": "claim",
+                "interface": "broadcast-claim",
+                "interfaces": [
+                  "broadcast-claim"
+                ],
+                "title": "判断这轮是否轮到播报",
+                "when": "原模式间隔已到，存在相关状态/事件，且当前没有对话占用。",
+                "action": "claim_due_broadcast 判断机会；条件不满足返回 None。",
+                "handoff": "符合时返回 mode、长度配置和近期事件窗口。",
+                "next": "取得机会才调用 summarize。"
+              },
+              {
+                "id": "compose",
+                "interface": "broadcast",
+                "interfaces": [
+                  "broadcast"
+                ],
+                "title": "生成有事实依据的说明",
+                "when": "SystemTaskNode 传入 state、recent_events、mode 与相关知识片段。",
+                "action": "事实部分来自公共状态，模型用于解释；原长度/主题与历史规则仍在。",
+                "handoff": "返回 summary 字符串，而不是修改后的任务状态或验收报告。",
+                "next": "文字交还 SystemTaskNode 发布。"
+              },
+              {
+                "id": "publish",
+                "interface": "conversation-broadcast",
+                "interfaces": [
+                  "conversation-broadcast"
+                ],
+                "title": "由原交互节点发布文字和语音请求",
+                "when": "有可讲 summary，且原交互状态允许发言。",
+                "action": "build_broadcast_messages 后发布 chat/answer、voice/speak，并结束本轮播报占用。",
+                "handoff": "SystemTaskNode 是发布者，Scheduler 是被调用助手。",
+                "next": "播报结束继续读取原任务；它不决定业务是否完成。"
+              }
+            ]
+          }
+        ],
+        "duty_id": "dialogue"
+      },
+      {
+        "id": "context",
+        "title": "当前上下文：本次规划究竟读了什么",
+        "answer": "当前现场事实、持久任务进度和本次规划输入分别由不同对象保存；用同一轮身份关联，不混成一份“记忆”。",
+        "participants": [
+          "context",
+          "repository",
+          "transport",
+          "deployment"
+        ],
+        "lanes": [
+          {
+            "id": "startup",
+            "title": "A · 固定来源与现场事实",
+            "condition": "启动装配与原周期事实更新，不是每次用户发言都重新启动服务。",
+            "steps": [
+              {
+                "id": "source",
+                "interface": "startup",
+                "interfaces": [
+                  "startup"
+                ],
+                "title": "先固定本次装配的输入身份",
+                "when": "SystemApp 原规划装配时。",
+                "action": "保存本次配置与输入来源回执，使后续能够追溯使用了什么。",
+                "handoff": "启动来源不是任务成功证明。",
+                "next": "进入原机器人目录/上下文的读取装配。"
+              },
+              {
+                "id": "catalog",
+                "interface": "robot-catalog",
+                "interfaces": [
+                  "robot-catalog"
+                ],
+                "title": "持续刷新机器人能力目录",
+                "when": "原连接轮询收到在线实例与能力描述。",
+                "action": "查询 get_embodiment_status 或原 get_capabilities，更新目录中的实现和依赖状态。",
+                "handoff": "已注册、implemented、ready 分别保留。",
+                "next": "任务规划按当前目录筛选，不从模型文件存在推断能力就绪。"
+              },
+              {
+                "id": "facts",
+                "interface": "context-facts",
+                "interfaces": [
+                  "context-facts"
+                ],
+                "title": "保存并读取当前事实快照",
+                "when": "原 RobotContextClient 等事实更新者提供带身份的 ContextFact。",
+                "action": "ContextStore 按实例、epoch、字段与有效期管理当前事实；snapshot 读取一致视图。",
+                "handoff": "当前位姿/执行事实等保持其来源和是否可用。",
+                "next": "规划和核验读取快照；缺失仍是缺失。"
+              },
+              {
+                "id": "progress",
+                "interface": "mission-records",
+                "interfaces": [
+                  "mission-records"
+                ],
+                "title": "任务进度由任务仓库另存",
+                "when": "TeamRuntime 或结果回调产生任务更新时。",
+                "action": "持久保存计划、节点进度、控制记录和物料责任。",
+                "handoff": "这是 mission 的事实记录，不是把 ContextStore 当数据库。",
+                "next": "界面、恢复对账和后续任务读取相应 mission 身份。"
+              }
+            ]
+          },
+          {
+            "id": "planning-input",
+            "title": "B · 组织一次规划输入",
+            "condition": "SystemPlanJobs 的一次规划或原规划调用者请求上下文时。",
+            "steps": [
+              {
+                "id": "assemble",
+                "interface": "context",
+                "interfaces": [
+                  "context"
+                ],
+                "title": "汇合当前事实与本次业务输入",
+                "when": "已有当前机器人/现场事实和原目录/设置。",
+                "action": "PlanningContext 组织当前 context、Skill 信息、业务绑定输入及可选历史参考。",
+                "handoff": "不同信息保留各自身份、用途与来源。",
+                "next": "交给本次规划/编译；不让旧知识替代当前事实。"
+              },
+              {
+                "id": "history",
+                "interface": "context-memory",
+                "interfaces": [
+                  "context-memory"
+                ],
+                "title": "只取与这一次相关的历史参考",
+                "when": "本次允许查询历史且实体/范围条件明确。",
+                "action": "检索 knowledge/procedure，并经过原过程适用性和统一知识资格判断。",
+                "handoff": "functional_memory 明示 HISTORICAL_CONTEXT_NOT_LIVE_FACTS。",
+                "next": "模型和编译器读取已筛选的参考，规则解释见下一项。"
+              }
+            ]
+          }
+        ],
+        "duty_id": "context"
+      },
+      {
+        "id": "memory",
+        "title": "记忆与知识：历史经验怎样进入本次决策",
+        "answer": "持久知识先检索再判断适用性；Skill 包先核验再作为本次业务输入。它们提供依据，不授予任务执行权。",
+        "participants": [
+          "knowledge",
+          "context",
+          "planning"
+        ],
+        "lanes": [
+          {
+            "id": "knowledge",
+            "title": "A · 历史参考链",
+            "condition": "规划或原交互播报根据实体与记录类型检索历史。",
+            "steps": [
+              {
+                "id": "query",
+                "interface": "knowledge-query",
+                "interfaces": [
+                  "knowledge-query"
+                ],
+                "title": "按对象和记录类型找历史",
+                "when": "有明确 MemoryQuery/实体与作用域。",
+                "action": "KnowledgeMemory 从原持久仓库返回有来源的知识或过程记录。",
+                "handoff": "返回内容、类型、origin/来源，不返回伪造的现场状态。",
+                "next": "由消费者继续核定是否适合本次使用。"
+              },
+              {
+                "id": "qualify",
+                "interface": "context-memory",
+                "interfaces": [
+                  "context-memory"
+                ],
+                "title": "判断是否能用于本次规划",
+                "when": "PlanningContext 收到检索结果。",
+                "action": "filter_process_memories 与 is_planning_knowledge 过滤适用性及知识角色。",
+                "handoff": "合格结果作为历史参考放入本次输入；原记录不因读取而改写。",
+                "next": "PlanningContext 继续把它与当前事实分开。"
+              },
+              {
+                "id": "input",
+                "interface": "context",
+                "interfaces": [
+                  "context"
+                ],
+                "title": "让模型看清信息来自哪里",
+                "when": "当前事实、目录和历史参考已区分。",
+                "action": "组织本次上下文，保留当前事实与历史知识的不同角色。",
+                "handoff": "不能将“上次在B4”转成“这次就在B4”。",
+                "next": "进入原规划逻辑，执行仍需固定计划与用户确认。"
+              }
+            ]
+          },
+          {
+            "id": "package",
+            "title": "B · Skill 包与业务绑定",
+            "condition": "工装编译或可选业务携带原 Planning Skill package_ref 时。",
+            "steps": [
+              {
+                "id": "read",
+                "interface": "compiler-load",
+                "interfaces": [
+                  "compiler-load"
+                ],
+                "title": "从原目录核验真实 Skill",
+                "when": "进入原工装编译，需要工作流与 manifest。",
+                "action": "通过 SkillCatalog.get/read 核对指定包、版本和摘要。",
+                "handoff": "传入引用只用于定位，核验结果才构成本次输入依据。",
+                "next": "工装业务按核验后的 Skill 构造原预览或完整草稿。"
+              },
+              {
+                "id": "bind",
+                "interface": "business",
+                "interfaces": [
+                  "business"
+                ],
+                "title": "业务阶段带着已绑定包进入规划",
+                "when": "仅通用 BusinessSessions 的 _new_stage 路径。",
+                "action": "从原版本存储取得 Skill 文档和 package_ref，再调用 create_stage。",
+                "handoff": "business_id、attempt_id、机器人身份与包一起传递。",
+                "next": "SystemPlanJobs/PlanningContext 保留绑定并沿原目录校验，不能默默换包。"
+              }
+            ]
+          }
+        ],
+        "duty_id": "memory"
+      },
+      {
+        "id": "planning",
+        "title": "规划与编译：从业务意图到可提交的固定计划",
+        "answer": "公共作业组织、模型建议、场景业务构造和计划生命周期各有职责。工装细节回到已有编译实现，公开提交合同保持。",
+        "participants": [
+          "plan-jobs-runtime",
+          "planning",
+          "model"
+        ],
+        "lanes": [
+          {
+            "id": "compile",
+            "title": "A · 原工装业务构造与计划固定",
+            "condition": "普通工装规划与相关调用者复用原 Skill 和工序；模型与确定性构造按原路径参与。",
+            "steps": [
+              {
+                "id": "job",
+                "interface": "plan-jobs",
+                "interfaces": [
+                  "plan-jobs"
+                ],
+                "title": "作业组织本次规划",
+                "when": "普通目标或已绑定的通用阶段请求进入。",
+                "action": "SystemPlanJobs 保持作业、问答和版本关联，准备本次模型/编译输入。",
+                "handoff": "公开状态仍由原作业返回。",
+                "next": "根据原任务路径调用模型或原业务构造。"
+              },
+              {
+                "id": "model",
+                "interface": "planning-model",
+                "interfaces": [
+                  "planning-model"
+                ],
+                "title": "在原模型边界取得建议",
+                "when": "仅走模型规划路径时调用。",
+                "action": "SystemGatewayLLM 按原 purpose、模型身份、1–1024 输出预算与 timeout 合同请求。",
+                "handoff": "模型输出没有直接执行权；非法预算等仍按原合同拒绝。",
+                "next": "后续仍要解析、构造与核验实际计划。"
+              },
+              {
+                "id": "skill",
+                "interface": "compiler-load",
+                "interfaces": [
+                  "compiler-load"
+                ],
+                "title": "核定本次工装 Skill",
+                "when": "进入原工装构造时。",
+                "action": "读取原 manifest/workflow 并核摘要。",
+                "handoff": "真实 Skill 作为构造依据，而非编造一个同名模板。",
+                "next": "用于原业务预览或完整计划草稿。"
+              },
+              {
+                "id": "preview",
+                "interface": "preview",
+                "interfaces": [
+                  "preview"
+                ],
+                "title": "把业务意图组织成预览",
+                "when": "原 prepare_workpiece 等路径需要业务预览。",
+                "action": "build_workpiece_preview 负责业务结构；PlanningService 继续管理计划生命周期。",
+                "handoff": "展示角色、工位和原工序，供后续核对。",
+                "next": "需要完整产物时复用原 full_cycle_draft。"
+              },
+              {
+                "id": "draft",
+                "interface": "compiler-draft",
+                "interfaces": [
+                  "compiler-draft"
+                ],
+                "title": "生成完整工序草稿",
+                "when": "原配置、定义、profile、Skill 与运行身份已具备。",
+                "action": "full_cycle_draft 保留原步骤、能力参数、依赖、资源与目标。",
+                "handoff": "返回原 PlanDraft；没有另建新的工装算法。",
+                "next": "由原选择与轮次绑定逻辑构造本次可提交内容。"
+              },
+              {
+                "id": "select",
+                "interface": "selection",
+                "interfaces": [
+                  "selection"
+                ],
+                "title": "保留用户确认的机器人范围",
+                "when": "使用完整编译产物并按原路径进行批次绑定。",
+                "action": "select_factory_batch_plan 选择用户范围并保持原工序和依赖。",
+                "handoff": "四机就仍是四机，不能悄悄改为单机子集。",
+                "next": "继续绑定本次生产轮次和物料。"
+              },
+              {
+                "id": "production",
+                "interface": "production",
+                "interfaces": [
+                  "production"
+                ],
+                "title": "绑定生产轮次和物料",
+                "when": "机器人范围与完整计划已核定。",
+                "action": "bind_factory_production 复用 rebind_factory_cycle，关联生产身份并构造原 TaskRequest。",
+                "handoff": "原参数、资源、物料来源和 provenance 继续保留。",
+                "next": "把业务结果交回 PlanningService 管理。"
+              },
+              {
+                "id": "lifecycle",
+                "interface": "planning",
+                "interfaces": [
+                  "planning"
+                ],
+                "title": "由公共生命周期保存与提交组织",
+                "when": "PlanningService.bind_factory_batch 接到原工装业务构造结果。",
+                "action": "公共组织调用已有编译层，不在自己内部重复实现业务选择与物料构造。",
+                "handoff": "计划记录、revision/hash、续接与提交边界仍属于原生命周期。",
+                "next": "READY 后通过原用户确认进入 execute。"
+              },
+              {
+                "id": "execute",
+                "interface": "plan-execute",
+                "interfaces": [
+                  "plan-execute"
+                ],
+                "title": "只提交被确认的固定版本",
+                "when": "用户确认当前 revision/hash 且原准入条件通过。",
+                "action": "PlanningService 调用原 TeamRuntime.submit，不把预览当成已执行。",
+                "handoff": "返回原受理回执或原 reason。",
+                "next": "执行与验收链见下一项。"
+              }
+            ]
+          }
+        ],
+        "duty_id": "planning"
+      },
+      {
+        "id": "execution",
+        "title": "执行事实与业务核验：从分派到有证据的完成",
+        "answer": "全场调度、单机步骤、能力执行、任务回调、能力结果与业务验收分开。每层只确认自己负责的事实。",
+        "participants": [
+          "team",
+          "local",
+          "router",
+          "verification",
+          "motion",
+          "body"
+        ],
+        "lanes": [
+          {
+            "id": "dispatch",
+            "title": "A · 从全场任务到单机能力",
+            "condition": "已确认的 TaskRequest/TeamPlan 进入原运行时。",
+            "steps": [
+              {
+                "id": "accept",
+                "interface": "team-submit",
+                "interfaces": [
+                  "team-submit"
+                ],
+                "title": "先受理完整任务",
+                "when": "计划、选机和资源等原准入保持。",
+                "action": "保存 mission 并尝试推进就绪节点。",
+                "handoff": "MissionReceipt 仅说明系统受理结果。",
+                "next": "等待真实分派/执行事实。"
+              },
+              {
+                "id": "ready",
+                "interface": "team-dispatch",
+                "interfaces": [
+                  "team-dispatch"
+                ],
+                "title": "决定哪个节点现在可以分派",
+                "when": "节点依赖、资源和当前控制状态允许。",
+                "action": "TeamRuntime 在原图中选择就绪节点，机器人/设备/感知按原节点类型分派。",
+                "handoff": "没有改写原计划或绕过暂停取消。",
+                "next": "机器人节点经 RobotClients 发送。"
+              },
+              {
+                "id": "send",
+                "interface": "robot-send",
+                "interfaces": [
+                  "robot-send"
+                ],
+                "title": "通过正确 wire 发送 Assignment",
+                "when": "对应机器人实例、模型身份和 Action 服务可用。",
+                "action": "RobotClients.to_wire 后选择 ExecuteAssignment 或 V5 并注册回调。",
+                "handoff": "异步接受、反馈和终态是后续不同事件。",
+                "next": "公开协议交给 RobotApp 服务端。"
+              },
+              {
+                "id": "wire",
+                "interface": "assignment-wire",
+                "interfaces": [
+                  "assignment-wire"
+                ],
+                "title": "跨进程传递一组任务步骤",
+                "when": "SystemApp 委托 RobotApp。",
+                "action": "Goal 传 assignment；后续 feedback 与 result 按原 wire 返回。",
+                "handoff": "它是网络边界，不是另一个做规划的对象。",
+                "next": "RobotNode 解码并提交单机运行时。"
+              },
+              {
+                "id": "admit",
+                "interface": "robot-admission",
+                "interfaces": [
+                  "robot-admission"
+                ],
+                "title": "单机接收并核验任务",
+                "when": "RobotNode._execute 收到公开 Action。",
+                "action": "from_wire 后调用 LocalTaskRuntime.submit；拒绝时返回原任务 reason。",
+                "handoff": "Action 被接受不保证 submit 或能力一定成功。",
+                "next": "本地 TaskHandle 被后续 tick 推进。"
+              },
+              {
+                "id": "advance",
+                "interface": "local-advance",
+                "interfaces": [
+                  "local-advance"
+                ],
+                "title": "推进当前步骤",
+                "when": "原单机任务已接受，前序步骤/条件允许。",
+                "action": "LocalTaskRuntime 选择已编译图中的下一步，读取条件与前序结果。",
+                "handoff": "不在机器人上另生成一个新任务图。",
+                "next": "经原 Router 启动本步能力。"
+              },
+              {
+                "id": "route",
+                "interface": "capability-route",
+                "interfaces": [
+                  "capability-route"
+                ],
+                "title": "把本步请求分派给能力实现",
+                "when": "类型化请求通过原输入、readiness、评估与身份检查。",
+                "action": "CapabilityRouter 创建/关联 execution_id，并按 capability_id 选择 provider。",
+                "handoff": "返回 ExecutionHandle；结果要后续查询。",
+                "next": "需要运动时，先完成下述控制权内部步骤；再按 capability_id 选择并列能力分支。"
+              },
+              {
+                "id": "lease",
+                "interface": "motion-lease",
+                "interfaces": [
+                  "motion-lease"
+                ],
+                "title": "启动运动能力前，先核定身体控制权",
+                "when": "仅需要运动控制的能力，在 provider.start 之前由 Router 内部完成。",
+                "action": "MotionCoordinator 维护 owner/lease，准备、激活或受约束交接。",
+                "handoff": "持物、委托和剩余责任仍约束释放。",
+                "next": "有有效控制权才能写原运动链。"
+              }
+            ]
+          },
+          {
+            "id": "direct",
+            "title": "B · 单能力的另一条入口",
+            "condition": "已有明确类型化能力请求时，可直接进入同一个 Router；与 A 的 Assignment 入口二选一，不是串行两次请求。",
+            "steps": [
+              {
+                "id": "direct",
+                "interface": "capability-wire",
+                "interfaces": [
+                  "capability-wire"
+                ],
+                "title": "已有明确单个能力时直接请求",
+                "when": "调用者已经构造一个符合版本的 CapabilityRequest。",
+                "action": "通过 ExecuteCapability 对应版本进入原 Router，省去 Assignment 的步骤组织。",
+                "handoff": "这不是每次在 ExecuteAssignment 后再发一次的必经第二个 Action。",
+                "next": "仍使用原 readiness、执行身份和控制权合同。"
+              }
+            ]
+          },
+          {
+            "id": "providers",
+            "title": "C · 按请求选择一个领域分支",
+            "condition": "四种能力并列展示，不存在固定的空间→导航→操作→协同顺序。每个分支都使用自己的原执行合同。",
+            "layout": "parallel",
+            "steps": [
+              {
+                "id": "spatial",
+                "interface": "spatial-provider",
+                "interfaces": [
+                  "spatial-provider"
+                ],
+                "title": "spatial.*：提供定位/建图事实",
+                "when": "当前请求属于空间能力。",
+                "action": "SpatialRuntime 启动原定位或建图会话。",
+                "handoff": "产生原地图/位姿/会话结果，不进入关节轨迹来完成定位。",
+                "next": "通过原结果/上下文回报给消费者。"
+              },
+              {
+                "id": "nav",
+                "interface": "nav-provider",
+                "interfaces": [
+                  "nav-provider"
+                ],
+                "title": "navigation.*：兑现导航",
+                "when": "当前请求属于导航能力。",
+                "action": "使用原定位、地图、模型与执行 profile 组织导航。",
+                "handoff": "属于运动路径时按原 BodyGateway 等控制链执行。",
+                "next": "反馈导航状态和原失败原因。"
+              },
+              {
+                "id": "manip",
+                "interface": "manip-provider",
+                "interfaces": [
+                  "manip-provider"
+                ],
+                "title": "manipulation.*：兑现操作",
+                "when": "当前请求属于操作能力。",
+                "action": "原操作模块组织场景、目标、轨迹、持物与责任。",
+                "handoff": "需要轨迹时走原 ActionExecutor；不改变操作算法。",
+                "next": "将动作事实和剩余责任回给原 Router。"
+              },
+              {
+                "id": "coord",
+                "interface": "coord-provider",
+                "interfaces": [
+                  "coord-provider"
+                ],
+                "title": "coordination.*：兑现绑定委派",
+                "when": "当前请求属于原协同能力。",
+                "action": "CoordinationRuntime 按 peer 绑定和原通道协议执行委派。",
+                "handoff": "此分支的 motion lease 必须为 None。",
+                "next": "回报委派结果，不取得任意机器人控制权。"
+              }
+            ]
+          },
+          {
+            "id": "actuation",
+            "title": "D · 运动写入的代表路径",
+            "condition": "下列是操作轨迹路径；导航身体命令可以由原导航链直接进入 BodyGateway。空间定位与协同委派不默认经过关节轨迹。",
+            "steps": [
+              {
+                "id": "trajectory",
+                "interface": "action-trajectory",
+                "interfaces": [
+                  "action-trajectory"
+                ],
+                "title": "操作轨迹进入原运控",
+                "when": "原操作选择了轨迹执行路径。",
+                "action": "ActionExecutor 校验轨迹和关节集合并采样执行。",
+                "handoff": "提供可查询的动作执行记录。",
+                "next": "经原身体命令边界写入。"
+              },
+              {
+                "id": "body",
+                "interface": "body-command",
+                "interfaces": [
+                  "body-command"
+                ],
+                "title": "最终命令交到本体边界",
+                "when": "运动命令与原租约有效。",
+                "action": "BodyGateway 保留输入、保护和本体能力准入，再调用 HAL/SAL 后端。",
+                "handoff": "Harness 没有直接跳过它写硬件。",
+                "next": "反馈回到原能力/单机结果链。"
+              }
+            ]
+          },
+          {
+            "id": "verify",
+            "title": "E · 两路反馈汇合后核验全场目标",
+            "condition": "动作进展、任务终态和完整业务目标的判定分开。",
+            "steps": [
+              {
+                "id": "action",
+                "interface": "assignment-callbacks",
+                "interfaces": [
+                  "assignment-callbacks"
+                ],
+                "title": "接任务级 Action 反馈",
+                "when": "当前 Assignment 的反馈或终态回调到达。",
+                "action": "AssignmentCallbacks 核身份，再更新节点进展、终态、reason、origin 和责任。",
+                "handoff": "这是任务级事实，仍不自动等于完整目标核验通过。",
+                "next": "任务状态与结果适配器继续按原路径推进。"
+              },
+              {
+                "id": "query",
+                "interface": "execution-query",
+                "interfaces": [
+                  "execution-query"
+                ],
+                "title": "补查单步能力结果",
+                "when": "系统需要某 capability execution_id 的反馈/终态。",
+                "action": "RobotClients 按原版本发 GetExecution 查询。",
+                "handoff": "能力结果查询与 Assignment 终态是不同来源。",
+                "next": "ExecutionResults 对它们做当前请求关联。"
+              },
+              {
+                "id": "identity",
+                "interface": "results",
+                "interfaces": [
+                  "results"
+                ],
+                "title": "先确认结果属于当前任务",
+                "when": "步骤事件或异步查询回调返回。",
+                "action": "ExecutionResults 核 Assignment/能力请求身份，保留未替换机器人的合法结果。",
+                "handoff": "旧事件与旧查询不能覆盖本轮；缺失保持缺失。",
+                "next": "收集完整计划目标所需证据后交 TeamVerifier。"
+              },
+              {
+                "id": "goals",
+                "interface": "verifier",
+                "interfaces": [
+                  "verifier"
+                ],
+                "title": "判断业务目标是否满足",
+                "when": "有原 goals、能力结果、事实快照及 provider reports。",
+                "action": "TeamVerifier.verify_mission 汇总机器人、设备和感知目标。",
+                "handoff": "保留 SATISFIED、UNSATISFIED、UNKNOWN 与具体来源。",
+                "next": "把 VerificationReport 交给 TeamRuntime.verified。"
+              },
+              {
+                "id": "project",
+                "interface": "team-verdict",
+                "interfaces": [
+                  "team-verdict"
+                ],
+                "title": "把核验结论投影为任务状态",
+                "when": "原任务满足投影条件。",
+                "action": "TeamRuntime 依据报告更新原成功/失败/未核验状态，取消等状态保持原语义。",
+                "handoff": "不把 UNKNOWN 改写为 SUCCEEDED。",
+                "next": "写入原持久仓库。"
+              },
+              {
+                "id": "persist",
+                "interface": "mission-records",
+                "interfaces": [
+                  "mission-records"
+                ],
+                "title": "保存后供所有消费者读取",
+                "when": "任务和责任事实发生更新。",
+                "action": "MissionRepository 保存进度、核验报告与剩余责任。",
+                "handoff": "界面、对话和恢复读取同一事实关联。",
+                "next": "播报只能解释这些事实，不能改写验收。"
+              }
+            ]
+          },
+          {
+            "id": "control",
+            "title": "F · 用户控制是作用于既有任务的旁路",
+            "condition": "任务存在时按用户请求进入，不要求先完成上一条核验链。",
+            "steps": [
+              {
+                "id": "control",
+                "interface": "control",
+                "interfaces": [
+                  "control"
+                ],
+                "title": "暂停/取消等另走控制请求",
+                "when": "用户对既有任务发出原作用域控制。",
+                "action": "核当前 revision、选机范围与控制身份，跟踪受理、实际结束和责任。",
+                "handoff": "取消受理不等于身体或设备已停止/释放。",
+                "next": "保持原 WAITING/STOP_PENDING 等状态与失败证据。"
+              }
+            ]
+          }
+        ],
+        "duty_id": "execution"
+      },
+      {
+        "id": "evolution",
+        "title": "改进与采用：业务尝试、独立验证和版本资格分开",
+        "answer": "可选业务会话保持目标连续性；改进服务产生候选；独立验证提供采用依据。普通任务成功不会自动补齐 RSI 资格。",
+        "participants": [
+          "business-sessions",
+          "evolution",
+          "deployment"
+        ],
+        "lanes": [
+          {
+            "id": "business",
+            "title": "A · 可选业务会话的两种阶段路径",
+            "condition": "经原 /rsi/business-preview、business-sessions 确认创建并 start；不是普通用户每次发布任务都要经过的对象。",
+            "steps": [
+              {
+                "id": "start",
+                "interface": "business-start",
+                "interfaces": [
+                  "business-start"
+                ],
+                "title": "为业务目标固定一次 attempt",
+                "when": "原业务已确认、revision 匹配、原运行身份满足。",
+                "action": "绑定业务目标、Planning Skill 版本、run/epoch/instance/model/scene 和 attempt。",
+                "handoff": "这是业务会话状态，与 SystemTaskNode 的交互会话不同。",
+                "next": "原 tick 开始按业务 scope 推进。"
+              },
+              {
+                "id": "tick",
+                "interface": "business-tick",
+                "interfaces": [
+                  "business-tick"
+                ],
+                "title": "按业务类型选择原推进路径",
+                "when": "原业务/attempt 为活动状态。",
+                "action": "通用路径进 _step；FACTORY_SCOPES 进 _step_factory。",
+                "handoff": "状态与证据由原合同保存，不能混用两种构造。",
+                "next": "通用情况走下一步；工装固定阶段走其后单列步骤。"
+              },
+              {
+                "id": "generic",
+                "interface": "business",
+                "interfaces": [
+                  "business"
+                ],
+                "title": "通用阶段：调用 jobs.create_stage",
+                "when": "仅通用 _new_stage 被触发时。",
+                "action": "先持久化阶段意图，再携 business_context 和 planning_skill 调用 SystemPlanJobs。",
+                "handoff": "复用原规划作业，之后按原计划与任务验收推进。",
+                "next": "没有把这个通用分支称为所有工装阶段的必经路径。"
+              },
+              {
+                "id": "factory",
+                "interface": "factory-stage-path",
+                "interfaces": [
+                  "factory-stage-path"
+                ],
+                "title": "工装固定阶段：复用原完整工装构造",
+                "when": "仅原工装 FACTORY_SCOPES 分支。",
+                "action": "根据当前接收端和阶段事实调用 prepare_factory_stage，再用原 revision/hash execute。",
+                "handoff": "保留固定目标、原 Skill、工序和控制合同。",
+                "next": "等待原 mission 结果，记录阶段证据；不因此授予独立资格。"
+              }
+            ]
+          },
+          {
+            "id": "preparation",
+            "title": "B · 验证前的来源和装配条件",
+            "condition": "这些是来源准备、配置生产和可选装配；不是每次验证请求都按同一顺序重新执行。",
+            "layout": "parallel",
+            "steps": [
+              {
+                "id": "history",
+                "interface": "candidate-history",
+                "interfaces": [
+                  "candidate-history"
+                ],
+                "title": "找回候选原始任务批次",
+                "when": "对既有候选进行分析或验证。",
+                "action": "EvolutionJobs 从持久记录找到 candidate_batch。",
+                "handoff": "固定来源，不把后来的批次顶替原证据。",
+                "next": "验证规格据此固定 candidate/baseline。"
+              },
+              {
+                "id": "profile",
+                "interface": "profile-produce",
+                "interfaces": [
+                  "profile-produce"
+                ],
+                "title": "生产可核对的固定 profile",
+                "when": "已具备原正常四机产物及身份引用。",
+                "action": "整理 profile path/sha 与角色、安装、条件/授权引用。",
+                "handoff": "这是配置生产，不是一次运行。",
+                "next": "由显式宿主机验证入口读取。"
+              },
+              {
+                "id": "assembly",
+                "interface": "factory-lifecycle",
+                "interfaces": [
+                  "factory-lifecycle"
+                ],
+                "title": "先装配原实验与验证接线",
+                "when": "SystemApp 显式配置启用原工装 RSI 时。",
+                "action": "prepare_factory_rsi 绑定原实验、runner、公开查询与采用接线。",
+                "handoff": "缺 runner 仍不可用；装配不等于已运行。",
+                "next": "原请求可以进入对应服务。"
+              }
+            ]
+          },
+          {
+            "id": "validation",
+            "title": "C · 显式发起验证并收集原证据",
+            "condition": "由原宿主机入口读取固定 profile 进入原验证作业；本页仅讲调用，没有发起运行。",
+            "steps": [
+              {
+                "id": "host",
+                "interface": "factory-host",
+                "interfaces": [
+                  "factory-host"
+                ],
+                "title": "显式进入原宿主机验证入口",
+                "when": "原世界/资源责任满足时才由操作者按原流程运行。",
+                "action": "validate_candidate 把固定 profile 与候选交给原持久作业。",
+                "handoff": "角色没有自动取得 Docker/跨宿主调度权限。",
+                "next": "原 runner 核验请求准入。"
+              },
+              {
+                "id": "spec",
+                "interface": "rsi-spec",
+                "interfaces": [
+                  "rsi-spec"
+                ],
+                "title": "提交独立验证申请",
+                "when": "原候选、基线及验证范围明确。",
+                "action": "PlanningSkillValidation.request 固定 spec 和原作业。",
+                "handoff": "请求受理不等于资格通过。",
+                "next": "工装规格继续核对，运行与评价沿原边界进行。"
+              },
+              {
+                "id": "factory-spec",
+                "interface": "factory-spec",
+                "interfaces": [
+                  "factory-spec"
+                ],
+                "title": "核对完整工装规格",
+                "when": "请求属于当前完整工装验证。",
+                "action": "核目标、包、physical_scope、场景和接收端配置身份。",
+                "handoff": "不允许删成旧的部分目标验收。",
+                "next": "合格请求使用固定 profile 和原 runner。"
+              },
+              {
+                "id": "runner",
+                "interface": "factory-runner",
+                "interfaces": [
+                  "factory-runner"
+                ],
+                "title": "在运行器边界核对请求",
+                "when": "原配对执行准备阶段。",
+                "action": "validate_request 校验规格；通过返回 None，失败保留 ValueError。",
+                "handoff": "配对执行结果由原 run_pairs 返回，不是 validate_request 返回。",
+                "next": "按原独立 case/锁/预算/关闭责任执行后收集证据。"
+              },
+              {
+                "id": "collect",
+                "interface": "paired-collect",
+                "interfaces": [
+                  "paired-collect"
+                ],
+                "title": "关闭后收集实际证据",
+                "when": "原独立 case 的停止和关闭责任完成后。",
+                "action": "collect 收集原回执、来源与 artifact 摘要。",
+                "handoff": "没有实际证据就保留缺口。",
+                "next": "业务目标、安全合同与配对评价分别读取这些来源。"
+              }
+            ]
+          },
+          {
+            "id": "evidence",
+            "title": "D · 同一报告内部的证据核对",
+            "condition": "业务目标与公共 SIM 证据各有责任；下列是评价组成，不是强制依次调用的多个公开网络接口。",
+            "layout": "parallel",
+            "steps": [
+              {
+                "id": "goal-evidence",
+                "interface": "factory-evidence",
+                "interfaces": [
+                  "factory-evidence"
+                ],
+                "title": "提取完整业务目标证据",
+                "when": "固定 spec、business 与实际 artifacts 可读取。",
+                "action": "核回执身份/SHA并聚合阶段证据。",
+                "handoff": "业务目标满足不自动授予公共安全资格。",
+                "next": "逐阶段按固定目标检查。"
+              },
+              {
+                "id": "stage-goals",
+                "interface": "factory-stages",
+                "interfaces": [
+                  "factory-stages"
+                ],
+                "title": "逐一检查完整阶段",
+                "when": "原完整编译计划与阶段回执已关联。",
+                "action": "fixed_factory_stage_results 核所有固定目标和原取料/搬运分段。",
+                "handoff": "缺失阶段/责任保持 PENDING、UNKNOWN 或 UNSATISFIED。",
+                "next": "与其他资格维度一起进入报告。"
+              },
+              {
+                "id": "sim",
+                "interface": "sim-contract",
+                "interfaces": [
+                  "sim-contract"
+                ],
+                "title": "核公共 SIM 合同覆盖",
+                "when": "已有候选/基线的原回执与不可变来源。",
+                "action": "汇总控制权、输入合法性、已有碰撞检查、物料/设备剩余责任。",
+                "handoff": "只总结已存在证据，不增加在线门限或把未知补成功。",
+                "next": "给配对与来源资格评价使用。"
+              }
+            ]
+          },
+          {
+            "id": "qualification",
+            "title": "E · 形成并读取独立资格报告",
+            "condition": "在原评价流程中完成配对、来源与完整目标核对；UNKNOWN 保留具体缺项。",
+            "steps": [
+              {
+                "id": "pair",
+                "interface": "paired-qualification",
+                "interfaces": [
+                  "paired-qualification"
+                ],
+                "title": "比较同条件 candidate 与 baseline",
+                "when": "配对身份、范围、计数与责任证据齐备或明确缺项。",
+                "action": "evaluate_pairs 给出原改进与资格判定。",
+                "handoff": "候选谱系与实际采用对照 baseline 分别保留。",
+                "next": "PlanningSkillValidation 合成不可变报告。"
+              },
+              {
+                "id": "evaluate",
+                "interface": "rsi-evaluate",
+                "interfaces": [
+                  "rsi-evaluate"
+                ],
+                "title": "形成资格报告",
+                "when": "原 runner rows 与固定 spec 返回。",
+                "action": "合并业务目标、配对结果、来源与公共证据。",
+                "handoff": "缺项保留具体 reason；当前完整工装资格仍 UNKNOWN。",
+                "next": "公开查询可读取同一报告和来源。"
+              },
+              {
+                "id": "public",
+                "interface": "public-validation",
+                "interfaces": [
+                  "public-validation"
+                ],
+                "title": "让调用者看见资格与缺口",
+                "when": "原调用方按 validation_id 查询。",
+                "action": "读取持久报告、publication_proof 与原 artifact 依据。",
+                "handoff": "公开状态没有替未运行步骤授予通过。",
+                "next": "资格满足才允许进入原采用事务。"
+              }
+            ]
+          },
+          {
+            "id": "adoption",
+            "title": "F · 满足资格后才进入采用事务",
+            "condition": "本候选完整工装资格仍为 UNKNOWN；这里说明合法采用/回滚条件，不表示本轮实际采用。",
+            "steps": [
+              {
+                "id": "adopt",
+                "interface": "adopt",
+                "interfaces": [
+                  "adopt"
+                ],
+                "title": "采用或合法回滚",
+                "when": "原版本资格、expected_active、scope、来源与历史证明满足。",
+                "action": "PlanningSkillVersions 在原事务中修改 active，保留采用/回滚事件。",
+                "handoff": "VALIDATION_TRIAL_ONLY 不能靠 rollback 成为 active；合法 baseline/历史 ADOPT 仍保留。",
+                "next": "新的 active 才供后续业务读取；不是网页或模型一说就自动生效。"
+              }
+            ]
+          }
+        ],
+        "duty_id": "improvement"
+      }
+    ],
+    "process_revision": "process-explanation-v1"
   }
 }
