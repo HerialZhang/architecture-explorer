@@ -665,7 +665,11 @@
       "output": "原业务绑定记录与原 TaskRequest/计划关联",
       "conditions": "本次轮次、物料、Skill、标定按原合同；确认仍固定 revision/hash。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "planning",
+      "symbol": "PlanningService.bind_factory_batch",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/proposals.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "preview",
@@ -676,7 +680,11 @@
       "output": "graph、summary、issues",
       "conditions": "只构造业务预览；不取得机器人控制权，不独立保存计划。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "planning",
+      "symbol": "build_workpiece_preview",
+      "path": "src/system_app/system_app/modules/team_planner/domain/compilation/workpiece_workflow.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "business",
@@ -687,7 +695,11 @@
       "output": "保存 stage 意图并提交原规划作业",
       "conditions": "robot_id 来自业务绑定；package_ref 必须由目录核验，不改变普通用户选机。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "jobs",
+      "symbol": "BusinessSessions._new_stage",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/business.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "context",
@@ -698,7 +710,11 @@
       "output": "本次规划上下文",
       "conditions": "现场事实和历史知识有不同来源；普通目录不因此暴露所有内部包。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "context",
+      "symbol": "PlanningContext.context",
+      "path": "src/system_app/system_app/modules/team_planner/application/planning/context.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "results",
@@ -713,7 +729,11 @@
         "result-identity"
       ],
       "kind": "ROS结果适配器中的异步回调与存储方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "verification",
+      "symbol": "ExecutionResults._received / _store_result",
+      "path": "src/system_app/system_app/adapters/ros/verification_results.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "verifier",
@@ -724,7 +744,11 @@
       "output": "VerificationReport：verdict、goals、snapshot_id、reason",
       "conditions": "required 失败为 UNSATISFIED，证据缺失为 UNKNOWN。任务状态终止不自动等于目标满足。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "verification",
+      "symbol": "TeamVerifier.verify_mission",
+      "path": "src/system_app/system_app/modules/team_verifier/runtime.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "control",
@@ -735,7 +759,11 @@
       "output": "原控制受理与后续状态",
       "conditions": "暂停/取消受理、实际终止、holding/剩余责任分开；不新增自动关仿真。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "team",
+      "symbol": "scoped_control.control",
+      "path": "src/system_app/system_app/modules/team_runtime/application/scoped_control.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "receipt",
@@ -746,7 +774,11 @@
       "output": "原接受/拒绝消息，具体 reason",
       "conditions": "无接受回执不宣布执行；传输未知仍按原合同。",
       "kind": "进程内函数 / 方法",
-      "entry": "原文字/语音确认消息链"
+      "entry": "原文字/语音确认消息链",
+      "module_id": "interaction",
+      "symbol": "SystemTaskNode._execute_request",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/task.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "broadcast",
@@ -757,7 +789,11 @@
       "output": "summary，再经原 voice_speak/chat_answer",
       "conditions": "未知、READY 进度由程序生成；模型调用成功不证明内容正确或任务完成。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "interaction",
+      "symbol": "BroadcastScheduler.summarize",
+      "path": "src/system_app/system_app/modules/interaction_runtime/application/broadcast_scheduler.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "startup",
@@ -768,7 +804,11 @@
       "output": "带 startup_id 的进程记忆发布回执",
       "conditions": "不自动恢复任务，不清算物料/设备/身体责任。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "deployment",
+      "symbol": "prepare_planning",
+      "path": "src/system_app/system_app/assembly.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "adopt",
@@ -783,7 +823,11 @@
         "rollback"
       ],
       "kind": "进程内函数 / 方法",
-      "entry": "原版本API；完整工装公开入口包括 POST /rsi/plan-adoptions"
+      "entry": "原版本API；完整工装公开入口包括 POST /rsi/plan-adoptions",
+      "module_id": "evolution",
+      "symbol": "PlanningSkillVersions.adopt / rollback",
+      "path": "src/system_app/system_app/modules/evolution_manager/infrastructure/storage/planning_skills.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "rsi-spec",
@@ -794,7 +838,11 @@
       "output": "独立报告 artifact；随后 publication_proof 查询",
       "conditions": "旧两目标规格保留；新增完整R4固定合同。原配对与采用规则不变，完整工装运行器已有源码接线；新安装与实际运行未验收。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "evolution",
+      "symbol": "PlanningSkillValidation.request / evaluate",
+      "path": "src/system_app/system_app/modules/evolution_manager/application/validation/planning.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "candidate-history",
@@ -805,7 +853,11 @@
       "output": "原batch_id；无记录时保留原空关联",
       "conditions": "内部来源查询；不扩容公开列表、不新增缓存或数据库表，不猜测来源。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "evolution",
+      "symbol": "EvolutionJobs.candidate_batch",
+      "path": "src/system_app/system_app/modules/evolution_manager/infrastructure/workers/jobs.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "paired-qualification",
@@ -816,7 +868,11 @@
       "output": "原verdict/improved/reasons与指标；UNKNOWN保留来源原因",
       "conditions": "诊断文字不成为新增资格规则；缺证仍UNKNOWN，原失败与对照分母保留。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "evolution",
+      "symbol": "evaluate_pairs",
+      "path": "src/system_app/system_app/modules/evolution_manager/domain/qualification.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "public-validation",
@@ -827,7 +883,11 @@
       "output": "ValidationJob / ValidationReport，沿原reason传递完整缺项",
       "conditions": "候选、scope、标准与报告身份按原合同核验；作业COMPLETED不等于验证PASS。",
       "kind": "类型化进程内查询接口",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "evolution",
+      "symbol": "HarnessValidationPort.get_validation",
+      "path": "src/system_app/system_app/modules/evolution_manager/application/validation/typed.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "sim-contract",
@@ -838,7 +898,11 @@
       "output": "facri.sim-contract-evidence.v1：四域coverage / observations / missing / source_files / public_refs",
       "conditions": "离线覆盖说明；完整日志不等于完整任务证明。DIAGNOSTIC_ONLY与HOLD_OBJECT保留，总verdict为UNKNOWN。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "evolution",
+      "symbol": "sim_contract_evidence(sources)",
+      "path": "src/system_app/system_app/modules/evolution_manager/infrastructure/validation/reports.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "paired-collect",
@@ -849,7 +913,11 @@
       "output": "原文件SHA、解析/失败计数、异步命令身份模式、观察接触计数与日志关闭回执",
       "conditions": "不启动新控制进程，不修改物理日志生产者；错误和截断保留，不填零、不把观察接触数当违规数。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "deployment",
+      "symbol": "deployment/paired_run.collect(launcher, result)",
+      "path": "deployment/paired_run.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "factory-spec",
@@ -860,7 +928,11 @@
       "output": "固定合同通过，或明确拒绝；不运行机器人",
       "conditions": "完整R4场景、package_ref、physical_scope、固定目标和接收端配置身份一致。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "evolution",
+      "symbol": "check_factory_specification",
+      "path": "src/system_app/system_app/modules/evolution_manager/application/validation/factory.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "factory-evidence",
@@ -871,7 +943,11 @@
       "output": "goal_results、stage_evidence_refs、business_goals_satisfied、missing_stage_receipts",
       "conditions": "核不可变回执SHA、mission/plan、run/epoch/instance/model/scene和剩余责任；目标满足不授予安全资格。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "evolution",
+      "symbol": "factory_goal_evidence",
+      "path": "src/system_app/system_app/modules/evolution_manager/application/validation/factory.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "factory-stages",
@@ -882,7 +958,11 @@
       "output": "全部固定目标的核验结果，保留 PENDING / UNKNOWN / UNSATISFIED",
       "conditions": "复用原取料与搬运分段；不删除缺失目标、不修改控制权。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "planning",
+      "symbol": "fixed_factory_stage_results",
+      "path": "src/system_app/system_app/modules/team_planner/domain/factory_verification.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "rsi-evaluate",
@@ -893,7 +973,11 @@
       "output": "资格报告、原来源reasons、factory_goal_checks与证据引用",
       "conditions": "配对、来源、安全和责任规则保留；factory runner已有源码接线；新安装与实际运行未验收。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "evolution",
+      "symbol": "PlanningSkillValidation.evaluate",
+      "path": "src/system_app/system_app/modules/evolution_manager/application/validation/planning.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "compiler-load",
@@ -904,7 +988,11 @@
       "output": "已核验的 Skill manifest 与 workflow",
       "conditions": "workpiece-processing 唯一、模板和 workflow 合同保持；包摘要继续核对。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "planning",
+      "symbol": "load_workpiece_skill(catalog)",
+      "path": "src/system_app/system_app/modules/team_planner/domain/compilation/workpiece_workflow.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "compiler-draft",
@@ -915,7 +1003,11 @@
       "output": "PlanDraft：原工序、能力参数与资源",
       "conditions": "不新增工序模板；保留站位、标定、模型与 Skill 验证。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "planning",
+      "symbol": "full_cycle_draft(...)",
+      "path": "src/system_app/system_app/modules/team_planner/domain/compilation/factory_full_cycle.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "profile-produce",
@@ -926,7 +1018,11 @@
       "output": "固定 profile path/sha256；未安装或运行",
       "conditions": "不生成生产授权；源码存在不等于 profile 已在角色装配。",
       "kind": "宿主机CLI调用的进程内配置生产函数",
-      "entry": "deployment/factory_validation.py prepare"
+      "entry": "deployment/factory_validation.py prepare",
+      "module_id": "evolution",
+      "symbol": "prepare_factory_profile(inputs, catalog, directory)",
+      "path": "src/system_app/system_app/modules/evolution_manager/infrastructure/validation/factory.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "factory-runner",
@@ -937,7 +1033,11 @@
       "output": "校验通过返回 None；不符合原规格时抛出原 ValueError。配对结果由 run_pairs 返回。",
       "conditions": "复用原锁/预算/关闭责任；资源未关闭不进入下一variant；未知不补成功。",
       "kind": "运行器中的规格准入方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "evolution",
+      "symbol": "FactoryMujocoPairs.validate_request(...)",
+      "path": "src/system_app/system_app/modules/evolution_manager/infrastructure/validation/factory.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "factory-host",
@@ -948,7 +1048,11 @@
       "output": "原持久作业与报告",
       "conditions": "原世界关闭后使用；本轮未运行。System角色没有Docker权限；角色自动跨宿主机调度未实现。",
       "kind": "宿主机CLI调用的进程内验证入口",
-      "entry": "deployment/factory_validation.py validate（本轮未运行）"
+      "entry": "deployment/factory_validation.py validate（本轮未运行）",
+      "module_id": "deployment",
+      "symbol": "validate_candidate(profile_ref, directory, request_id, candidate_id)",
+      "path": "deployment/factory_validation.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "factory-lifecycle",
@@ -959,7 +1063,11 @@
       "output": "实验服务、验证作业/查询/采用接线",
       "conditions": "配置显式启用；缺runner仍UNAVAILABLE；planning_only不允许物理验证。",
       "kind": "进程内函数 / 方法",
-      "entry": "原SystemApp装配；公开验证查询/采用由原网关接入"
+      "entry": "原SystemApp装配；公开验证查询/采用由原网关接入",
+      "module_id": "evolution",
+      "symbol": "prepare_factory_rsi(...)",
+      "path": "src/system_app/system_app/rsi_lifecycle.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "selection",
@@ -970,7 +1078,11 @@
       "output": "完整用户选机范围的 TeamPlan",
       "conditions": "保持原 Skill、摘要、运行身份、生产线、依赖、资源与 ARM 校验。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "planning",
+      "symbol": "select_factory_batch_plan(candidate, robots, ...)",
+      "path": "src/system_app/system_app/modules/team_planner/domain/compilation/factory_full_cycle.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "production",
@@ -981,7 +1093,11 @@
       "output": "绑定新生产轮次的 plan 与 production_cycle_id/material_refs slots",
       "conditions": "复用既有重绑定；保留物料来源、目标、参数、资源与原工序。",
       "kind": "进程内函数 / 方法",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "planning",
+      "symbol": "bind_factory_production(plan, robots, ...)",
+      "path": "src/system_app/system_app/modules/team_planner/domain/compilation/factory_full_cycle.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     },
     {
       "id": "context-memory",
@@ -992,7 +1108,473 @@
       "input": "include_memory；MemoryQuery 的 kinds、entity_refs、limit；当前config/map_ref",
       "output": "functional_memory 与 memory_role=HISTORICAL_CONTEXT_NOT_LIVE_FACTS",
       "conditions": "源码核验于调用者；历史记录按当前实体和适用性筛选。无记忆时仍按当前事实组织，不把历史位置当作现场事实。",
-      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点"
+      "entry": "由下列原调用者进入；这里列出的函数名不是新增HTTP端点",
+      "module_id": "context",
+      "symbol": "PlanningContext.context · 记忆检索段",
+      "path": "src/system_app/system_app/modules/team_planner/application/planning/context.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "plan-jobs",
+      "title": "SystemPlanJobs.create / create_stage",
+      "module_id": "jobs",
+      "caller": "原规划 HTTP / 业务阶段调用者",
+      "downstream": "_create → _plan_current → PlanningContext / TeamPlanner",
+      "input": "普通 body：request_id、objective_text；create_stage 另收已绑定 business_context、planning_skill",
+      "output": "公开规划作业视图：plan_id、状态、澄清或计划版本",
+      "conditions": "普通未选机仍需澄清；业务包从已绑定来源传入并经原 SkillCatalog 验证。",
+      "kind": "进程内方法",
+      "entry": "SystemPlanJobs.create / create_stage",
+      "sources": [
+        "plan-jobs",
+        "plan-jobs-1"
+      ],
+      "symbol": "SystemPlanJobs.create / create_stage",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/jobs.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "plan-execute",
+      "title": "PlanningService.execute(plan_id, body)",
+      "module_id": "planning",
+      "caller": "原 /plans/{plan_id}/execute；SystemTaskNode 确认执行",
+      "downstream": "_execute → team.submit(request, compiled)",
+      "input": "plan_id；body 中 revision、hash",
+      "output": "原 MissionReceipt 的 accepted、mission_id、state、reason；成功后计划记 SUBMITTED",
+      "conditions": "原 hash/revision、run、Skill、完整工序及可执行范围校验保持。",
+      "kind": "进程内方法",
+      "entry": "PlanningService.execute(plan_id, body)",
+      "sources": [
+        "plan-execute",
+        "plan-execute-1"
+      ],
+      "symbol": "PlanningService.execute(plan_id, body)",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/proposals.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "team-submit",
+      "title": "TeamRuntime.submit(request, plan)",
+      "module_id": "team",
+      "caller": "PlanningService._execute；InteractionPort.submit",
+      "downstream": "MissionRepository.admit → _dispatch_ready",
+      "input": "TaskRequest、TeamPlan；选机范围、节点依赖、资源及目标",
+      "output": "MissionReceipt；受理或明确拒绝原因",
+      "conditions": "受理只表示进入任务运行时，不证明动作已执行；计划、资源、设备与感知范围仍核验。",
+      "kind": "进程内方法",
+      "entry": "TeamRuntime.submit(request, plan)",
+      "sources": [
+        "team-submit"
+      ],
+      "symbol": "TeamRuntime.submit(request, plan)",
+      "path": "src/system_app/system_app/modules/team_runtime/runtime.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "team-dispatch",
+      "title": "TeamRuntime._dispatch_ready(mission_id)",
+      "module_id": "team",
+      "caller": "submit / 节点完成 / dispatch_waiting",
+      "downstream": "_dispatch → 原 robot / equipment / perception 分派",
+      "input": "mission_id、当前计划、依赖状态、资源和机器人作用域控制状态",
+      "output": "推进就绪节点；未就绪保持原状态与原因",
+      "conditions": "不会重编译任务；暂停、取消、修订、资源条件和原控制权责任保持。",
+      "kind": "进程内方法",
+      "entry": "TeamRuntime._dispatch_ready(mission_id)",
+      "sources": [
+        "team-dispatch"
+      ],
+      "symbol": "TeamRuntime._dispatch_ready(mission_id)",
+      "path": "src/system_app/system_app/modules/team_runtime/runtime.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "robot-send",
+      "title": "RobotClients.send(assignment, feedback_callback=…)",
+      "module_id": "transport",
+      "caller": "TeamRuntime 原 send_assignment 绑定",
+      "downstream": "ROS ActionClient.send_goal_async",
+      "input": "TaskAssignment；可选反馈回调",
+      "output": "异步 Action goal future，随后接受、反馈、终态分别返回",
+      "conditions": "按步骤能力 context.schema_version 选择 ExecuteAssignment/V5；instance、模型身份、在线与服务器状态仍核验。",
+      "kind": "进程内方法",
+      "entry": "RobotClients.send(assignment, feedback_callback=…)",
+      "sources": [
+        "robot-send"
+      ],
+      "symbol": "RobotClients.send(assignment, feedback_callback=…)",
+      "path": "src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "assignment-wire",
+      "title": "ExecuteAssignment / ExecuteAssignmentV5",
+      "module_id": "transport",
+      "caller": "RobotClients.send",
+      "downstream": "RobotNode.execute → _execute",
+      "input": "Goal：TaskAssignmentV5 assignment；普通入口另保留原 TaskAssignment",
+      "output": "Result：ExecutionResult result；Feedback：ExecutionFeedback feedback",
+      "conditions": "具体 ROS 路径是配置 namespace + /execute_assignment 或 /execute_assignment_v5；两种 wire 不能拼字段。",
+      "kind": "ROS 2 Action 协议",
+      "entry": "namespace + /execute_assignment[_v5]",
+      "sources": [
+        "assignment-wire",
+        "assignment-wire-1"
+      ],
+      "symbol": "ExecuteAssignment / ExecuteAssignmentV5",
+      "path": "src/embodied_interfaces/action/ExecuteAssignmentV5.action",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "robot-admission",
+      "title": "RobotNode._execute → LocalTaskRuntime.submit",
+      "module_id": "local",
+      "caller": "ExecuteAssignment / ExecuteAssignmentV5 服务端",
+      "downstream": "from_wire → robot.tasks.submit",
+      "input": "wire assignment，转换为原类型化 TaskAssignment",
+      "output": "本地 TaskHandle；对外发布任务反馈和 ExecutionResult",
+      "conditions": "本地 submit 仍可能拒绝；Action 接受不等于单机已成功执行。",
+      "kind": "进程内方法",
+      "entry": "RobotNode._execute → LocalTaskRuntime.submit",
+      "sources": [
+        "robot-admission",
+        "robot-admission-1"
+      ],
+      "symbol": "RobotNode._execute → LocalTaskRuntime.submit",
+      "path": "src/robot_app/robot_app/ros_node.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "local-advance",
+      "title": "LocalTaskRuntime.tick → dispatch.advance",
+      "module_id": "local",
+      "caller": "Robot tick → LocalTaskRuntime.tick → 原 TaskAdmission",
+      "downstream": "router.get_request_readiness / execute_goal / get_execution",
+      "input": "当前 TaskHandle、now、已确认步骤与前序结果",
+      "output": "step_started / step_done / step_failed 事件，随后任务终态",
+      "conditions": "只推进已接受的任务图，不在本机另生成新计划；保留条件、超时、恢复与持物责任。",
+      "kind": "进程内方法",
+      "entry": "LocalTaskRuntime.tick → dispatch.advance",
+      "sources": [
+        "local-advance",
+        "local-advance-1"
+      ],
+      "symbol": "LocalTaskRuntime.tick → dispatch.advance",
+      "path": "src/robot_app/robot_app/modules/local_task_runtime/application/dispatch.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "capability-route",
+      "title": "CapabilityRouter.execute_goal(request)",
+      "module_id": "router",
+      "caller": "dispatch.advance；独立 ExecuteCapability 公开入口",
+      "downstream": "按 capability_id 选择 provider.start(request, execution_id, lease)",
+      "input": "类型化 CapabilityRequest、context、capability_id 与 goal",
+      "output": "ExecutionHandle(execution_id, request_id)；后续 get_execution 取反馈/结果",
+      "conditions": "先校验输入、能力 readiness、评估与本体支持；运动路径获得原租约，spatial/coordination 按原规则处理。",
+      "kind": "进程内方法",
+      "entry": "CapabilityRouter.execute_goal(request)",
+      "sources": [
+        "capability-route"
+      ],
+      "symbol": "CapabilityRouter.execute_goal(request)",
+      "path": "src/robot_app/robot_app/modules/local_task_runtime/lifecycle/router.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "assignment-callbacks",
+      "title": "AssignmentCallbacks._feedback / _finished",
+      "module_id": "team",
+      "caller": "ROS Action 的反馈与结果异步回调",
+      "downstream": "TeamRuntime 状态投影 → MissionRepository；后续核验链",
+      "input": "原 assignment context、step/phase 或任务 ExecutionResult",
+      "output": "节点进度/终态、reason、origin、holding、remaining_responsibility",
+      "conditions": "只接当前实际 Assignment；任务动作终态与业务目标验收分开。",
+      "kind": "进程内方法",
+      "entry": "AssignmentCallbacks._feedback / _finished",
+      "sources": [
+        "assignment-callbacks",
+        "assignment-callbacks-1"
+      ],
+      "symbol": "AssignmentCallbacks._feedback / _finished",
+      "path": "src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "execution-query",
+      "title": "RobotClients.query_execution(…, version)",
+      "module_id": "transport",
+      "caller": "ExecutionResults 的能力结果补查",
+      "downstream": "RobotApp GetExecution / V3 / V4 / V5 服务",
+      "input": "robot_id、capability execution_id、所需协议版本",
+      "output": "异步服务 future 或服务未就绪时原 None；V5 响应含 found/terminal/feedback/result/action_goal_uuid",
+      "conditions": "查询的是能力执行，不替代 Assignment Action 终态；完整请求身份由原结果适配器核验。",
+      "kind": "进程内方法 + ROS 2 Service",
+      "entry": "namespace + /get_execution[_v3/_v4/_v5]",
+      "sources": [
+        "execution-query",
+        "execution-query-1"
+      ],
+      "symbol": "RobotClients.query_execution(…, version)",
+      "path": "src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "context-facts",
+      "title": "ContextStore.update_fact / snapshot",
+      "module_id": "context",
+      "caller": "RobotContextClient / 原事实更新；规划与验收读取者",
+      "downstream": "current_snapshot：当前事实的有效性与来源",
+      "input": "robot_ids、required_fields、max_age_ns；已绑定实例的 ContextFact",
+      "output": "ContextSnapshot；当前字段及其可用性",
+      "conditions": "当前事实不是持久任务仓库，也不是历史知识；实例、epoch、有效期保持。",
+      "kind": "进程内方法",
+      "entry": "ContextStore.update_fact / snapshot",
+      "sources": [
+        "context-facts",
+        "context-facts-1"
+      ],
+      "symbol": "ContextStore.update_fact / snapshot",
+      "path": "src/system_app/system_app/modules/context_store/runtime.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "mission-records",
+      "title": "MissionRepository.admit / update / get",
+      "module_id": "repository",
+      "caller": "TeamRuntime；AssignmentCallbacks；verified",
+      "downstream": "原 missions.sqlite3 与 progress / controls / obligations 记录",
+      "input": "TaskRequest + TeamPlan；后续 mission 的事实与责任更新",
+      "output": "持久 MissionView、事件、关联计划与剩余责任",
+      "conditions": "相同请求内容不能冲突；重启后未终结任务进入原对账流程，不直接假定恢复成功。",
+      "kind": "进程内方法",
+      "entry": "MissionRepository.admit / update / get",
+      "sources": [
+        "mission-records",
+        "mission-records-1"
+      ],
+      "symbol": "MissionRepository.admit / update / get",
+      "path": "src/system_app/system_app/modules/team_runtime/infrastructure/storage/missions.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "motion-lease",
+      "title": "MotionCoordinator.prepare / activate / transfer",
+      "module_id": "motion",
+      "caller": "CapabilityRouter 原 _acquire_motion 与委托/交接",
+      "downstream": "同一单机的 owner、lease、reservation",
+      "input": "prepare owner；activate prepare_id；transfer 现有 lease/new_execution_id",
+      "output": "唯一有效 lease 和当前 owner；受限子能力委托",
+      "conditions": "Harness 组织请求，不能越过本机控制权；已有持物和剩余责任继续约束释放。",
+      "kind": "进程内方法",
+      "entry": "MotionCoordinator.prepare / activate / transfer",
+      "sources": [
+        "motion-lease",
+        "motion-lease-1"
+      ],
+      "symbol": "MotionCoordinator.prepare / activate / transfer",
+      "path": "src/robot_app/robot_app/modules/motion_coordinator/runtime.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "action-trajectory",
+      "title": "ActionExecutor.submit_trajectory(trajectory, lease)",
+      "module_id": "executor",
+      "caller": "原操作轨迹执行调用者",
+      "downstream": "轨迹采样 / tick → BodyGateway",
+      "input": "类型化轨迹、有效 lease、可选 compliance",
+      "output": "原轨迹执行记录；通过 read_execution 查询进展",
+      "conditions": "保留关节允许集合、轨迹合法性、模型能力和执行身份；此页不改变控制算法。",
+      "kind": "进程内方法",
+      "entry": "ActionExecutor.submit_trajectory(trajectory, lease)",
+      "sources": [
+        "action-trajectory"
+      ],
+      "symbol": "ActionExecutor.submit_trajectory(trajectory, lease)",
+      "path": "src/robot_app/robot_app/modules/action_executor/runtime.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "body-command",
+      "title": "BodyGateway.write(command, lease)",
+      "module_id": "body",
+      "caller": "导航/运控的原命令执行链",
+      "downstream": "原 application.write → backend/HAL/SAL",
+      "input": "已定义的本体命令、有效 lease",
+      "output": "原 backend 调用结果或原拒绝",
+      "conditions": "校验租约、输入、标定/本体能力和原保护；不将 Harness 规划直接变为设备写入。",
+      "kind": "进程内方法",
+      "entry": "BodyGateway.write(command, lease)",
+      "sources": [
+        "body-command"
+      ],
+      "symbol": "BodyGateway.write(command, lease)",
+      "path": "src/robot_app/robot_app/modules/body_gateway/runtime.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "nav-provider",
+      "title": "NavigationRuntime.start(request, execution_id, lease)",
+      "module_id": "nav",
+      "caller": "CapabilityRouter 对应领域分支",
+      "downstream": "导航原领域会话与算法；后续 get_execution",
+      "input": "类型化 request、执行身份、原 lease（按能力规则）",
+      "output": "启动原领域执行；start 返回值按原实现，执行进展/结果经 get_execution 查询",
+      "conditions": "领域能力、传感器/地图/模型/profile/readiness 按原合同核验；源码存在不证明已装配或已运行。",
+      "kind": "进程内方法",
+      "entry": "NavigationRuntime.start(request, execution_id, lease)",
+      "sources": [
+        "nav-provider"
+      ],
+      "symbol": "NavigationRuntime.start(request, execution_id, lease)",
+      "path": "src/robot_app/robot_app/modules/navigation_runtime/runtime.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "manip-provider",
+      "title": "ManipulationRuntime.start(request, execution_id, lease)",
+      "module_id": "manip",
+      "caller": "CapabilityRouter 对应领域分支",
+      "downstream": "操作原领域会话与算法；后续 get_execution",
+      "input": "类型化 request、执行身份、原 lease（按能力规则）",
+      "output": "启动原领域执行；start 返回值按原实现，执行进展/结果经 get_execution 查询",
+      "conditions": "领域能力、传感器/地图/模型/profile/readiness 按原合同核验；源码存在不证明已装配或已运行。",
+      "kind": "进程内方法",
+      "entry": "ManipulationRuntime.start(request, execution_id, lease)",
+      "sources": [
+        "manip-provider"
+      ],
+      "symbol": "ManipulationRuntime.start(request, execution_id, lease)",
+      "path": "src/robot_app/robot_app/modules/manipulation_runtime/runtime.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "spatial-provider",
+      "title": "SpatialRuntime.start(request, execution_id, lease)",
+      "module_id": "spatial",
+      "caller": "CapabilityRouter 对应领域分支",
+      "downstream": "空间定位/建图原领域会话与算法；后续 get_execution",
+      "input": "类型化 request、执行身份、原 lease（按能力规则）",
+      "output": "启动原领域执行；start 返回值按原实现，执行进展/结果经 get_execution 查询",
+      "conditions": "领域能力、传感器/地图/模型/profile/readiness 按原合同核验；源码存在不证明已装配或已运行。",
+      "kind": "进程内方法",
+      "entry": "SpatialRuntime.start(request, execution_id, lease)",
+      "sources": [
+        "spatial-provider"
+      ],
+      "symbol": "SpatialRuntime.start(request, execution_id, lease)",
+      "path": "src/robot_app/robot_app/modules/spatial_runtime/runtime.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "robot-catalog",
+      "title": "RobotClients.refresh → GetEmbodimentStatus",
+      "module_id": "transport",
+      "caller": "原周期能力刷新",
+      "downstream": "RobotApp get_embodiment_status / get_capabilities → registry",
+      "input": "配置 robot namespace、在线实例；查询当前本体/能力描述",
+      "output": "更新原机器人目录中的能力与依赖状态",
+      "conditions": "已注册、implemented、ready 与真实执行通过是不同层次。",
+      "kind": "进程内方法",
+      "entry": "RobotClients.refresh → GetEmbodimentStatus",
+      "sources": [
+        "robot-catalog"
+      ],
+      "symbol": "RobotClients.refresh → GetEmbodimentStatus",
+      "path": "src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "team-verdict",
+      "title": "TeamRuntime.verified(mission_id, report)",
+      "module_id": "team",
+      "caller": "ExecutionResults.report 的验收回调",
+      "downstream": "MissionRepository.update(project_completion=True)",
+      "input": "mission_id、原 VerificationReport（verdict/goals/snapshot_id/reason）",
+      "output": "原任务状态投影及 on_verification 通知",
+      "conditions": "SATISFIED / UNSATISFIED / UNKNOWN 分别参与原成功/失败/未核验投影，取消与 NEEDS_ATTENTION 原语义保持。",
+      "kind": "进程内方法",
+      "entry": "TeamRuntime.verified(mission_id, report)",
+      "sources": [
+        "team-verdict"
+      ],
+      "symbol": "TeamRuntime.verified(mission_id, report)",
+      "path": "src/system_app/system_app/modules/team_runtime/runtime.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "knowledge-query",
+      "title": "KnowledgeMemory.query(query)",
+      "module_id": "knowledge",
+      "caller": "PlanningContext.context 及原历史知识消费者",
+      "downstream": "_query → 原持久 Memory repository",
+      "input": "MemoryQuery 或原文本查询；范围、实体、类型和上限",
+      "output": "类型化 MemoryRecord 序列；文本入口另返回来源与类型说明",
+      "conditions": "历史记录与当前事实分开；来源、用户范围、修订与适用性保持。",
+      "kind": "进程内方法",
+      "entry": "KnowledgeMemory.query(query)",
+      "sources": [
+        "knowledge-query"
+      ],
+      "symbol": "KnowledgeMemory.query(query)",
+      "path": "src/system_app/system_app/modules/knowledge_memory/runtime.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "planning-model",
+      "title": "SystemGatewayLLM.chat(messages, …)",
+      "module_id": "model",
+      "caller": "TeamPlanner 的原 system-team-plan 请求",
+      "downstream": "原 AsyncModelClient / ModelRequest → 共享模型网关",
+      "input": "messages、purpose、max_tokens、temperature、timeout、output_schema、可选 on_event",
+      "output": "原模型输出文本和模型事件；身份/来源不符仍拒绝",
+      "conditions": "原用途仅 system-team-plan，输出预算 1–1024，timeout ≤60；模型没有任务执行权，后续仍须原编译与确认。",
+      "kind": "进程内方法",
+      "entry": "SystemGatewayLLM.chat(messages, …)",
+      "sources": [
+        "planning-model"
+      ],
+      "symbol": "SystemGatewayLLM.chat(messages, …)",
+      "path": "src/system_app/system_app/modules/team_planner/infrastructure/model_gateway/planning_client.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "coord-provider",
+      "title": "CoordinationRuntime.start(request, execution_id, lease)",
+      "module_id": "coordination",
+      "caller": "CapabilityRouter 的 coordination.* 分支",
+      "downstream": "原绑定 peer/委派通道",
+      "input": "类型化请求、执行身份；此分支 lease 必须为 None",
+      "output": "原委派执行状态；后续 get_execution 反馈",
+      "conditions": "保留原绑定与对端合同；不取得运动租约，不等于任意跨机器人接管。",
+      "kind": "进程内方法",
+      "entry": "CoordinationRuntime.start(request, execution_id, lease)",
+      "sources": [
+        "coord-provider"
+      ],
+      "symbol": "CoordinationRuntime.start(request, execution_id, lease)",
+      "path": "src/robot_app/robot_app/modules/coordination_runtime/runtime.py",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
+    },
+    {
+      "id": "capability-wire",
+      "title": "ExecuteCapabilityV5",
+      "module_id": "transport",
+      "caller": "明确单个能力请求的公开调用者",
+      "downstream": "RobotApp 原能力入口 → CapabilityRouter",
+      "input": "Goal：CapabilityRequestV5 request",
+      "output": "Result：CapabilityResultV2 result；Feedback：CapabilityFeedbackV2 feedback",
+      "conditions": "与 Assignment 是另一条入口；不是每次都先发两个串行 Action。 V5 绑定由原 CapabilityEndpointsV5 提供，含 coordination 扩展；具体请求仍按对应版本解码。",
+      "kind": "ROS 2 Action 协议",
+      "entry": "namespace + /execute_capability_v5（原 V2/V3/V4 能力入口分别保留）",
+      "sources": [
+        "capability-wire",
+        "capability-endpoint",
+        "capability-v5-binding"
+      ],
+      "symbol": "ExecuteCapabilityV5",
+      "path": "src/embodied_interfaces/action/ExecuteCapabilityV5.action",
+      "source_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62"
     }
   ],
   "sources": [
@@ -1790,6 +2372,672 @@
       "sha256": "3624484ab40ddb35635dfb597fe8c055ff30a6adf0d951b07fd2fcf6469eb508",
       "excerpt": "",
       "source_note": "此节选核验于固定产品的调用者文件；这里不展开提供者或重构起点的完整实现。"
+    },
+    {
+      "line": 72,
+      "end_line": 73,
+      "signature": "def create(self, body):",
+      "sha256": "29578ce23cf119b04673ea90830d8f696c6fdb51c3b19f704526202c727f6042",
+      "excerpt": "  72      def create(self, body):\n  73          return self._create(body)",
+      "id": "plan-jobs",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/jobs.py",
+      "symbol": "SystemPlanJobs.create",
+      "before": {
+        "line": 72,
+        "end_line": 73,
+        "signature": "def create(self, body):",
+        "sha256": "6943d12176b5bb04244b25854e132ee0a222e848c6c6f58208a8e9e9a4b4c880",
+        "excerpt": "  72      def create(self, body):\n  73          return self._create(body)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 75,
+      "end_line": 76,
+      "signature": "def create_stage(self, body, *, business_context, planning_skill):",
+      "sha256": "29578ce23cf119b04673ea90830d8f696c6fdb51c3b19f704526202c727f6042",
+      "excerpt": "  75      def create_stage(self, body, *, business_context, planning_skill):\n  76          return self._create(body, business_context=business_context, planning_skill=planning_skill)",
+      "id": "plan-jobs-1",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/jobs.py",
+      "symbol": "SystemPlanJobs.create_stage",
+      "before": {
+        "line": 75,
+        "end_line": 76,
+        "signature": "def create_stage(self, body, *, business_context, planning_skill):",
+        "sha256": "6943d12176b5bb04244b25854e132ee0a222e848c6c6f58208a8e9e9a4b4c880",
+        "excerpt": "  75      def create_stage(self, body, *, business_context, planning_skill):\n  76          return self._create(body, business_context=business_context, planning_skill=planning_skill)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 1161,
+      "end_line": 1171,
+      "signature": "def execute(self,plan_id,body):",
+      "sha256": "df1a1ef203bda145ab84c7923d90a4128c71bcd7a1a154724a97ac24f77d34fe",
+      "excerpt": "1161      def execute(self,plan_id,body):\n1162          import time\n1163          deadline=time.monotonic()+2.0\n1164          while True:\n1165              try:\n1166                  with self.admission_lock:\n1167                      return self._execute(plan_id, body)\n1168              except ValueError as error:\n1169                  if str(error)!='PLANNING_CONTEXT_UNAVAILABLE' or time.monotonic()>=deadline:\n1170                      raise\n1171                  time.sleep(.1)",
+      "id": "plan-execute",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/proposals.py",
+      "symbol": "PlanningService.execute",
+      "before": {
+        "line": 1272,
+        "end_line": 1282,
+        "signature": "def execute(self,plan_id,body):",
+        "sha256": "079a64034e95c81b066ef5344766ef1d088d274283f50d91751cf7be7a67fbc3",
+        "excerpt": "1272      def execute(self,plan_id,body):\n1273          import time\n1274          deadline=time.monotonic()+2.0\n1275          while True:\n1276              try:\n1277                  with self.admission_lock:\n1278                      return self._execute(plan_id, body)\n1279              except ValueError as error:\n1280                  if str(error)!='PLANNING_CONTEXT_UNAVAILABLE' or time.monotonic()>=deadline:\n1281                      raise\n1282                  time.sleep(.1)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 1173,
+      "end_line": 1230,
+      "signature": "def _execute(self,plan_id,body):",
+      "sha256": "df1a1ef203bda145ab84c7923d90a4128c71bcd7a1a154724a97ac24f77d34fe",
+      "excerpt": "1173      def _execute(self,plan_id,body):\n1174          record=json.loads(self._path(plan_id).read_text())\n1175          if record.get('status') == 'CANCELED':\n1176              raise ValueError('PLAN_CANCELED')\n1177          if record.get('task_type') == 'production':\n1178              raise ValueError('PRODUCTION_PLANNING_ONLY_NOT_EXECUTABLE')\n1179          content = record['business_graph'] if record.get('task_type') == 'production' else record['compiled']\n1180          if fingerprint(content)!=record['hash']:\n1181              raise ValueError('PLAN_CONTENT_HASH_MISMATCH')\n1182          if set(body)!={'revision','hash'} or body['revision']!=record['revision'] or body['hash']!=record['hash']:\n1183              raise ValueError('PLAN_VERSION_MISMATCH')\n1184          if record['receipt'] is not None:\n1185              return record['receipt']\n1186          if record.get('factory_bound') and (self.current(include_perception=False) or {}).get('plan_id') != plan_id:\n1187              raise ValueError('PLAN_VERSION_MISMATCH')\n1188          factory_source = self.config.get('factory_interactive_plan')\n1189          if (factory_source or record.get('factory_bound')) and not (factory_source and Path(factory_source).is_file()):\n1190              raise ValueError('FACTORY_INTERACTIVE_NOT_READY')\n1191          if any(node.get('run_id',node.get('assignment',{}).get('run_id')) != self.config['run_id']\n1192                 for node in record['compiled']['nodes']):\n1193              raise ValueError('PLAN_RUN_MISMATCH')\n1194          existing=self.team.repository.recent(request_id=record['request']['request_id'])\n1195          continuation_receipt=(self._execute_factory_continuation(record)\n1196              if record.get('factory_continuation') and not existing else None)\n1197          if continuation_receipt:\n1198              record.update(receipt=continuation_receipt,status='SUBMITTED');self._save(record)\n1199              return continuation_receipt\n1200          if existing:\n1201              view=existing[0]\n1202              receipt=dict(accepted=True,mission_id=view.mission_id,state=view.state,reason=view.reason)\n1203          else:\n1204              from embodied_core.mission_serialization import parse_task_request",
+      "id": "plan-execute-1",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/proposals.py",
+      "symbol": "PlanningService._execute",
+      "before": {
+        "line": 1284,
+        "end_line": 1341,
+        "signature": "def _execute(self,plan_id,body):",
+        "sha256": "079a64034e95c81b066ef5344766ef1d088d274283f50d91751cf7be7a67fbc3",
+        "excerpt": "1284      def _execute(self,plan_id,body):\n1285          record=json.loads(self._path(plan_id).read_text())\n1286          if record.get('status') == 'CANCELED':\n1287              raise ValueError('PLAN_CANCELED')\n1288          if record.get('task_type') == 'production':\n1289              raise ValueError('PRODUCTION_PLANNING_ONLY_NOT_EXECUTABLE')\n1290          content = record['business_graph'] if record.get('task_type') == 'production' else record['compiled']\n1291          if fingerprint(content)!=record['hash']:\n1292              raise ValueError('PLAN_CONTENT_HASH_MISMATCH')\n1293          if set(body)!={'revision','hash'} or body['revision']!=record['revision'] or body['hash']!=record['hash']:\n1294              raise ValueError('PLAN_VERSION_MISMATCH')\n1295          if record['receipt'] is not None:\n1296              return record['receipt']\n1297          if record.get('factory_bound') and (self.current(include_perception=False) or {}).get('plan_id') != plan_id:\n1298              raise ValueError('PLAN_VERSION_MISMATCH')\n1299          factory_source = self.config.get('factory_interactive_plan')\n1300          if (factory_source or record.get('factory_bound')) and not (factory_source and Path(factory_source).is_file()):\n1301              raise ValueError('FACTORY_INTERACTIVE_NOT_READY')\n1302          if any(node.get('run_id',node.get('assignment',{}).get('run_id')) != self.config['run_id']\n1303                 for node in record['compiled']['nodes']):\n1304              raise ValueError('PLAN_RUN_MISMATCH')\n1305          existing=self.team.repository.recent(request_id=record['request']['request_id'])\n1306          continuation_receipt=(self._execute_factory_continuation(record)\n1307              if record.get('factory_continuation') and not existing else None)\n1308          if continuation_receipt:\n1309              record.update(receipt=continuation_receipt,status='SUBMITTED');self._save(record)\n1310              return continuation_receipt\n1311          if existing:\n1312              view=existing[0]\n1313              receipt=dict(accepted=True,mission_id=view.mission_id,state=view.state,reason=view.reason)\n1314          else:\n1315              from embodied_core.mission_serialization import parse_task_request",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 70,
+      "end_line": 99,
+      "signature": "def submit(self, request, plan=None):",
+      "sha256": "c00138b28419d0470d32dcb6bdfa3dbd330261b5ba1aa083777e0f74e10d0b75",
+      "excerpt": "  70      def submit(self, request, plan=None):\n  71          with self.lock:\n  72              if self.closed:\n  73                  return MissionReceipt(False, reason='RUNTIME_CLOSED')\n  74              try:\n  75                  request = parse_task_request(loads(dumps(asdict(request))))\n  76                  if plan is None:\n  77                      return MissionReceipt(False, reason='PLANNER_UNAVAILABLE')\n  78                  plan = parse_plan(loads(dumps(asdict(plan))))\n  79                  if any(node.assignment.robot_id not in request.robot_scope or\n  80                         node.assignment.robot_id not in self.robot_ids for node in plan.nodes if isinstance(node,RobotAssignmentNode)):\n  81                      raise ValueError('ROBOT_OUT_OF_SCOPE')\n  82                  self.require_resources(plan)\n  83                  existing = self.repository.recent(request_id=request.request_id)\n  84                  for node in (() if existing else plan.nodes):\n  85                      if isinstance(node,PerceptionAssignmentNode):\n  86                          if self.perception is None or node.robot_id not in request.robot_scope:\n  87                              raise ValueError('PERCEPTION_OUT_OF_SCOPE_OR_UNAVAILABLE')\n  88                          self.perception.require(node)\n  89                      elif isinstance(node,EquipmentAssignmentNode):\n  90                          if self.equipment is None or node.equipment_id not in request.equipment_scope:\n  91                              raise ValueError('EQUIPMENT_OUT_OF_SCOPE_OR_UNAVAILABLE')\n  92                          self.equipment.require(node)\n  93                  view, fresh = self.repository.admit(request, plan)\n  94                  if fresh:\n  95                      self._dispatch_ready(view.mission_id)\n  96                  view = self.get(view.mission_id)\n  97                  return MissionReceipt(True, view.mission_id, view.state, view.reason)\n  98              except (ValueError, OSError) as exc:\n  99                  return MissionReceipt(False, reason=str(exc))",
+      "id": "team-submit",
+      "path": "src/system_app/system_app/modules/team_runtime/runtime.py",
+      "symbol": "TeamRuntime.submit",
+      "before": {
+        "line": 70,
+        "end_line": 99,
+        "signature": "def submit(self, request, plan=None):",
+        "sha256": "c00138b28419d0470d32dcb6bdfa3dbd330261b5ba1aa083777e0f74e10d0b75",
+        "excerpt": "  70      def submit(self, request, plan=None):\n  71          with self.lock:\n  72              if self.closed:\n  73                  return MissionReceipt(False, reason='RUNTIME_CLOSED')\n  74              try:\n  75                  request = parse_task_request(loads(dumps(asdict(request))))\n  76                  if plan is None:\n  77                      return MissionReceipt(False, reason='PLANNER_UNAVAILABLE')\n  78                  plan = parse_plan(loads(dumps(asdict(plan))))\n  79                  if any(node.assignment.robot_id not in request.robot_scope or\n  80                         node.assignment.robot_id not in self.robot_ids for node in plan.nodes if isinstance(node,RobotAssignmentNode)):\n  81                      raise ValueError('ROBOT_OUT_OF_SCOPE')\n  82                  self.require_resources(plan)\n  83                  existing = self.repository.recent(request_id=request.request_id)\n  84                  for node in (() if existing else plan.nodes):\n  85                      if isinstance(node,PerceptionAssignmentNode):\n  86                          if self.perception is None or node.robot_id not in request.robot_scope:\n  87                              raise ValueError('PERCEPTION_OUT_OF_SCOPE_OR_UNAVAILABLE')\n  88                          self.perception.require(node)\n  89                      elif isinstance(node,EquipmentAssignmentNode):\n  90                          if self.equipment is None or node.equipment_id not in request.equipment_scope:\n  91                              raise ValueError('EQUIPMENT_OUT_OF_SCOPE_OR_UNAVAILABLE')\n  92                          self.equipment.require(node)\n  93                  view, fresh = self.repository.admit(request, plan)\n  94                  if fresh:\n  95                      self._dispatch_ready(view.mission_id)\n  96                  view = self.get(view.mission_id)\n  97                  return MissionReceipt(True, view.mission_id, view.state, view.reason)\n  98              except (ValueError, OSError) as exc:\n  99                  return MissionReceipt(False, reason=str(exc))",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 118,
+      "end_line": 147,
+      "signature": "def _dispatch_ready(self, mission_id):",
+      "sha256": "c00138b28419d0470d32dcb6bdfa3dbd330261b5ba1aa083777e0f74e10d0b75",
+      "excerpt": " 118      def _dispatch_ready(self, mission_id):\n 119          plan = self.repository.plan(mission_id)\n 120          view = self.get(mission_id)\n 121          if view.state in (*TERMINAL, 'NEEDS_ATTENTION', 'CANCELING'):return\n 122          from .application.scoped_control import finish_canceled_scope\n 123          if finish_canceled_scope(self,mission_id):return\n 124          from .application.operation_failure import finish_if_quiescent\n 125          if self.independent_operation_failures and finish_if_quiescent(self,mission_id):return\n 126          states = view.node_states\n 127          if self.ordered_submission and any(isinstance(n,RobotAssignmentNode)\n 128                  and states[n.node_id]['state']=='DISPATCHING' for n in plan.nodes):return\n 129          for node in plan.nodes:\n 130              current=self.get(mission_id)\n 131              if current.state in (*TERMINAL,'NEEDS_ATTENTION','CANCELING'):return\n 132              states=current.node_states\n 133              armed_by=getattr(node,'armed_by','')\n 134              if armed_by and (states[armed_by]['state']!='EXECUTING' or not states[armed_by].get('armed_receipt')):\n 135                  continue\n 136              from .application.scoped_control import node_robot\n 137              robot=node_robot(plan,node)\n 138              if current.robot_runs.get(robot,{}).get('dispatch_state') in ('PAUSED','PAUSE_REQUESTED','RESUME_REQUESTED','REVISING','CANCEL_REQUESTED','CONTROL_UNKNOWN'):\n 139                  continue\n 140              if states[node.node_id]['state'] == 'PENDING' and all(\n 141                      states[parent]['state'] == 'SUCCEEDED' for parent in node.depends_on):\n 142                  allowed,reason=self.may_dispatch(mission_id,node)\n 143                  if not allowed:\n 144                      self._node_state(mission_id,node.node_id,'PENDING',reason)\n 145                      continue\n 146                  self._dispatch(mission_id,node)\n 147                  if self.ordered_submission and isinstance(node,RobotAssignmentNode):return",
+      "id": "team-dispatch",
+      "path": "src/system_app/system_app/modules/team_runtime/runtime.py",
+      "symbol": "TeamRuntime._dispatch_ready",
+      "before": {
+        "line": 118,
+        "end_line": 147,
+        "signature": "def _dispatch_ready(self, mission_id):",
+        "sha256": "c00138b28419d0470d32dcb6bdfa3dbd330261b5ba1aa083777e0f74e10d0b75",
+        "excerpt": " 118      def _dispatch_ready(self, mission_id):\n 119          plan = self.repository.plan(mission_id)\n 120          view = self.get(mission_id)\n 121          if view.state in (*TERMINAL, 'NEEDS_ATTENTION', 'CANCELING'):return\n 122          from .application.scoped_control import finish_canceled_scope\n 123          if finish_canceled_scope(self,mission_id):return\n 124          from .application.operation_failure import finish_if_quiescent\n 125          if self.independent_operation_failures and finish_if_quiescent(self,mission_id):return\n 126          states = view.node_states\n 127          if self.ordered_submission and any(isinstance(n,RobotAssignmentNode)\n 128                  and states[n.node_id]['state']=='DISPATCHING' for n in plan.nodes):return\n 129          for node in plan.nodes:\n 130              current=self.get(mission_id)\n 131              if current.state in (*TERMINAL,'NEEDS_ATTENTION','CANCELING'):return\n 132              states=current.node_states\n 133              armed_by=getattr(node,'armed_by','')\n 134              if armed_by and (states[armed_by]['state']!='EXECUTING' or not states[armed_by].get('armed_receipt')):\n 135                  continue\n 136              from .application.scoped_control import node_robot\n 137              robot=node_robot(plan,node)\n 138              if current.robot_runs.get(robot,{}).get('dispatch_state') in ('PAUSED','PAUSE_REQUESTED','RESUME_REQUESTED','REVISING','CANCEL_REQUESTED','CONTROL_UNKNOWN'):\n 139                  continue\n 140              if states[node.node_id]['state'] == 'PENDING' and all(\n 141                      states[parent]['state'] == 'SUCCEEDED' for parent in node.depends_on):\n 142                  allowed,reason=self.may_dispatch(mission_id,node)\n 143                  if not allowed:\n 144                      self._node_state(mission_id,node.node_id,'PENDING',reason)\n 145                      continue\n 146                  self._dispatch(mission_id,node)\n 147                  if self.ordered_submission and isinstance(node,RobotAssignmentNode):return",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 205,
+      "end_line": 226,
+      "signature": "def send(self, assignment, *, feedback_callback=None):",
+      "sha256": "23ee9b4c23cf22f9e40ee00fd4ed7d0dbedff9372f504a6025f18c55d90cb0b0",
+      "excerpt": " 205      def send(self, assignment, *, feedback_callback=None):\n 206          from embodied_interfaces.action import ExecuteAssignment, ExecuteAssignmentV5\n 207          from embodied_core.ros_mapping import to_wire\n 208          from ...application.operation_failure import AssignmentNotSent\n 209          context = self.bound_contexts.get(assignment.robot_id)\n 210          if context:\n 211              robot = self.node.registry.describe(assignment.robot_id)\n 212              expected = (context['instance_id'], context['description'].identity)\n 213              reason = ('ROBOT_INSTANCE_UNAVAILABLE' if not robot.instance_id else\n 214                  'ROBOT_INSTANCE_CHANGED' if robot.instance_id != expected[0] else\n 215                  'ROBOT_HEARTBEAT_TIMEOUT' if not robot.online else\n 216                  'ROBOT_EXECUTION_IDENTITY_UNVERIFIED' if self.validated_models.get(assignment.robot_id) != expected else '')\n 217              if reason:\n 218                  raise AssignmentNotSent(reason,dict(robot_id=assignment.robot_id,\n 219                      expected_instance_id=expected[0],observed_instance_id=robot.instance_id,\n 220                      online=robot.online,status_received_ns=robot.status_received_ns))\n 221          use_v5=any(s.capability and s.capability.context.schema_version==5 for s in assignment.steps)\n 222          client = (self.assignment_v5_clients if use_v5 else self.clients).get(assignment.robot_id)\n 223          if client is None or not client.server_is_ready():\n 224              raise AssignmentNotSent('ROBOT_ACTION_UNAVAILABLE')\n 225          goal = (ExecuteAssignmentV5 if use_v5 else ExecuteAssignment).Goal(assignment=to_wire(assignment))\n 226          return client.send_goal_async(goal, feedback_callback=feedback_callback)",
+      "id": "robot-send",
+      "path": "src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py",
+      "symbol": "RobotClients.send",
+      "before": {
+        "line": 205,
+        "end_line": 226,
+        "signature": "def send(self, assignment, *, feedback_callback=None):",
+        "sha256": "23ee9b4c23cf22f9e40ee00fd4ed7d0dbedff9372f504a6025f18c55d90cb0b0",
+        "excerpt": " 205      def send(self, assignment, *, feedback_callback=None):\n 206          from embodied_interfaces.action import ExecuteAssignment, ExecuteAssignmentV5\n 207          from embodied_core.ros_mapping import to_wire\n 208          from ...application.operation_failure import AssignmentNotSent\n 209          context = self.bound_contexts.get(assignment.robot_id)\n 210          if context:\n 211              robot = self.node.registry.describe(assignment.robot_id)\n 212              expected = (context['instance_id'], context['description'].identity)\n 213              reason = ('ROBOT_INSTANCE_UNAVAILABLE' if not robot.instance_id else\n 214                  'ROBOT_INSTANCE_CHANGED' if robot.instance_id != expected[0] else\n 215                  'ROBOT_HEARTBEAT_TIMEOUT' if not robot.online else\n 216                  'ROBOT_EXECUTION_IDENTITY_UNVERIFIED' if self.validated_models.get(assignment.robot_id) != expected else '')\n 217              if reason:\n 218                  raise AssignmentNotSent(reason,dict(robot_id=assignment.robot_id,\n 219                      expected_instance_id=expected[0],observed_instance_id=robot.instance_id,\n 220                      online=robot.online,status_received_ns=robot.status_received_ns))\n 221          use_v5=any(s.capability and s.capability.context.schema_version==5 for s in assignment.steps)\n 222          client = (self.assignment_v5_clients if use_v5 else self.clients).get(assignment.robot_id)\n 223          if client is None or not client.server_is_ready():\n 224              raise AssignmentNotSent('ROBOT_ACTION_UNAVAILABLE')\n 225          goal = (ExecuteAssignmentV5 if use_v5 else ExecuteAssignment).Goal(assignment=to_wire(assignment))\n 226          return client.send_goal_async(goal, feedback_callback=feedback_callback)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 1,
+      "end_line": 5,
+      "signature": "ExecuteAssignmentV5",
+      "sha256": "343112a8e09e4013cc72be1fea6bcc2639154b43c5a8c77b102995a6b8ae7bd0",
+      "excerpt": "   1  embodied_interfaces/TaskAssignmentV5 assignment\n   2  ---\n   3  embodied_interfaces/ExecutionResult result\n   4  ---\n   5  embodied_interfaces/ExecutionFeedback feedback",
+      "id": "assignment-wire",
+      "path": "src/embodied_interfaces/action/ExecuteAssignmentV5.action",
+      "symbol": "ExecuteAssignmentV5",
+      "before": {
+        "line": 1,
+        "end_line": 5,
+        "signature": "ExecuteAssignmentV5",
+        "sha256": "343112a8e09e4013cc72be1fea6bcc2639154b43c5a8c77b102995a6b8ae7bd0",
+        "excerpt": "   1  embodied_interfaces/TaskAssignmentV5 assignment\n   2  ---\n   3  embodied_interfaces/ExecutionResult result\n   4  ---\n   5  embodied_interfaces/ExecutionFeedback feedback",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 1,
+      "end_line": 5,
+      "signature": "ExecuteAssignment",
+      "sha256": "eb75a036fc77dd5a9a7f62d5f279123acdeab80609bd006150e7ebdc87818fc6",
+      "excerpt": "   1  embodied_interfaces/TaskAssignment assignment\n   2  ---\n   3  embodied_interfaces/ExecutionResult result\n   4  ---\n   5  embodied_interfaces/ExecutionFeedback feedback",
+      "id": "assignment-wire-1",
+      "path": "src/embodied_interfaces/action/ExecuteAssignment.action",
+      "symbol": "ExecuteAssignment",
+      "before": {
+        "line": 1,
+        "end_line": 5,
+        "signature": "ExecuteAssignment",
+        "sha256": "eb75a036fc77dd5a9a7f62d5f279123acdeab80609bd006150e7ebdc87818fc6",
+        "excerpt": "   1  embodied_interfaces/TaskAssignment assignment\n   2  ---\n   3  embodied_interfaces/ExecutionResult result\n   4  ---\n   5  embodied_interfaces/ExecutionFeedback feedback",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 335,
+      "end_line": 383,
+      "signature": "def _execute(self, goal_handle):",
+      "sha256": "e8b0edd5bfb5bc335cc43153de437f870db94152cd1d92f7846717a7c60f11b8",
+      "excerpt": " 335      def _execute(self, goal_handle):\n 336          from embodied_interfaces.action import ExecuteAssignmentV5\n 337          from embodied_interfaces.msg import TaskAssignmentV5\n 338          action = ExecuteAssignmentV5 if isinstance(goal_handle.request.assignment,TaskAssignmentV5) else ExecuteAssignment\n 339          response = action.Result()\n 340          response.result.context = goal_handle.request.assignment.context\n 341          try:\n 342              with self.robot.lock:\n 343                  if self.closing:raise ValueError('ROBOT_NODE_CLOSING')\n 344                  handle = self.robot.tasks.submit(from_wire(goal_handle.request.assignment))\n 345          except ValueError as exc:\n 346              goal_handle.abort()\n 347              response.result.status, response.result.outcome = \"ABORTED\", \"unknown\"\n 348              response.result.reason, response.result.origin = str(exc), self.robot.origin\n 349              return response\n 350          result = None\n 351          while rclpy.ok() and not self.closing:\n 352              with self.robot.lock:\n 353                  if goal_handle.is_cancel_requested and handle.result is None:\n 354                      self.robot.tasks.cancel(handle.assignment.assignment_id)\n 355                  result = handle.result\n 356                  feedback = action.Feedback()\n 357                  feedback.feedback.context = goal_handle.request.assignment.context\n 358                  feedback.feedback.execution_id = handle.execution_id\n 359                  feedback.feedback.step_id = handle.current_step\n 360                  feedback.feedback.phase = \"RUNNING\"\n 361                  feedback.feedback.origin = self.robot.origin\n 362              if result:\n 363                  break\n 364              goal_handle.publish_feedback(feedback)\n 365              time.sleep(0.05)\n 366          if not result:",
+      "id": "robot-admission",
+      "path": "src/robot_app/robot_app/ros_node.py",
+      "symbol": "RobotNode._execute",
+      "before": {
+        "line": 335,
+        "end_line": 383,
+        "signature": "def _execute(self, goal_handle):",
+        "sha256": "e8b0edd5bfb5bc335cc43153de437f870db94152cd1d92f7846717a7c60f11b8",
+        "excerpt": " 335      def _execute(self, goal_handle):\n 336          from embodied_interfaces.action import ExecuteAssignmentV5\n 337          from embodied_interfaces.msg import TaskAssignmentV5\n 338          action = ExecuteAssignmentV5 if isinstance(goal_handle.request.assignment,TaskAssignmentV5) else ExecuteAssignment\n 339          response = action.Result()\n 340          response.result.context = goal_handle.request.assignment.context\n 341          try:\n 342              with self.robot.lock:\n 343                  if self.closing:raise ValueError('ROBOT_NODE_CLOSING')\n 344                  handle = self.robot.tasks.submit(from_wire(goal_handle.request.assignment))\n 345          except ValueError as exc:\n 346              goal_handle.abort()\n 347              response.result.status, response.result.outcome = \"ABORTED\", \"unknown\"\n 348              response.result.reason, response.result.origin = str(exc), self.robot.origin\n 349              return response\n 350          result = None\n 351          while rclpy.ok() and not self.closing:\n 352              with self.robot.lock:\n 353                  if goal_handle.is_cancel_requested and handle.result is None:\n 354                      self.robot.tasks.cancel(handle.assignment.assignment_id)\n 355                  result = handle.result\n 356                  feedback = action.Feedback()\n 357                  feedback.feedback.context = goal_handle.request.assignment.context\n 358                  feedback.feedback.execution_id = handle.execution_id\n 359                  feedback.feedback.step_id = handle.current_step\n 360                  feedback.feedback.phase = \"RUNNING\"\n 361                  feedback.feedback.origin = self.robot.origin\n 362              if result:\n 363                  break\n 364              goal_handle.publish_feedback(feedback)\n 365              time.sleep(0.05)\n 366          if not result:",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 84,
+      "end_line": 105,
+      "signature": "def submit(self, assignment):",
+      "sha256": "84cb771901d4388c86dae39c982be16aedc95a6b9cbddebed35e3ed8039c9c29",
+      "excerpt": "  84      def submit(self, assignment):\n  85          assignment.validate()\n  86          gate = self.task_conditions.get(assignment.assignment_id)\n  87          if gate and not set(gate.guards) <= {step.step_id for step in assignment.steps}:\n  88              raise ValueError('UNKNOWN_CONDITION_STEP')\n  89          if assignment.schema_version not in (2, 3):\n  90              raise ValueError('TYPED_CAPABILITY_ASSIGNMENT_REQUIRED')\n  91          if (assignment.request_id not in self.handles and self.motion.lease\n  92                  and not self._continuation_allowed(assignment)):\n  93              raise ValueError('MOTION_BUSY')\n  94          created = False\n  95          if gate is None and self.public_conditions is not None:\n  96              gate = self.public_conditions(assignment)\n  97              if gate is not None:\n  98                  self.configure_task_conditions(assignment.assignment_id, tuple(gate.guards.values()), gate.provider)\n  99                  created = True\n 100          try:\n 101              return super().submit(assignment)\n 102          except (ValueError, RuntimeError):\n 103              if created:\n 104                  self.task_conditions.pop(assignment.assignment_id, None)\n 105              raise",
+      "id": "robot-admission-1",
+      "path": "src/robot_app/robot_app/modules/local_task_runtime/runtime.py",
+      "symbol": "LocalTaskRuntime.submit",
+      "before": {
+        "line": 84,
+        "end_line": 105,
+        "signature": "def submit(self, assignment):",
+        "sha256": "84cb771901d4388c86dae39c982be16aedc95a6b9cbddebed35e3ed8039c9c29",
+        "excerpt": "  84      def submit(self, assignment):\n  85          assignment.validate()\n  86          gate = self.task_conditions.get(assignment.assignment_id)\n  87          if gate and not set(gate.guards) <= {step.step_id for step in assignment.steps}:\n  88              raise ValueError('UNKNOWN_CONDITION_STEP')\n  89          if assignment.schema_version not in (2, 3):\n  90              raise ValueError('TYPED_CAPABILITY_ASSIGNMENT_REQUIRED')\n  91          if (assignment.request_id not in self.handles and self.motion.lease\n  92                  and not self._continuation_allowed(assignment)):\n  93              raise ValueError('MOTION_BUSY')\n  94          created = False\n  95          if gate is None and self.public_conditions is not None:\n  96              gate = self.public_conditions(assignment)\n  97              if gate is not None:\n  98                  self.configure_task_conditions(assignment.assignment_id, tuple(gate.guards.values()), gate.provider)\n  99                  created = True\n 100          try:\n 101              return super().submit(assignment)\n 102          except (ValueError, RuntimeError):\n 103              if created:\n 104                  self.task_conditions.pop(assignment.assignment_id, None)\n 105              raise",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 10,
+      "end_line": 120,
+      "signature": "def advance(runtime, handle, now):",
+      "sha256": "d8ec96cacbedbaaafa9c701a538cf16b74d8b9670ef9b901aa821eb9597ea2fb",
+      "excerpt": "  10  def advance(runtime, handle, now):\n  11      if getattr(handle, 'pending_finish', None):\n  12          runtime._finish_pending(handle)\n  13          return\n  14      if runtime.fixed_policy is not None and runtime.fixed_policy.handle is handle:\n  15          runtime.fixed_policy.tick(now)\n  16          return\n  17      from .boundary_control import boundary\n  18      if boundary(runtime,handle,now):return\n  19      initialize_budget(handle, now)\n  20      if handle.assignment_deadline_s is not None and now >= handle.assignment_deadline_s:\n  21          raise ValueError('TASK_ASSIGNMENT_TIMEOUT')\n  22      check_mapping_sessions(runtime,handle,now)\n  23      step = handle.next_step()\n  24      if step is None:\n  25          if handle.failed:\n  26              name = next(iter(handle.failed))\n  27              return runtime.finish(handle, 'ABORTED', 'unmet',\n  28                  'OPERATION_FAILED_RETURNED_HOME: '+name+': '+handle.failed[name])\n  29          return runtime.finish(handle, 'SUCCEEDED', 'met')\n  30      if step.kind in SESSION_KINDS:\n  31          return advance_mapping_step(runtime,handle,step,now)\n  32      if handle.current_step != step.step_id:\n  33          handle.current_step, handle.step_started_s = step.step_id, now\n  34          handle.capability_execution_id, handle.prepared_request = '', None\n  35      timed_out = now-handle.step_started_s >= step.capability.timeout_s\n  36      reserve_reached = (step.on_failure and handle.operation_cutoff_s is not None\n  37                         and now >= handle.operation_cutoff_s)\n  38      if step.on_failure and (reserve_reached or timed_out):\n  39          handle.recovery_cancel_reason = ('OPERATION_RETURN_RESERVE_REACHED'\n  40              if reserve_reached else 'TASK_CAPABILITY_TIMEOUT: '+step.step_id)\n  41          if not handle.capability_execution_id:",
+      "id": "local-advance",
+      "path": "src/robot_app/robot_app/modules/local_task_runtime/application/dispatch.py",
+      "symbol": "advance",
+      "before": {
+        "line": 10,
+        "end_line": 120,
+        "signature": "def advance(runtime, handle, now):",
+        "sha256": "d8ec96cacbedbaaafa9c701a538cf16b74d8b9670ef9b901aa821eb9597ea2fb",
+        "excerpt": "  10  def advance(runtime, handle, now):\n  11      if getattr(handle, 'pending_finish', None):\n  12          runtime._finish_pending(handle)\n  13          return\n  14      if runtime.fixed_policy is not None and runtime.fixed_policy.handle is handle:\n  15          runtime.fixed_policy.tick(now)\n  16          return\n  17      from .boundary_control import boundary\n  18      if boundary(runtime,handle,now):return\n  19      initialize_budget(handle, now)\n  20      if handle.assignment_deadline_s is not None and now >= handle.assignment_deadline_s:\n  21          raise ValueError('TASK_ASSIGNMENT_TIMEOUT')\n  22      check_mapping_sessions(runtime,handle,now)\n  23      step = handle.next_step()\n  24      if step is None:\n  25          if handle.failed:\n  26              name = next(iter(handle.failed))\n  27              return runtime.finish(handle, 'ABORTED', 'unmet',\n  28                  'OPERATION_FAILED_RETURNED_HOME: '+name+': '+handle.failed[name])\n  29          return runtime.finish(handle, 'SUCCEEDED', 'met')\n  30      if step.kind in SESSION_KINDS:\n  31          return advance_mapping_step(runtime,handle,step,now)\n  32      if handle.current_step != step.step_id:\n  33          handle.current_step, handle.step_started_s = step.step_id, now\n  34          handle.capability_execution_id, handle.prepared_request = '', None\n  35      timed_out = now-handle.step_started_s >= step.capability.timeout_s\n  36      reserve_reached = (step.on_failure and handle.operation_cutoff_s is not None\n  37                         and now >= handle.operation_cutoff_s)\n  38      if step.on_failure and (reserve_reached or timed_out):\n  39          handle.recovery_cancel_reason = ('OPERATION_RETURN_RESERVE_REACHED'\n  40              if reserve_reached else 'TASK_CAPABILITY_TIMEOUT: '+step.step_id)\n  41          if not handle.capability_execution_id:",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 42,
+      "end_line": 56,
+      "signature": "def tick(self, now_s):",
+      "sha256": "84cb771901d4388c86dae39c982be16aedc95a6b9cbddebed35e3ed8039c9c29",
+      "excerpt": "  42      def tick(self, now_s):\n  43          if self._execute_capabilities:\n  44              if self.active is not None:\n  45                  body_fault = getattr(self.body, 'body_fault', '') or getattr(self.body, 'last_error', '')\n  46                  if body_fault:\n  47                      self.finish(self.active, 'ABORTED', 'unknown', str(body_fault))\n  48                      return\n  49                  try:\n  50                      self.held_transport.tick(now_s)\n  51                  except (ValueError, RuntimeError) as exc:\n  52                      self.finish(self.active, 'ABORTED', 'unknown', str(exc))\n  53                      return\n  54              else:\n  55                  self.held_transport.tick(now_s)\n  56          super().tick(now_s)",
+      "id": "local-advance-1",
+      "path": "src/robot_app/robot_app/modules/local_task_runtime/runtime.py",
+      "symbol": "LocalTaskRuntime.tick",
+      "before": {
+        "line": 42,
+        "end_line": 56,
+        "signature": "def tick(self, now_s):",
+        "sha256": "84cb771901d4388c86dae39c982be16aedc95a6b9cbddebed35e3ed8039c9c29",
+        "excerpt": "  42      def tick(self, now_s):\n  43          if self._execute_capabilities:\n  44              if self.active is not None:\n  45                  body_fault = getattr(self.body, 'body_fault', '') or getattr(self.body, 'last_error', '')\n  46                  if body_fault:\n  47                      self.finish(self.active, 'ABORTED', 'unknown', str(body_fault))\n  48                      return\n  49                  try:\n  50                      self.held_transport.tick(now_s)\n  51                  except (ValueError, RuntimeError) as exc:\n  52                      self.finish(self.active, 'ABORTED', 'unknown', str(exc))\n  53                      return\n  54              else:\n  55                  self.held_transport.tick(now_s)\n  56          super().tick(now_s)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 76,
+      "end_line": 136,
+      "signature": "def execute_goal(self, request):",
+      "sha256": "303d0a67027a766adc3449ad0d976c4533c946c4a76d2384bd3cfd4918904014",
+      "excerpt": "  76      def execute_goal(self, request):\n  77          validate_request(request)\n  78          self._check_robot(request)\n  79          unsupported = missing_support(self.description, request.capability_id, request.goal)\n  80          if unsupported:\n  81              raise ValueError('CAPABILITY_UNSUPPORTED: '+','.join(unsupported))\n  82          with self._lock:\n  83              old = self.handles.get(request.context.request_id)\n  84              if old is not None:\n  85                  previous, handle = old\n  86                  if previous != request:\n  87                      raise ValueError('REQUEST_CONFLICT')\n  88                  return handle\n  89              if request.context.request_id in self.previous_requests:\n  90                  raise ValueError('RECORDED_REQUEST_NO_REPLAY')\n  91              info = self.get_readiness(request.capability_id)\n  92              if not info.implemented:\n  93                  raise ValueError('CAPABILITY_NOT_IMPLEMENTED: ' + request.capability_id)\n  94              if not info.ready:\n  95                  raise ValueError('CAPABILITY_NOT_READY: ' + ','.join(info.missing_dependencies))\n  96              assessment = validate_assessment(self._provider(request.capability_id).assess_goal(request))\n  97              if not assessment.ready:\n  98                  raise ValueError('CAPABILITY_NOT_READY: ' + ','.join(assessment.reasons))\n  99              if self._spatial_busy(request):\n 100                  raise ValueError('BUSY: spatial backend')\n 101              execution_id = str(uuid4())\n 102              previous_owner = self.motion.owner\n 103              lease = self._acquire_motion(request, execution_id)\n 104              handle = ExecutionHandle(execution_id, request.context.request_id)\n 105              accepted = ExecutionFeedback(request.context, execution_id, request.capability_id,\n 106                  'ACCEPTED', '', (), Stamp(monotonic_ns(), 'router.monotonic'),\n 107                  'UNAVAILABLE', 'UNAVAILABLE', '', request.goal.execution_profile, '', 'NONE')",
+      "id": "capability-route",
+      "path": "src/robot_app/robot_app/modules/local_task_runtime/lifecycle/router.py",
+      "symbol": "CapabilityRouter.execute_goal",
+      "before": {
+        "line": 76,
+        "end_line": 136,
+        "signature": "def execute_goal(self, request):",
+        "sha256": "303d0a67027a766adc3449ad0d976c4533c946c4a76d2384bd3cfd4918904014",
+        "excerpt": "  76      def execute_goal(self, request):\n  77          validate_request(request)\n  78          self._check_robot(request)\n  79          unsupported = missing_support(self.description, request.capability_id, request.goal)\n  80          if unsupported:\n  81              raise ValueError('CAPABILITY_UNSUPPORTED: '+','.join(unsupported))\n  82          with self._lock:\n  83              old = self.handles.get(request.context.request_id)\n  84              if old is not None:\n  85                  previous, handle = old\n  86                  if previous != request:\n  87                      raise ValueError('REQUEST_CONFLICT')\n  88                  return handle\n  89              if request.context.request_id in self.previous_requests:\n  90                  raise ValueError('RECORDED_REQUEST_NO_REPLAY')\n  91              info = self.get_readiness(request.capability_id)\n  92              if not info.implemented:\n  93                  raise ValueError('CAPABILITY_NOT_IMPLEMENTED: ' + request.capability_id)\n  94              if not info.ready:\n  95                  raise ValueError('CAPABILITY_NOT_READY: ' + ','.join(info.missing_dependencies))\n  96              assessment = validate_assessment(self._provider(request.capability_id).assess_goal(request))\n  97              if not assessment.ready:\n  98                  raise ValueError('CAPABILITY_NOT_READY: ' + ','.join(assessment.reasons))\n  99              if self._spatial_busy(request):\n 100                  raise ValueError('BUSY: spatial backend')\n 101              execution_id = str(uuid4())\n 102              previous_owner = self.motion.owner\n 103              lease = self._acquire_motion(request, execution_id)\n 104              handle = ExecutionHandle(execution_id, request.context.request_id)\n 105              accepted = ExecutionFeedback(request.context, execution_id, request.capability_id,\n 106                  'ACCEPTED', '', (), Stamp(monotonic_ns(), 'router.monotonic'),\n 107                  'UNAVAILABLE', 'UNAVAILABLE', '', request.goal.execution_profile, '', 'NONE')",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 73,
+      "end_line": 105,
+      "signature": "def _feedback(self, mission_id, node, event):",
+      "sha256": "8bff10a4b17420eb0fda609d4fcb72d58ac48e3860746371873070149f1118db",
+      "excerpt": "  73      def _feedback(self, mission_id, node, event):\n  74          with self.lock:\n  75              if self.closed:\n  76                  return\n  77              try:\n  78                  feedback = event.feedback.feedback\n  79                  self._identity(node.assignment, feedback.context)\n  80                  identity = (mission_id, node.assignment.assignment_id, node.assignment.revision)\n  81                  position = (feedback.step_id, feedback.phase)\n  82                  if self._feedback_positions.get(identity) == position:\n  83                      return\n  84                  view = self.get(mission_id)\n  85                  if view.state in TERMINAL:\n  86                      return\n  87                  current = view.robot_runs.get(node.assignment.robot_id,{})\n  88                  if (current.get('active_node_id') == node.node_id and\n  89                          current.get('active_step_id') == feedback.step_id and\n  90                          current.get('phase') == feedback.phase):\n  91                      return\n  92                  if not self._current_assignment(mission_id,node):\n  93                      return\n  94                  self._feedback_positions[identity] = position\n  95                  step = next((s for s in node.assignment.steps if s.step_id == feedback.step_id), None)\n  96                  progress = dict(kind='STEP_STARTED',robot_id=node.assignment.robot_id,\n  97                      node_id=node.node_id,step_id=feedback.step_id,\n  98                      payload=dict(phase=feedback.phase,capability_id=step.capability.capability_id if step else ''))\n  99                  key = ':'.join((node.assignment.assignment_id,feedback.step_id,feedback.phase))\n 100                  self.repository.update(mission_id, phase=node.node_id + '.' + feedback.step_id + ': ' + feedback.phase,\n 101                                         progress=(progress,key))\n 102              except (ValueError, AttributeError) as exc:\n 103                  if self.independent_operation_failures:\n 104                      self.repository.dispatch(mission_id,'REJECTED_FEEDBACK:'+str(exc))",
+      "id": "assignment-callbacks",
+      "path": "src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py",
+      "symbol": "AssignmentCallbacks._feedback",
+      "before": {
+        "line": 73,
+        "end_line": 105,
+        "signature": "def _feedback(self, mission_id, node, event):",
+        "sha256": "8bff10a4b17420eb0fda609d4fcb72d58ac48e3860746371873070149f1118db",
+        "excerpt": "  73      def _feedback(self, mission_id, node, event):\n  74          with self.lock:\n  75              if self.closed:\n  76                  return\n  77              try:\n  78                  feedback = event.feedback.feedback\n  79                  self._identity(node.assignment, feedback.context)\n  80                  identity = (mission_id, node.assignment.assignment_id, node.assignment.revision)\n  81                  position = (feedback.step_id, feedback.phase)\n  82                  if self._feedback_positions.get(identity) == position:\n  83                      return\n  84                  view = self.get(mission_id)\n  85                  if view.state in TERMINAL:\n  86                      return\n  87                  current = view.robot_runs.get(node.assignment.robot_id,{})\n  88                  if (current.get('active_node_id') == node.node_id and\n  89                          current.get('active_step_id') == feedback.step_id and\n  90                          current.get('phase') == feedback.phase):\n  91                      return\n  92                  if not self._current_assignment(mission_id,node):\n  93                      return\n  94                  self._feedback_positions[identity] = position\n  95                  step = next((s for s in node.assignment.steps if s.step_id == feedback.step_id), None)\n  96                  progress = dict(kind='STEP_STARTED',robot_id=node.assignment.robot_id,\n  97                      node_id=node.node_id,step_id=feedback.step_id,\n  98                      payload=dict(phase=feedback.phase,capability_id=step.capability.capability_id if step else ''))\n  99                  key = ':'.join((node.assignment.assignment_id,feedback.step_id,feedback.phase))\n 100                  self.repository.update(mission_id, phase=node.node_id + '.' + feedback.step_id + ': ' + feedback.phase,\n 101                                         progress=(progress,key))\n 102              except (ValueError, AttributeError) as exc:\n 103                  if self.independent_operation_failures:\n 104                      self.repository.dispatch(mission_id,'REJECTED_FEEDBACK:'+str(exc))",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 107,
+      "end_line": 173,
+      "signature": "def _finished(self, mission_id, node, future):",
+      "sha256": "8bff10a4b17420eb0fda609d4fcb72d58ac48e3860746371873070149f1118db",
+      "excerpt": " 107      def _finished(self, mission_id, node, future):\n 108          with self.lock:\n 109              if self.closed or not self._current_assignment(mission_id,node):\n 110                  return\n 111              try:\n 112                  task = node.assignment\n 113                  result = future.result().result.result\n 114                  self._identity(task, result.context)\n 115                  states = {'SUCCEEDED': 'SUCCEEDED', 'ABORTED': 'FAILED', 'CANCELED': 'CANCELED'}\n 116                  if result.status not in states or result.origin not in ('SIM', 'REAL', 'MOCK', 'OFFLINE', 'UNAVAILABLE'):\n 117                      raise ValueError('INVALID_ASSIGNMENT_TERMINAL_RESULT')\n 118                  if result.status == 'SUCCEEDED' and result.outcome != 'met':\n 119                      raise ValueError('INCONSISTENT_ASSIGNMENT_SUCCESS')\n 120                  fields = ('status', 'outcome', 'reason', 'origin', 'holding', 'remaining_responsibility')\n 121                  value = {key: getattr(result, key) for key in fields}\n 122                  state = states[result.status]\n 123                  self._node_state(mission_id, node.node_id, state, result.reason, value)\n 124                  intent=self.get(mission_id).revision_intent\n 125                  if (result.reason=='TASK_SUPERSEDED' and\n 126                          (intent.get('yielded_assignments') or {}).get(task.robot_id)==task.assignment_id):\n 127                      self.remote.pop((mission_id,node.node_id),None)\n 128                      self.dispatch_waiting()\n 129                      return\n 130                  if self.get(mission_id).node_states[node.node_id].get('isolated_operation_failure'):\n 131                      self.remote.pop((mission_id,node.node_id),None)\n 132                      self.dispatch_waiting()\n 133                      return\n 134                  plan = self.repository.plan(mission_id)\n 135                  multi = len(plan.nodes) > 1\n 136                  scoped=self.get(mission_id).robot_runs.get(task.robot_id,{}).get('dispatch_state')=='CANCEL_REQUESTED'\n 137                  if multi and scoped and state in ('FAILED','CANCELED'):\n 138                      self.remote.pop((mission_id,node.node_id),None)",
+      "id": "assignment-callbacks-1",
+      "path": "src/system_app/system_app/modules/team_runtime/lifecycle/assignments.py",
+      "symbol": "AssignmentCallbacks._finished",
+      "before": {
+        "line": 107,
+        "end_line": 173,
+        "signature": "def _finished(self, mission_id, node, future):",
+        "sha256": "8bff10a4b17420eb0fda609d4fcb72d58ac48e3860746371873070149f1118db",
+        "excerpt": " 107      def _finished(self, mission_id, node, future):\n 108          with self.lock:\n 109              if self.closed or not self._current_assignment(mission_id,node):\n 110                  return\n 111              try:\n 112                  task = node.assignment\n 113                  result = future.result().result.result\n 114                  self._identity(task, result.context)\n 115                  states = {'SUCCEEDED': 'SUCCEEDED', 'ABORTED': 'FAILED', 'CANCELED': 'CANCELED'}\n 116                  if result.status not in states or result.origin not in ('SIM', 'REAL', 'MOCK', 'OFFLINE', 'UNAVAILABLE'):\n 117                      raise ValueError('INVALID_ASSIGNMENT_TERMINAL_RESULT')\n 118                  if result.status == 'SUCCEEDED' and result.outcome != 'met':\n 119                      raise ValueError('INCONSISTENT_ASSIGNMENT_SUCCESS')\n 120                  fields = ('status', 'outcome', 'reason', 'origin', 'holding', 'remaining_responsibility')\n 121                  value = {key: getattr(result, key) for key in fields}\n 122                  state = states[result.status]\n 123                  self._node_state(mission_id, node.node_id, state, result.reason, value)\n 124                  intent=self.get(mission_id).revision_intent\n 125                  if (result.reason=='TASK_SUPERSEDED' and\n 126                          (intent.get('yielded_assignments') or {}).get(task.robot_id)==task.assignment_id):\n 127                      self.remote.pop((mission_id,node.node_id),None)\n 128                      self.dispatch_waiting()\n 129                      return\n 130                  if self.get(mission_id).node_states[node.node_id].get('isolated_operation_failure'):\n 131                      self.remote.pop((mission_id,node.node_id),None)\n 132                      self.dispatch_waiting()\n 133                      return\n 134                  plan = self.repository.plan(mission_id)\n 135                  multi = len(plan.nodes) > 1\n 136                  scoped=self.get(mission_id).robot_runs.get(task.robot_id,{}).get('dispatch_state')=='CANCEL_REQUESTED'\n 137                  if multi and scoped and state in ('FAILED','CANCELED'):\n 138                      self.remote.pop((mission_id,node.node_id),None)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 195,
+      "end_line": 203,
+      "signature": "def query_execution(self, robot_id, execution_id, version=2):",
+      "sha256": "23ee9b4c23cf22f9e40ee00fd4ed7d0dbedff9372f504a6025f18c55d90cb0b0",
+      "excerpt": " 195      def query_execution(self, robot_id, execution_id, version=2):\n 196          from embodied_interfaces.srv import GetExecution,GetExecutionV3,GetExecutionV4,GetExecutionV5\n 197          kinds={2:GetExecution,3:GetExecutionV3,4:GetExecutionV4,5:GetExecutionV5}\n 198          if version not in kinds:raise ValueError('TASK_CAPABILITY_VERSION_UNSUPPORTED')\n 199          client = (self.execution_clients.get(robot_id) if version==2\n 200                    else self.versioned_execution_clients.get((robot_id,version)))\n 201          if client is None or not client.service_is_ready():\n 202              return None\n 203          return client.call_async(kinds[version].Request(execution_id=execution_id))",
+      "id": "execution-query",
+      "path": "src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py",
+      "symbol": "RobotClients.query_execution",
+      "before": {
+        "line": 195,
+        "end_line": 203,
+        "signature": "def query_execution(self, robot_id, execution_id, version=2):",
+        "sha256": "23ee9b4c23cf22f9e40ee00fd4ed7d0dbedff9372f504a6025f18c55d90cb0b0",
+        "excerpt": " 195      def query_execution(self, robot_id, execution_id, version=2):\n 196          from embodied_interfaces.srv import GetExecution,GetExecutionV3,GetExecutionV4,GetExecutionV5\n 197          kinds={2:GetExecution,3:GetExecutionV3,4:GetExecutionV4,5:GetExecutionV5}\n 198          if version not in kinds:raise ValueError('TASK_CAPABILITY_VERSION_UNSUPPORTED')\n 199          client = (self.execution_clients.get(robot_id) if version==2\n 200                    else self.versioned_execution_clients.get((robot_id,version)))\n 201          if client is None or not client.service_is_ready():\n 202              return None\n 203          return client.call_async(kinds[version].Request(execution_id=execution_id))",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 1,
+      "end_line": 7,
+      "signature": "GetExecutionV5",
+      "sha256": "891d1f32bbfa84a306a6f75ec3ea10284d12e6e5b62bbf5ecd299994547fa246",
+      "excerpt": "   1  string execution_id\n   2  ---\n   3  bool found\n   4  bool terminal\n   5  embodied_interfaces/CapabilityFeedbackV2 feedback\n   6  embodied_interfaces/CapabilityResultV2 result\n   7  string action_goal_uuid",
+      "id": "execution-query-1",
+      "path": "src/embodied_interfaces/srv/GetExecutionV5.srv",
+      "symbol": "GetExecutionV5",
+      "before": {
+        "line": 1,
+        "end_line": 7,
+        "signature": "GetExecutionV5",
+        "sha256": "891d1f32bbfa84a306a6f75ec3ea10284d12e6e5b62bbf5ecd299994547fa246",
+        "excerpt": "   1  string execution_id\n   2  ---\n   3  bool found\n   4  bool terminal\n   5  embodied_interfaces/CapabilityFeedbackV2 feedback\n   6  embodied_interfaces/CapabilityResultV2 result\n   7  string action_goal_uuid",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 37,
+      "end_line": 40,
+      "signature": "def snapshot(self, robot_ids, required_fields, *, max_age_ns=MAX_AGE_NS):",
+      "sha256": "cf7505ac0a40503ba26d0151b1f2502290bf2ff84cbad9375c4a2304cd5b36bc",
+      "excerpt": "  37      def snapshot(self, robot_ids, required_fields, *, max_age_ns=MAX_AGE_NS):\n  38          with self._lock:\n  39              return current_snapshot(self.facts, self.instances, robot_ids, required_fields,\n  40                                      self.clock_ns(), max_age_ns)",
+      "id": "context-facts",
+      "path": "src/system_app/system_app/modules/context_store/runtime.py",
+      "symbol": "ContextStore.snapshot",
+      "before": {
+        "line": 37,
+        "end_line": 40,
+        "signature": "def snapshot(self, robot_ids, required_fields, *, max_age_ns=MAX_AGE_NS):",
+        "sha256": "cf7505ac0a40503ba26d0151b1f2502290bf2ff84cbad9375c4a2304cd5b36bc",
+        "excerpt": "  37      def snapshot(self, robot_ids, required_fields, *, max_age_ns=MAX_AGE_NS):\n  38          with self._lock:\n  39              return current_snapshot(self.facts, self.instances, robot_ids, required_fields,\n  40                                      self.clock_ns(), max_age_ns)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 33,
+      "end_line": 35,
+      "signature": "def update_fact(self, fact):",
+      "sha256": "cf7505ac0a40503ba26d0151b1f2502290bf2ff84cbad9375c4a2304cd5b36bc",
+      "excerpt": "  33      def update_fact(self, fact):\n  34          with self._lock:\n  35              return fact_updates.update_fact(self.facts, self.instances, self.retired_epochs, fact)",
+      "id": "context-facts-1",
+      "path": "src/system_app/system_app/modules/context_store/runtime.py",
+      "symbol": "ContextStore.update_fact",
+      "before": {
+        "line": 33,
+        "end_line": 35,
+        "signature": "def update_fact(self, fact):",
+        "sha256": "cf7505ac0a40503ba26d0151b1f2502290bf2ff84cbad9375c4a2304cd5b36bc",
+        "excerpt": "  33      def update_fact(self, fact):\n  34          with self._lock:\n  35              return fact_updates.update_fact(self.facts, self.instances, self.retired_epochs, fact)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 121,
+      "end_line": 161,
+      "signature": "def admit(self, request, plan):",
+      "sha256": "7360463a0aa1cb0f6d6686a18ea96a7a6909b79a82dc1df41cd5044c07d54b76",
+      "excerpt": " 121      def admit(self, request, plan):\n 122          request_json, plan_json = dumps(asdict(request)), dumps(asdict(plan))\n 123          with self.lock, self.db:\n 124              old = self.db.execute('SELECT * FROM missions WHERE request_id=?', (request.request_id,)).fetchone()\n 125              if old is not None:\n 126                  from embodied_core.mission_serialization import parse_plan\n 127                  old_plan=dumps(asdict(parse_plan(loads(old['plan_json']))))\n 128                  if old['request_json'] != request_json or old_plan != plan_json:\n 129                      raise ValueError('REQUEST_CONFLICT')\n 130                  return self.get(old['mission_id']), False\n 131              task = next((node.assignment for node in plan.nodes if isinstance(node,RobotAssignmentNode)),None)\n 132              mission_id = str(uuid4())\n 133              if plan.mission_id:\n 134                  raise ValueError('MISSION_ID_ASSIGNED_ON_ADMISSION')\n 135              multi = len(plan.nodes) > 1 or task is None\n 136              view = MissionView(mission_id, request.request_id, plan.plan_id, plan.revision,\n 137                                 'MULTI' if multi else task.robot_id,\n 138                                 plan.plan_id if multi else task.assignment_id, 'DISPATCHING',\n 139                                 node_states={node.node_id: {'state': 'PENDING', 'reason': ''}\n 140                                              for node in plan.nodes})\n 141              try:\n 142                  self.db.execute('INSERT INTO missions VALUES (?,?,?,?,?,?,?)',\n 143                      (mission_id, request.request_id, 'MULTI' if multi else task.robot_id,\n 144                       request.request_id if multi else task.request_id,\n 145                       request_json, plan_json, dumps(asdict(view))))\n 146                  for node in plan.nodes:\n 147                      if isinstance(node,PerceptionAssignmentNode):\n 148                          provider = node.robot_id+':'+node.instance_id+':'+node.sensor_id\n 149                          self.db.execute('INSERT INTO mission_perception VALUES (?,?,?,?)',\n 150                              (mission_id,node.node_id,provider,node.request_id))\n 151                          continue\n 152                      if isinstance(node,EquipmentAssignmentNode):",
+      "id": "mission-records",
+      "path": "src/system_app/system_app/modules/team_runtime/infrastructure/storage/missions.py",
+      "symbol": "MissionRepository.admit",
+      "before": {
+        "line": 121,
+        "end_line": 161,
+        "signature": "def admit(self, request, plan):",
+        "sha256": "7360463a0aa1cb0f6d6686a18ea96a7a6909b79a82dc1df41cd5044c07d54b76",
+        "excerpt": " 121      def admit(self, request, plan):\n 122          request_json, plan_json = dumps(asdict(request)), dumps(asdict(plan))\n 123          with self.lock, self.db:\n 124              old = self.db.execute('SELECT * FROM missions WHERE request_id=?', (request.request_id,)).fetchone()\n 125              if old is not None:\n 126                  from embodied_core.mission_serialization import parse_plan\n 127                  old_plan=dumps(asdict(parse_plan(loads(old['plan_json']))))\n 128                  if old['request_json'] != request_json or old_plan != plan_json:\n 129                      raise ValueError('REQUEST_CONFLICT')\n 130                  return self.get(old['mission_id']), False\n 131              task = next((node.assignment for node in plan.nodes if isinstance(node,RobotAssignmentNode)),None)\n 132              mission_id = str(uuid4())\n 133              if plan.mission_id:\n 134                  raise ValueError('MISSION_ID_ASSIGNED_ON_ADMISSION')\n 135              multi = len(plan.nodes) > 1 or task is None\n 136              view = MissionView(mission_id, request.request_id, plan.plan_id, plan.revision,\n 137                                 'MULTI' if multi else task.robot_id,\n 138                                 plan.plan_id if multi else task.assignment_id, 'DISPATCHING',\n 139                                 node_states={node.node_id: {'state': 'PENDING', 'reason': ''}\n 140                                              for node in plan.nodes})\n 141              try:\n 142                  self.db.execute('INSERT INTO missions VALUES (?,?,?,?,?,?,?)',\n 143                      (mission_id, request.request_id, 'MULTI' if multi else task.robot_id,\n 144                       request.request_id if multi else task.request_id,\n 145                       request_json, plan_json, dumps(asdict(view))))\n 146                  for node in plan.nodes:\n 147                      if isinstance(node,PerceptionAssignmentNode):\n 148                          provider = node.robot_id+':'+node.instance_id+':'+node.sensor_id\n 149                          self.db.execute('INSERT INTO mission_perception VALUES (?,?,?,?)',\n 150                              (mission_id,node.node_id,provider,node.request_id))\n 151                          continue\n 152                      if isinstance(node,EquipmentAssignmentNode):",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 251,
+      "end_line": 269,
+      "signature": "def update(self, mission_id, *, progress=None, resolved_claims=(), release_evidence_ref='', project_completion=False, **changes):",
+      "sha256": "7360463a0aa1cb0f6d6686a18ea96a7a6909b79a82dc1df41cd5044c07d54b76",
+      "excerpt": " 251      def update(self, mission_id, *, progress=None, resolved_claims=(), release_evidence_ref='', project_completion=False, **changes):\n 252          with self.lock, self.db:\n 253              value = self.view_dict(mission_id)\n 254              prior_state=value['state']\n 255              value.update({key: asdict(val) if is_dataclass(val) and not isinstance(val, type) else val\n 256                            for key, val in changes.items()})\n 257              self.db.execute('UPDATE missions SET view_json=? WHERE mission_id=?', (dumps(value), mission_id))\n 258              if value['state']!=prior_state:\n 259                  self._append_progress(mission_id,dict(kind='MISSION_STATE_CHANGED',payload=dict(\n 260                      state=value['state'],reason=value.get('reason',''))),'mission:'+str(uuid4()))\n 261              if progress is not None:\n 262                  self._append_progress(mission_id, *progress)\n 263              if project_completion or (progress is not None and progress[0].get('kind') in ('NODE_SUCCEEDED','NODE_CANCELED','NODE_FAILED','NODE_UNKNOWN')):\n 264                  self._project_completion(mission_id)\n 265              if resolved_claims:\n 266                  for record in self.open_obligations(()):\n 267                      if self.obligation_claim_key(record) in resolved_claims:\n 268                          self._resolve_obligation(record['obligation_id'],release_evidence_ref)\n 269          return self.get(mission_id)",
+      "id": "mission-records-1",
+      "path": "src/system_app/system_app/modules/team_runtime/infrastructure/storage/missions.py",
+      "symbol": "MissionRepository.update",
+      "before": {
+        "line": 251,
+        "end_line": 269,
+        "signature": "def update(self, mission_id, *, progress=None, resolved_claims=(), release_evidence_ref='', project_completion=False, **changes):",
+        "sha256": "7360463a0aa1cb0f6d6686a18ea96a7a6909b79a82dc1df41cd5044c07d54b76",
+        "excerpt": " 251      def update(self, mission_id, *, progress=None, resolved_claims=(), release_evidence_ref='', project_completion=False, **changes):\n 252          with self.lock, self.db:\n 253              value = self.view_dict(mission_id)\n 254              prior_state=value['state']\n 255              value.update({key: asdict(val) if is_dataclass(val) and not isinstance(val, type) else val\n 256                            for key, val in changes.items()})\n 257              self.db.execute('UPDATE missions SET view_json=? WHERE mission_id=?', (dumps(value), mission_id))\n 258              if value['state']!=prior_state:\n 259                  self._append_progress(mission_id,dict(kind='MISSION_STATE_CHANGED',payload=dict(\n 260                      state=value['state'],reason=value.get('reason',''))),'mission:'+str(uuid4()))\n 261              if progress is not None:\n 262                  self._append_progress(mission_id, *progress)\n 263              if project_completion or (progress is not None and progress[0].get('kind') in ('NODE_SUCCEEDED','NODE_CANCELED','NODE_FAILED','NODE_UNKNOWN')):\n 264                  self._project_completion(mission_id)\n 265              if resolved_claims:\n 266                  for record in self.open_obligations(()):\n 267                      if self.obligation_claim_key(record) in resolved_claims:\n 268                          self._resolve_obligation(record['obligation_id'],release_evidence_ref)\n 269          return self.get(mission_id)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 20,
+      "end_line": 28,
+      "signature": "def activate(self, prepare_id):",
+      "sha256": "531ce6bb62b3cf93a89f3820c3545fe7d74c65149868632be606920ea4f4d488",
+      "excerpt": "  20      def activate(self, prepare_id):\n  21          if prepare_id != self.prepared or not prepare_id or self.lease:\n  22              raise ValueError(\"INVALID_PREPARE\")\n  23          self.lease = str(uuid4())\n  24          self.owner = prepare_id\n  25          self.prepared = None\n  26          self.capability_id = ''\n  27          self.base_adjustment_allowed = False\n  28          return self.lease",
+      "id": "motion-lease",
+      "path": "src/robot_app/robot_app/modules/motion_coordinator/runtime.py",
+      "symbol": "MotionCoordinator.activate",
+      "before": {
+        "line": 20,
+        "end_line": 28,
+        "signature": "def activate(self, prepare_id):",
+        "sha256": "531ce6bb62b3cf93a89f3820c3545fe7d74c65149868632be606920ea4f4d488",
+        "excerpt": "  20      def activate(self, prepare_id):\n  21          if prepare_id != self.prepared or not prepare_id or self.lease:\n  22              raise ValueError(\"INVALID_PREPARE\")\n  23          self.lease = str(uuid4())\n  24          self.owner = prepare_id\n  25          self.prepared = None\n  26          self.capability_id = ''\n  27          self.base_adjustment_allowed = False\n  28          return self.lease",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 30,
+      "end_line": 36,
+      "signature": "def transfer(self, lease, new_execution_id):",
+      "sha256": "531ce6bb62b3cf93a89f3820c3545fe7d74c65149868632be606920ea4f4d488",
+      "excerpt": "  30      def transfer(self, lease, new_execution_id):\n  31          require_lease(lease, self.lease, 'INVALID_LEASE_TRANSFER')\n  32          if not isinstance(new_execution_id, str) or not new_execution_id:\n  33              raise ValueError('INVALID_LEASE_TRANSFER')\n  34          self.owner = new_execution_id\n  35          self.base_adjustment_allowed = False\n  36          return lease",
+      "id": "motion-lease-1",
+      "path": "src/robot_app/robot_app/modules/motion_coordinator/runtime.py",
+      "symbol": "MotionCoordinator.transfer",
+      "before": {
+        "line": 30,
+        "end_line": 36,
+        "signature": "def transfer(self, lease, new_execution_id):",
+        "sha256": "531ce6bb62b3cf93a89f3820c3545fe7d74c65149868632be606920ea4f4d488",
+        "excerpt": "  30      def transfer(self, lease, new_execution_id):\n  31          require_lease(lease, self.lease, 'INVALID_LEASE_TRANSFER')\n  32          if not isinstance(new_execution_id, str) or not new_execution_id:\n  33              raise ValueError('INVALID_LEASE_TRANSFER')\n  34          self.owner = new_execution_id\n  35          self.base_adjustment_allowed = False\n  36          return lease",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 113,
+      "end_line": 148,
+      "signature": "def submit_trajectory(self, trajectory, lease, *, compliance=None):",
+      "sha256": "ab024b463edd3038211c62c379737db684c9ed818c4256dfd8bd4d2ac8a26a2e",
+      "excerpt": " 113      def submit_trajectory(self, trajectory, lease, *, compliance=None):\n 114          with self._backend_lock(), self.lock:\n 115              self._admit_motion()\n 116              self.gateway.check_lease(lease)\n 117              validate_trajectory(trajectory)\n 118              if self.trajectory_sampler is not None or self.reference is not None:\n 119                  raise ValueError('MOTION_BUSY: active reference')\n 120              if not self.joint_names or not self.trajectory_joints:\n 121                  raise ValueError('TRAJECTORY_PROFILE_UNAVAILABLE')\n 122              if not set(trajectory.joint_names) <= self.trajectory_joints:\n 123                  raise ValueError('TRAJECTORY_JOINT_FORBIDDEN')\n 124              if (any((trajectory.points[0].velocities, trajectory.points[0].torques,\n 125                       trajectory.points[0].accelerations)) and\n 126                      not getattr(self.gateway.backend, 'supports_dynamic_trajectory', False)):\n 127                  raise ValueError('TRAJECTORY_DYNAMICS_UNSUPPORTED')\n 128              if trajectory.execution_id in self.trajectory_progress:\n 129                  raise ValueError('RECORDED_EXECUTION_NO_REPLAY')\n 130              if trajectory.revision != 0:\n 131                  raise ValueError('TRAJECTORY_REVISION_ORDER')\n 132              now_ns = self.clock_ns()\n 133              if trajectory.valid_until_ns is not None and now_ns >= trajectory.valid_until_ns:\n 134                  raise ValueError('TRAJECTORY_EXPIRED')\n 135              sampler = TrajectorySampler(trajectory, start_ns=now_ns)\n 136              first = sampler.sample(sampler.start_ns)\n 137              reference = MotionReference('JOINT_REFERENCE', first.positions,\n 138                  joint_names=trajectory.joint_names, velocities=first.velocities,\n 139                  accelerations=first.accelerations, torques=first.torques)\n 140              receipt = self.gateway.write(reference, lease)\n 141              self.trajectory_sampler, self.reference, self.lease = sampler, reference, lease\n 142              self.active_compliance = compliance\n 143              self.arrival_since_ns = None\n 144              self.end_reference_ns = None",
+      "id": "action-trajectory",
+      "path": "src/robot_app/robot_app/modules/action_executor/runtime.py",
+      "symbol": "ActionExecutor.submit_trajectory",
+      "before": {
+        "line": 113,
+        "end_line": 148,
+        "signature": "def submit_trajectory(self, trajectory, lease, *, compliance=None):",
+        "sha256": "ab024b463edd3038211c62c379737db684c9ed818c4256dfd8bd4d2ac8a26a2e",
+        "excerpt": " 113      def submit_trajectory(self, trajectory, lease, *, compliance=None):\n 114          with self._backend_lock(), self.lock:\n 115              self._admit_motion()\n 116              self.gateway.check_lease(lease)\n 117              validate_trajectory(trajectory)\n 118              if self.trajectory_sampler is not None or self.reference is not None:\n 119                  raise ValueError('MOTION_BUSY: active reference')\n 120              if not self.joint_names or not self.trajectory_joints:\n 121                  raise ValueError('TRAJECTORY_PROFILE_UNAVAILABLE')\n 122              if not set(trajectory.joint_names) <= self.trajectory_joints:\n 123                  raise ValueError('TRAJECTORY_JOINT_FORBIDDEN')\n 124              if (any((trajectory.points[0].velocities, trajectory.points[0].torques,\n 125                       trajectory.points[0].accelerations)) and\n 126                      not getattr(self.gateway.backend, 'supports_dynamic_trajectory', False)):\n 127                  raise ValueError('TRAJECTORY_DYNAMICS_UNSUPPORTED')\n 128              if trajectory.execution_id in self.trajectory_progress:\n 129                  raise ValueError('RECORDED_EXECUTION_NO_REPLAY')\n 130              if trajectory.revision != 0:\n 131                  raise ValueError('TRAJECTORY_REVISION_ORDER')\n 132              now_ns = self.clock_ns()\n 133              if trajectory.valid_until_ns is not None and now_ns >= trajectory.valid_until_ns:\n 134                  raise ValueError('TRAJECTORY_EXPIRED')\n 135              sampler = TrajectorySampler(trajectory, start_ns=now_ns)\n 136              first = sampler.sample(sampler.start_ns)\n 137              reference = MotionReference('JOINT_REFERENCE', first.positions,\n 138                  joint_names=trajectory.joint_names, velocities=first.velocities,\n 139                  accelerations=first.accelerations, torques=first.torques)\n 140              receipt = self.gateway.write(reference, lease)\n 141              self.trajectory_sampler, self.reference, self.lease = sampler, reference, lease\n 142              self.active_compliance = compliance\n 143              self.arrival_since_ns = None\n 144              self.end_reference_ns = None",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 46,
+      "end_line": 50,
+      "signature": "def write(self, command, lease):",
+      "sha256": "99a6cd4a2a840b6c575b5077d729da53d2fd4035d8b96d848d37c737d0a0afd6",
+      "excerpt": "  46      def write(self, command, lease):\n  47          self.check_lease(lease)\n  48          from .application.write import write\n  49          from .infrastructure.backend_port import validate_base_velocity\n  50          return write(self, command, lease, validate_base_velocity)",
+      "id": "body-command",
+      "path": "src/robot_app/robot_app/modules/body_gateway/runtime.py",
+      "symbol": "BodyGateway.write",
+      "before": {
+        "line": 46,
+        "end_line": 50,
+        "signature": "def write(self, command, lease):",
+        "sha256": "99a6cd4a2a840b6c575b5077d729da53d2fd4035d8b96d848d37c737d0a0afd6",
+        "excerpt": "  46      def write(self, command, lease):\n  47          self.check_lease(lease)\n  48          from .application.write import write\n  49          from .infrastructure.backend_port import validate_base_velocity\n  50          return write(self, command, lease, validate_base_velocity)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 148,
+      "end_line": 177,
+      "signature": "def start(self,request,execution_id,lease):",
+      "sha256": "b462401192fb14d0300c6df06ac0f28de543d713208c1e04fcd22dd951dbadf2",
+      "excerpt": " 148      def start(self,request,execution_id,lease):\n 149          self.prerun()\n 150          if self.active is not None or self.future is not None:\n 151              raise ValueError('NAVIGATION_BUSY')\n 152          ready,reasons=self.get_readiness(request.capability_id)\n 153          if not ready:\n 154              raise ValueError('NAVIGATION_NOT_READY: '+','.join(reasons))\n 155          from robot_app.modules.navigation_runtime.contracts.requirements import missing_support\n 156          self.runtime.profile_bindings.require_model(self.inputs.robot.description.identity)\n 157          self.runtime.profile_bindings.semantic(request.capability_id,request.goal.execution_profile)\n 158          missing = missing_support(self.inputs.robot.description,request.capability_id,request.goal)\n 159          if missing:\n 160              raise ValueError('NAVIGATION_NOT_READY: '+','.join(missing))\n 161          now=self.clock()\n 162          self.pending_start = (request, lease)\n 163          if self.station_transition is None:\n 164              self._begin_start(now)\n 165          else:\n 166              self.station_transition.begin(request, lease)\n 167          self.arrival_condition=('measured_heading_arrival' if request.goal.goal_kind=='heading'\n 168                                  else 'measured_position_arrival')\n 169          self.last_applied_visualization=None\n 170          self.active,self.deadline=execution_id,now+request.timeout_s\n 171          self.next_solve=now\n 172          self.frame_wait_since=None\n 173          feedback=ExecutionFeedback(request.context,execution_id,request.capability_id,\n 174              'RUNNING','planning',(),Stamp(monotonic_ns(),'provider.monotonic'),\n 175              self.origin,self.origin,'',request.goal.execution_profile,'','NONE')\n 176          self.feedback[execution_id]=feedback\n 177          return feedback",
+      "id": "nav-provider",
+      "path": "src/robot_app/robot_app/modules/navigation_runtime/runtime.py",
+      "symbol": "NavigationRuntime.start",
+      "before": {
+        "line": 148,
+        "end_line": 177,
+        "signature": "def start(self,request,execution_id,lease):",
+        "sha256": "b462401192fb14d0300c6df06ac0f28de543d713208c1e04fcd22dd951dbadf2",
+        "excerpt": " 148      def start(self,request,execution_id,lease):\n 149          self.prerun()\n 150          if self.active is not None or self.future is not None:\n 151              raise ValueError('NAVIGATION_BUSY')\n 152          ready,reasons=self.get_readiness(request.capability_id)\n 153          if not ready:\n 154              raise ValueError('NAVIGATION_NOT_READY: '+','.join(reasons))\n 155          from robot_app.modules.navigation_runtime.contracts.requirements import missing_support\n 156          self.runtime.profile_bindings.require_model(self.inputs.robot.description.identity)\n 157          self.runtime.profile_bindings.semantic(request.capability_id,request.goal.execution_profile)\n 158          missing = missing_support(self.inputs.robot.description,request.capability_id,request.goal)\n 159          if missing:\n 160              raise ValueError('NAVIGATION_NOT_READY: '+','.join(missing))\n 161          now=self.clock()\n 162          self.pending_start = (request, lease)\n 163          if self.station_transition is None:\n 164              self._begin_start(now)\n 165          else:\n 166              self.station_transition.begin(request, lease)\n 167          self.arrival_condition=('measured_heading_arrival' if request.goal.goal_kind=='heading'\n 168                                  else 'measured_position_arrival')\n 169          self.last_applied_visualization=None\n 170          self.active,self.deadline=execution_id,now+request.timeout_s\n 171          self.next_solve=now\n 172          self.frame_wait_since=None\n 173          feedback=ExecutionFeedback(request.context,execution_id,request.capability_id,\n 174              'RUNNING','planning',(),Stamp(monotonic_ns(),'provider.monotonic'),\n 175              self.origin,self.origin,'',request.goal.execution_profile,'','NONE')\n 176          self.feedback[execution_id]=feedback\n 177          return feedback",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 116,
+      "end_line": 126,
+      "signature": "def start(self, request, execution_id, lease):",
+      "sha256": "60f1359dfe8f6bb42c00c3f09bec306c061df927119c2f1ac96b9d9af9692886",
+      "excerpt": " 116      def start(self, request, execution_id, lease):\n 117          from .application.execution.start import start\n 118          with self.lock:\n 119              if self._closing or self._closed:\n 120                  raise ValueError('MANIPULATION_CLOSED')\n 121              if self.active is not None:\n 122                  raise ValueError('MANIPULATION_BUSY')\n 123              if self.recovery.phase == 'WAITING':\n 124                  raise ValueError('MANIPULATION_RECOVERY_WAITING')\n 125              request = resolve_request(self, request)\n 126              return start(self, request, execution_id, lease)",
+      "id": "manip-provider",
+      "path": "src/robot_app/robot_app/modules/manipulation_runtime/runtime.py",
+      "symbol": "ManipulationRuntime.start",
+      "before": {
+        "line": 116,
+        "end_line": 126,
+        "signature": "def start(self, request, execution_id, lease):",
+        "sha256": "60f1359dfe8f6bb42c00c3f09bec306c061df927119c2f1ac96b9d9af9692886",
+        "excerpt": " 116      def start(self, request, execution_id, lease):\n 117          from .application.execution.start import start\n 118          with self.lock:\n 119              if self._closing or self._closed:\n 120                  raise ValueError('MANIPULATION_CLOSED')\n 121              if self.active is not None:\n 122                  raise ValueError('MANIPULATION_BUSY')\n 123              if self.recovery.phase == 'WAITING':\n 124                  raise ValueError('MANIPULATION_RECOVERY_WAITING')\n 125              request = resolve_request(self, request)\n 126              return start(self, request, execution_id, lease)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 80,
+      "end_line": 125,
+      "signature": "def start(self, request, execution_id, lease):",
+      "sha256": "a1aab0ed5f7e1a43deb1d99b7a116630689aa24cf8566a577a1038cbaa034603",
+      "excerpt": "  80      def start(self, request, execution_id, lease):\n  81          with self.lock:\n  82              if self.closed or self.closing:\n  83                  raise ValueError('SPATIAL_CLOSED')\n  84              if request.capability_id == 'spatial.relocalize':\n  85                  return start_recovery(self, request, execution_id, lease)\n  86              if self.active is not None:\n  87                  raise ValueError('SPATIAL_BUSY')\n  88              if lease is not None or request.capability_id not in self.capabilities:\n  89                  raise ValueError('SPATIAL_REQUEST_INVALID')\n  90              operation = (self.mapping if request.capability_id == 'spatial.build_map'\n  91                           else self.localizer_factory(request.goal.map_ref))\n  92              pose = request.goal.initial_pose\n  93              if operation is not self.mapping and pose is not None and pose.frame_id != 'map':\n  94                  raise ValueError('LOCALIZATION_INITIAL_FRAME_INVALID')\n  95              self.operation = operation\n  96              try:\n  97                  if operation is self.mapping:\n  98                      operation.start(request.goal.output_map_id)\n  99                  else:\n 100                      if pose is not None:\n 101                          operation.initial_pose = (0., *pose.position, *pose.orientation_xyzw)\n 102                      operation.start()\n 103                      if self.revision_setter is not None:\n 104                          self.revision_setter(request.goal.map_ref.version)\n 105                  if self.pose_tracker is not None:\n 106                      self.pose_tracker.latest = self.pose_tracker.quality = None\n 107                  if self.navigation_reset is not None:\n 108                      self.navigation_reset('SPATIAL_SESSION_STARTED')\n 109              except BaseException as error:\n 110                  try:\n 111                      operation.abort() if operation is self.mapping else operation.stop()",
+      "id": "spatial-provider",
+      "path": "src/robot_app/robot_app/modules/spatial_runtime/runtime.py",
+      "symbol": "SpatialRuntime.start",
+      "before": {
+        "line": 80,
+        "end_line": 125,
+        "signature": "def start(self, request, execution_id, lease):",
+        "sha256": "a1aab0ed5f7e1a43deb1d99b7a116630689aa24cf8566a577a1038cbaa034603",
+        "excerpt": "  80      def start(self, request, execution_id, lease):\n  81          with self.lock:\n  82              if self.closed or self.closing:\n  83                  raise ValueError('SPATIAL_CLOSED')\n  84              if request.capability_id == 'spatial.relocalize':\n  85                  return start_recovery(self, request, execution_id, lease)\n  86              if self.active is not None:\n  87                  raise ValueError('SPATIAL_BUSY')\n  88              if lease is not None or request.capability_id not in self.capabilities:\n  89                  raise ValueError('SPATIAL_REQUEST_INVALID')\n  90              operation = (self.mapping if request.capability_id == 'spatial.build_map'\n  91                           else self.localizer_factory(request.goal.map_ref))\n  92              pose = request.goal.initial_pose\n  93              if operation is not self.mapping and pose is not None and pose.frame_id != 'map':\n  94                  raise ValueError('LOCALIZATION_INITIAL_FRAME_INVALID')\n  95              self.operation = operation\n  96              try:\n  97                  if operation is self.mapping:\n  98                      operation.start(request.goal.output_map_id)\n  99                  else:\n 100                      if pose is not None:\n 101                          operation.initial_pose = (0., *pose.position, *pose.orientation_xyzw)\n 102                      operation.start()\n 103                      if self.revision_setter is not None:\n 104                          self.revision_setter(request.goal.map_ref.version)\n 105                  if self.pose_tracker is not None:\n 106                      self.pose_tracker.latest = self.pose_tracker.quality = None\n 107                  if self.navigation_reset is not None:\n 108                      self.navigation_reset('SPATIAL_SESSION_STARTED')\n 109              except BaseException as error:\n 110                  try:\n 111                      operation.abort() if operation is self.mapping else operation.stop()",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 131,
+      "end_line": 149,
+      "signature": "def refresh(self):",
+      "sha256": "23ee9b4c23cf22f9e40ee00fd4ed7d0dbedff9372f504a6025f18c55d90cb0b0",
+      "excerpt": " 131      def refresh(self):\n 132          from embodied_interfaces.srv import GetCapabilities, GetEmbodimentStatus\n 133          self.context.refresh()\n 134          now = time.monotonic_ns()\n 135          for robot_id, legacy in self.catalog_clients.items():\n 136              typed=self.embodiment_clients[robot_id]\n 137              client=typed if robot_id in self.bound_contexts or typed.service_is_ready() else legacy\n 138              old = self.pending.get(robot_id)\n 139              if old and now - old[2] > 3_000_000_000:\n 140                  self.pending.pop(robot_id)\n 141                  old[0].cancel()\n 142              robot = self.node.registry.describe(robot_id)\n 143              if robot_id in self.pending or not robot.online or not client.service_is_ready():\n 144                  continue\n 145              request=GetEmbodimentStatus.Request() if client is typed else GetCapabilities.Request()\n 146              future = client.call_async(request)\n 147              self.pending[robot_id] = future, robot.instance_id, now\n 148              future.add_done_callback(lambda done, rid=robot_id, iid=robot.instance_id:\n 149                                       self._capabilities(rid, iid, done))",
+      "id": "robot-catalog",
+      "path": "src/system_app/system_app/modules/team_runtime/infrastructure/ros/clients.py",
+      "symbol": "RobotClients.refresh",
+      "before": {
+        "line": 131,
+        "end_line": 149,
+        "signature": "def refresh(self):",
+        "sha256": "23ee9b4c23cf22f9e40ee00fd4ed7d0dbedff9372f504a6025f18c55d90cb0b0",
+        "excerpt": " 131      def refresh(self):\n 132          from embodied_interfaces.srv import GetCapabilities, GetEmbodimentStatus\n 133          self.context.refresh()\n 134          now = time.monotonic_ns()\n 135          for robot_id, legacy in self.catalog_clients.items():\n 136              typed=self.embodiment_clients[robot_id]\n 137              client=typed if robot_id in self.bound_contexts or typed.service_is_ready() else legacy\n 138              old = self.pending.get(robot_id)\n 139              if old and now - old[2] > 3_000_000_000:\n 140                  self.pending.pop(robot_id)\n 141                  old[0].cancel()\n 142              robot = self.node.registry.describe(robot_id)\n 143              if robot_id in self.pending or not robot.online or not client.service_is_ready():\n 144                  continue\n 145              request=GetEmbodimentStatus.Request() if client is typed else GetCapabilities.Request()\n 146              future = client.call_async(request)\n 147              self.pending[robot_id] = future, robot.instance_id, now\n 148              future.add_done_callback(lambda done, rid=robot_id, iid=robot.instance_id:\n 149                                       self._capabilities(rid, iid, done))",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 269,
+      "end_line": 284,
+      "signature": "def verified(self, mission_id, report):",
+      "sha256": "c00138b28419d0470d32dcb6bdfa3dbd330261b5ba1aa083777e0f74e10d0b75",
+      "excerpt": " 269      def verified(self, mission_id, report):\n 270          with self.lock:\n 271              if self.closed:\n 272                  return\n 273              view = self.get(mission_id)\n 274              changes = {'verification': asdict(report)}\n 275              if view.state == 'CANCELING':\n 276                  changes.update(state='CANCELED',reason='CANCELED_AFTER_CURRENT_NODE_VERIFICATION')\n 277              elif view.state != 'NEEDS_ATTENTION' and ((view.result is not None and view.result.status == 'SUCCEEDED') or\n 278                      (view.node_states and all(row['state'] == 'SUCCEEDED' for row in view.node_states.values()))):\n 279                  changes['state'] = {'SATISFIED': 'SUCCEEDED', 'UNSATISFIED': 'FAILED',\n 280                                      'UNKNOWN': 'COMPLETED_UNVERIFIED'}[report.verdict]\n 281                  changes['reason'] = report.reason or ('GOAL_' + report.verdict)\n 282              self.repository.update(mission_id, project_completion=True, **changes)\n 283              if self.on_verification is not None:\n 284                  self.on_verification(mission_id, \"mission\", report)",
+      "id": "team-verdict",
+      "path": "src/system_app/system_app/modules/team_runtime/runtime.py",
+      "symbol": "TeamRuntime.verified",
+      "before": {
+        "line": 269,
+        "end_line": 284,
+        "signature": "def verified(self, mission_id, report):",
+        "sha256": "c00138b28419d0470d32dcb6bdfa3dbd330261b5ba1aa083777e0f74e10d0b75",
+        "excerpt": " 269      def verified(self, mission_id, report):\n 270          with self.lock:\n 271              if self.closed:\n 272                  return\n 273              view = self.get(mission_id)\n 274              changes = {'verification': asdict(report)}\n 275              if view.state == 'CANCELING':\n 276                  changes.update(state='CANCELED',reason='CANCELED_AFTER_CURRENT_NODE_VERIFICATION')\n 277              elif view.state != 'NEEDS_ATTENTION' and ((view.result is not None and view.result.status == 'SUCCEEDED') or\n 278                      (view.node_states and all(row['state'] == 'SUCCEEDED' for row in view.node_states.values()))):\n 279                  changes['state'] = {'SATISFIED': 'SUCCEEDED', 'UNSATISFIED': 'FAILED',\n 280                                      'UNKNOWN': 'COMPLETED_UNVERIFIED'}[report.verdict]\n 281                  changes['reason'] = report.reason or ('GOAL_' + report.verdict)\n 282              self.repository.update(mission_id, project_completion=True, **changes)\n 283              if self.on_verification is not None:\n 284                  self.on_verification(mission_id, \"mission\", report)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 79,
+      "end_line": 86,
+      "signature": "def query(self, query):",
+      "sha256": "65fee2563511b2a5ce1b7accfe3cb7867c22548cf1f554d2aa068896a2f6d9b6",
+      "excerpt": "  79      def query(self, query):\n  80          if not isinstance(query, str):\n  81              return self._query(query)\n  82          rows = self._query(MemoryQuery(query))\n  83          return [dict(key=row.entity_refs[0] if row.entity_refs else row.record_id,\n  84                       text=row.text + \" [来源: \" + row.source_uri + \"; 类型: \" + row.kind\n  85                       + (\"; 历史语义位置，不作为实时定位\" if row.semantic_pose else \"\") + \"]\",\n  86                       origin=row.origin) for row in rows]",
+      "id": "knowledge-query",
+      "path": "src/system_app/system_app/modules/knowledge_memory/runtime.py",
+      "symbol": "KnowledgeMemory.query",
+      "before": {
+        "line": 79,
+        "end_line": 86,
+        "signature": "def query(self, query):",
+        "sha256": "65fee2563511b2a5ce1b7accfe3cb7867c22548cf1f554d2aa068896a2f6d9b6",
+        "excerpt": "  79      def query(self, query):\n  80          if not isinstance(query, str):\n  81              return self._query(query)\n  82          rows = self._query(MemoryQuery(query))\n  83          return [dict(key=row.entity_refs[0] if row.entity_refs else row.record_id,\n  84                       text=row.text + \" [来源: \" + row.source_uri + \"; 类型: \" + row.kind\n  85                       + (\"; 历史语义位置，不作为实时定位\" if row.semantic_pose else \"\") + \"]\",\n  86                       origin=row.origin) for row in rows]",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 23,
+      "end_line": 79,
+      "signature": "def chat(self, messages, *, purpose, max_tokens, temperature, timeout, output_schema, on_event=None):",
+      "sha256": "6a31135fad4c5553780e1a594198414081a981ad37646eeaa31e27838cb869bd",
+      "excerpt": "  23      def chat(self, messages, *, purpose, max_tokens, temperature, timeout, output_schema, on_event=None):\n  24          if purpose != 'system-team-plan' or not 1 <= max_tokens <= 1024 or not 0 < timeout <= 60:\n  25              raise ValueError('SYSTEM_MODEL_REQUEST_OUT_OF_SCOPE')\n  26          call_id = uuid4().hex\n  27          request = ModelRequest(request_id=call_id, caller_id='system-agent',\n  28              purpose=purpose, scope='system-planning', model_ref=self.model_ref,\n  29              profile_revision=self.profile_revision, timeout_ms=int(timeout * 1000),\n  30              session_id=call_id, turn_epoch=0, trace_id=call_id,\n  31              messages=tuple(messages), max_output_tokens=max_tokens,\n  32              generation={'temperature': temperature, 'enable_thinking': False}, output_schema=output_schema)\n  33          self.last_result = None\n  34          with self._lock:\n  35              self._active_request = call_id\n  36  \n  37          async def complete():\n  38              started, last_progress, first, chars = time.monotonic(), 0., True, 0\n  39              emit = on_event or (lambda event: None)\n  40              emit(dict(stage='model_requested', model_request_id=call_id))\n  41              async with AsyncModelClient(self.endpoint, token=self.token,\n  42                                          transport=self.transport) as client:\n  43                  async for event in client.stream(request):\n  44                      now = time.monotonic()\n  45                      stage = None\n  46                      if event.kind == 'accepted':\n  47                          stage = 'model_accepted'\n  48                      elif event.kind == 'text_delta' and event.delta:\n  49                          chars += len(event.delta)\n  50                          if first:\n  51                              stage, first = 'model_first_token', False\n  52                          elif now-last_progress >= .25:\n  53                              stage = 'model_progress'\n  54                      elif event.kind == 'completed':",
+      "id": "planning-model",
+      "path": "src/system_app/system_app/modules/team_planner/infrastructure/model_gateway/planning_client.py",
+      "symbol": "SystemGatewayLLM.chat",
+      "before": {
+        "line": 23,
+        "end_line": 79,
+        "signature": "def chat(self, messages, *, purpose, max_tokens, temperature, timeout, output_schema, on_event=None):",
+        "sha256": "6a31135fad4c5553780e1a594198414081a981ad37646eeaa31e27838cb869bd",
+        "excerpt": "  23      def chat(self, messages, *, purpose, max_tokens, temperature, timeout, output_schema, on_event=None):\n  24          if purpose != 'system-team-plan' or not 1 <= max_tokens <= 1024 or not 0 < timeout <= 60:\n  25              raise ValueError('SYSTEM_MODEL_REQUEST_OUT_OF_SCOPE')\n  26          call_id = uuid4().hex\n  27          request = ModelRequest(request_id=call_id, caller_id='system-agent',\n  28              purpose=purpose, scope='system-planning', model_ref=self.model_ref,\n  29              profile_revision=self.profile_revision, timeout_ms=int(timeout * 1000),\n  30              session_id=call_id, turn_epoch=0, trace_id=call_id,\n  31              messages=tuple(messages), max_output_tokens=max_tokens,\n  32              generation={'temperature': temperature, 'enable_thinking': False}, output_schema=output_schema)\n  33          self.last_result = None\n  34          with self._lock:\n  35              self._active_request = call_id\n  36  \n  37          async def complete():\n  38              started, last_progress, first, chars = time.monotonic(), 0., True, 0\n  39              emit = on_event or (lambda event: None)\n  40              emit(dict(stage='model_requested', model_request_id=call_id))\n  41              async with AsyncModelClient(self.endpoint, token=self.token,\n  42                                          transport=self.transport) as client:\n  43                  async for event in client.stream(request):\n  44                      now = time.monotonic()\n  45                      stage = None\n  46                      if event.kind == 'accepted':\n  47                          stage = 'model_accepted'\n  48                      elif event.kind == 'text_delta' and event.delta:\n  49                          chars += len(event.delta)\n  50                          if first:\n  51                              stage, first = 'model_first_token', False\n  52                          elif now-last_progress >= .25:\n  53                              stage = 'model_progress'\n  54                      elif event.kind == 'completed':",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 136,
+      "end_line": 174,
+      "signature": "def start(self,request,execution_id,lease):",
+      "sha256": "ce506e8a53339294c1e85dce0b835b8b42254fcaa73f1d16ec8089c72e2422ca",
+      "excerpt": " 136      def start(self,request,execution_id,lease):\n 137          if lease is not None:raise ValueError('COORDINATION_MOTION_LEASE_FORBIDDEN')\n 138          with self.lock:\n 139              pending=self._check(request);g=request.goal;ref=g.peer_binding_ref\n 140              if pending is None:\n 141                  if ref in self.v0_channels:\n 142                      v0=self.v0_channels[ref]\n 143                      v0.last_run_id=request.context.run_id\n 144                      if g.sync_id.endswith('.inspect_pick1.peer'):\n 145                          v0.active_cmd=None;v0.state_cmd=-1;v0.stage='idle'\n 146                          v0.attached=False;v0.placed=False;v0.next_expected=1\n 147                          v0.reason='持续发送0等待真机抓取第1件到位(1)'\n 148                          v0.ready_active=True\n 149                          v0.transport.update_v0(v0.state_payload(),observer_raw=v0.observer_payload())\n 150                          step0='DISPATCHED'\n 151                      elif g.sync_id.endswith('.inspect_swap.peer'):\n 152                          step0='INSPECT_SEND_2'\n 153                      elif g.sync_id.endswith('.inspect_finish.peer'):\n 154                          step0='INSPECT_SEND_4'\n 155                      else:\n 156                          step0=('COMPLETE_RETURN' if (g.command==0 and v0.awaiting_return)\n 157                                 else ('COMPLETE_MOVE' if g.command==2 else 'WAIT_CMD'))\n 158                      pending=_Pending(request,(v0.session,v0.reset_count),v0_step=step0)\n 159                      self._record('coordination_dispatch_reserved',pending)\n 160                      self.pending[ref]=pending;self.used[(ref,g.sync_id)]=pending\n 161                      if not v0.ready_active:\n 162                          v0.ready_active=True\n 163                          if pending.v0_step=='WAIT_CMD':\n 164                              v0.transport.update_v0(v0.state_payload(),observer_raw=v0.observer_payload())\n 165                  else:\n 166                      stamp=self.states[ref]\n 167                      pending=_Pending(request,(stamp['session'],stamp['reset_count']))",
+      "id": "coord-provider",
+      "path": "src/robot_app/robot_app/modules/coordination_runtime/runtime.py",
+      "symbol": "CoordinationRuntime.start",
+      "before": {
+        "line": 136,
+        "end_line": 174,
+        "signature": "def start(self,request,execution_id,lease):",
+        "sha256": "ce506e8a53339294c1e85dce0b835b8b42254fcaa73f1d16ec8089c72e2422ca",
+        "excerpt": " 136      def start(self,request,execution_id,lease):\n 137          if lease is not None:raise ValueError('COORDINATION_MOTION_LEASE_FORBIDDEN')\n 138          with self.lock:\n 139              pending=self._check(request);g=request.goal;ref=g.peer_binding_ref\n 140              if pending is None:\n 141                  if ref in self.v0_channels:\n 142                      v0=self.v0_channels[ref]\n 143                      v0.last_run_id=request.context.run_id\n 144                      if g.sync_id.endswith('.inspect_pick1.peer'):\n 145                          v0.active_cmd=None;v0.state_cmd=-1;v0.stage='idle'\n 146                          v0.attached=False;v0.placed=False;v0.next_expected=1\n 147                          v0.reason='持续发送0等待真机抓取第1件到位(1)'\n 148                          v0.ready_active=True\n 149                          v0.transport.update_v0(v0.state_payload(),observer_raw=v0.observer_payload())\n 150                          step0='DISPATCHED'\n 151                      elif g.sync_id.endswith('.inspect_swap.peer'):\n 152                          step0='INSPECT_SEND_2'\n 153                      elif g.sync_id.endswith('.inspect_finish.peer'):\n 154                          step0='INSPECT_SEND_4'\n 155                      else:\n 156                          step0=('COMPLETE_RETURN' if (g.command==0 and v0.awaiting_return)\n 157                                 else ('COMPLETE_MOVE' if g.command==2 else 'WAIT_CMD'))\n 158                      pending=_Pending(request,(v0.session,v0.reset_count),v0_step=step0)\n 159                      self._record('coordination_dispatch_reserved',pending)\n 160                      self.pending[ref]=pending;self.used[(ref,g.sync_id)]=pending\n 161                      if not v0.ready_active:\n 162                          v0.ready_active=True\n 163                          if pending.v0_step=='WAIT_CMD':\n 164                              v0.transport.update_v0(v0.state_payload(),observer_raw=v0.observer_payload())\n 165                  else:\n 166                      stamp=self.states[ref]\n 167                      pending=_Pending(request,(stamp['session'],stamp['reset_count']))",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 1,
+      "end_line": 5,
+      "signature": "ExecuteCapabilityV5",
+      "sha256": "d259846c4c97e6fcdfbe73952cb081b9f796c1487e357d988513c2916f3120b0",
+      "excerpt": "   1  embodied_interfaces/CapabilityRequestV5 request\n   2  ---\n   3  embodied_interfaces/CapabilityResultV2 result\n   4  ---\n   5  embodied_interfaces/CapabilityFeedbackV2 feedback",
+      "id": "capability-wire",
+      "path": "src/embodied_interfaces/action/ExecuteCapabilityV5.action",
+      "symbol": "ExecuteCapabilityV5",
+      "before": {
+        "line": 1,
+        "end_line": 5,
+        "signature": "ExecuteCapabilityV5",
+        "sha256": "d259846c4c97e6fcdfbe73952cb081b9f796c1487e357d988513c2916f3120b0",
+        "excerpt": "   1  embodied_interfaces/CapabilityRequestV5 request\n   2  ---\n   3  embodied_interfaces/CapabilityResultV2 result\n   4  ---\n   5  embodied_interfaces/CapabilityFeedbackV2 feedback",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 27,
+      "end_line": 40,
+      "signature": "def __init__(self, node, robot, prefix):",
+      "sha256": "62a703b282e23888647a811fedc50046d08a46835a1b6a20f1508dd7e114d84e",
+      "excerpt": "  27      def __init__(self, node, robot, prefix):\n  28          self.node, self.robot = node, robot\n  29          self.goal_ids = {}\n  30          callbacks = ReentrantCallbackGroup()\n  31          self.action = ActionServer(node, self.action_type, prefix + '/execute_capability'+self.suffix,\n  32              execute_callback=self.execute, goal_callback=self.goal,\n  33              cancel_callback=lambda _: CancelResponse.ACCEPT, callback_group=callbacks)\n  34          if self.version == 2:\n  35              self.capabilities = node.create_service(GetCapabilities,\n  36                  prefix + '/get_capabilities', self.get_capabilities, callback_group=callbacks)\n  37          self.assessment = node.create_service(self.assessment_type,\n  38              prefix + '/assess_capability'+self.suffix, self.assess, callback_group=callbacks)\n  39          self.execution = node.create_service(self.query_type,\n  40              prefix + '/get_execution'+self.suffix, self.get_execution, callback_group=callbacks)",
+      "id": "capability-endpoint",
+      "path": "src/robot_app/robot_app/capability_ros_node.py",
+      "symbol": "CapabilityEndpoints.__init__",
+      "before": {
+        "line": 27,
+        "end_line": 40,
+        "signature": "def __init__(self, node, robot, prefix):",
+        "sha256": "62a703b282e23888647a811fedc50046d08a46835a1b6a20f1508dd7e114d84e",
+        "excerpt": "  27      def __init__(self, node, robot, prefix):\n  28          self.node, self.robot = node, robot\n  29          self.goal_ids = {}\n  30          callbacks = ReentrantCallbackGroup()\n  31          self.action = ActionServer(node, self.action_type, prefix + '/execute_capability'+self.suffix,\n  32              execute_callback=self.execute, goal_callback=self.goal,\n  33              cancel_callback=lambda _: CancelResponse.ACCEPT, callback_group=callbacks)\n  34          if self.version == 2:\n  35              self.capabilities = node.create_service(GetCapabilities,\n  36                  prefix + '/get_capabilities', self.get_capabilities, callback_group=callbacks)\n  37          self.assessment = node.create_service(self.assessment_type,\n  38              prefix + '/assess_capability'+self.suffix, self.assess, callback_group=callbacks)\n  39          self.execution = node.create_service(self.query_type,\n  40              prefix + '/get_execution'+self.suffix, self.get_execution, callback_group=callbacks)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
+    },
+    {
+      "line": 8,
+      "end_line": 16,
+      "signature": "class CapabilityEndpointsV5(CapabilityEndpoints):",
+      "sha256": "e6c41601cb867e1789e8ff464e2506bd42f1293424f0e186af08c505b64ab7d3",
+      "excerpt": "   8  class CapabilityEndpointsV5(CapabilityEndpoints):\n   9      action_type=ExecuteCapabilityV5\n  10      query_type=GetExecutionV5\n  11      assessment_type=AssessCapabilityV5\n  12      version=5\n  13      suffix='_v5'\n  14      decode=staticmethod(mapping.from_request_wire)\n  15      encode_feedback=staticmethod(mapping.to_feedback_wire)\n  16      encode_result=staticmethod(mapping.to_result_wire)",
+      "id": "capability-v5-binding",
+      "path": "src/robot_app/robot_app/capability_ros_v5.py",
+      "symbol": "CapabilityEndpointsV5",
+      "before": {
+        "line": 8,
+        "end_line": 16,
+        "signature": "class CapabilityEndpointsV5(CapabilityEndpoints):",
+        "sha256": "e6c41601cb867e1789e8ff464e2506bd42f1293424f0e186af08c505b64ab7d3",
+        "excerpt": "   8  class CapabilityEndpointsV5(CapabilityEndpoints):\n   9      action_type=ExecuteCapabilityV5\n  10      query_type=GetExecutionV5\n  11      assessment_type=AssessCapabilityV5\n  12      version=5\n  13      suffix='_v5'\n  14      decode=staticmethod(mapping.from_request_wire)\n  15      encode_feedback=staticmethod(mapping.to_feedback_wire)\n  16      encode_result=staticmethod(mapping.to_result_wire)",
+        "commit": "2e01958b0922a52d7110882264bd45934b5a07e8"
+      }
     }
   ],
   "presentation": {
@@ -2858,5 +4106,1110 @@
         "支持追溯和结论"
       ]
     ]
+  },
+  "software_architecture": {
+    "revision": "software-interfaces-v1",
+    "product_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+    "source_method": "P8 固定 commit 的只读 git archive；没有切换或修改远端工作区",
+    "modules": [
+      {
+        "id": "interaction",
+        "name": "SystemTaskNode / BroadcastScheduler",
+        "folder": "interaction_runtime",
+        "owner": "SystemApp",
+        "role": "把文字/语音接成规划、澄清、确认和可理解的反馈。",
+        "decision": "解释请求和事实；不自行判定全场目标成功。",
+        "change": "拒绝 reason、进度措辞等已整理。",
+        "interfaces": [
+          "receipt",
+          "broadcast"
+        ],
+        "changes": [
+          "interaction",
+          "progress"
+        ]
+      },
+      {
+        "id": "jobs",
+        "name": "SystemPlanJobs / BusinessSessions",
+        "folder": "team_planner/lifecycle",
+        "owner": "SystemApp",
+        "role": "组织规划作业、业务阶段和澄清输入。",
+        "decision": "保存绑定来源；普通选机与执行确认仍按原合同。",
+        "change": "业务选机和经核验 Planning Skill 输入接续。",
+        "interfaces": [
+          "business",
+          "plan-jobs"
+        ],
+        "changes": [
+          "binding"
+        ]
+      },
+      {
+        "id": "planning",
+        "name": "PlanningService / 工装编译函数",
+        "folder": "team_planner",
+        "owner": "SystemApp",
+        "role": "构造并固定计划；工装业务内容回到已有编译层。",
+        "decision": "核定 plan_id、revision、hash、原工序与提交条件。",
+        "change": "选择/轮次/物料/预览职责从生命周期实现中移到已有编译实现。",
+        "interfaces": [
+          "planning",
+          "preview",
+          "compiler-load",
+          "compiler-draft",
+          "selection",
+          "production",
+          "plan-execute",
+          "factory-stages"
+        ],
+        "changes": [
+          "planning"
+        ]
+      },
+      {
+        "id": "context",
+        "name": "PlanningContext / ContextStore",
+        "folder": "team_planner + context_store",
+        "owner": "SystemApp",
+        "role": "为本次规划与核验组织当前事实、目录和相关历史参考。",
+        "decision": "区分当前事实、进度与历史知识。",
+        "change": "知识资格复用；业务绑定包经目录验证进入输入。",
+        "interfaces": [
+          "context",
+          "context-memory",
+          "context-facts"
+        ],
+        "changes": [
+          "context"
+        ]
+      },
+      {
+        "id": "team",
+        "name": "TeamRuntime / AssignmentCallbacks",
+        "folder": "team_runtime",
+        "owner": "SystemApp",
+        "role": "全场依赖、资源、节点分派、作用域控制与任务状态。",
+        "decision": "何时分派与推进；验收结论由 TeamVerifier 提供。",
+        "change": "单机控制、实际终止与剩余责任的语义保持明确。",
+        "interfaces": [
+          "control",
+          "team-submit",
+          "team-dispatch",
+          "assignment-callbacks",
+          "team-verdict"
+        ],
+        "changes": [
+          "control"
+        ]
+      },
+      {
+        "id": "repository",
+        "name": "MissionRepository",
+        "folder": "team_runtime/infrastructure/storage",
+        "owner": "SystemApp",
+        "role": "保存任务、进度、控制和剩余责任事实。",
+        "decision": "持久化与对账；不自行发明成功判据。",
+        "change": "沿用原仓库与身份关联；本页补全解释。",
+        "interfaces": [
+          "mission-records"
+        ],
+        "changes": []
+      },
+      {
+        "id": "transport",
+        "name": "RobotClients / ROS 公开协议",
+        "folder": "team_runtime/infrastructure/ros + embodied_interfaces",
+        "owner": "SystemApp ↔ RobotApp",
+        "role": "连接、分派、能力目录、反馈与能力结果查询。",
+        "decision": "选择正确 wire 版本并校验在线/实例/模型身份。",
+        "change": "沿用原公开入口；未建立新 HTTP/Action 总控。",
+        "interfaces": [
+          "robot-send",
+          "assignment-wire",
+          "execution-query",
+          "robot-catalog",
+          "capability-wire"
+        ],
+        "changes": []
+      },
+      {
+        "id": "local",
+        "name": "LocalTaskRuntime",
+        "folder": "local_task_runtime",
+        "owner": "RobotApp",
+        "role": "接收一个已编译 Assignment，并按依赖推进单机步骤。",
+        "decision": "单步条件、执行结果、恢复与持物交接。",
+        "change": "原执行链沿用；不在本机另生成任务图。",
+        "interfaces": [
+          "robot-admission",
+          "local-advance"
+        ],
+        "changes": []
+      },
+      {
+        "id": "router",
+        "name": "CapabilityRouter",
+        "folder": "local_task_runtime/lifecycle/router.py",
+        "owner": "RobotApp",
+        "role": "将一个类型化能力请求交给对应 provider。",
+        "decision": "readiness、request/execution 身份、租约与结果归属。",
+        "change": "原能力路由沿用；TaskRuntime 与 Router 是不同职责。",
+        "interfaces": [
+          "capability-route"
+        ],
+        "changes": []
+      },
+      {
+        "id": "nav",
+        "name": "NavigationRuntime",
+        "folder": "navigation_runtime",
+        "owner": "RobotApp",
+        "role": "兑现领域能力；组织原算法、传感器/地图与执行反馈。",
+        "decision": "本领域 readiness、执行反馈和原失败原因。",
+        "change": "沿用原领域实现；未因 Harness 整理重写算法。",
+        "interfaces": [
+          "nav-provider"
+        ],
+        "changes": []
+      },
+      {
+        "id": "manip",
+        "name": "ManipulationRuntime",
+        "folder": "manipulation_runtime",
+        "owner": "RobotApp",
+        "role": "兑现领域能力；组织原算法、传感器/地图与执行反馈。",
+        "decision": "本领域 readiness、执行反馈和原失败原因。",
+        "change": "沿用原领域实现；未因 Harness 整理重写算法。",
+        "interfaces": [
+          "manip-provider"
+        ],
+        "changes": []
+      },
+      {
+        "id": "spatial",
+        "name": "SpatialRuntime",
+        "folder": "spatial_runtime",
+        "owner": "RobotApp",
+        "role": "兑现领域能力；组织原算法、传感器/地图与执行反馈。",
+        "decision": "本领域 readiness、执行反馈和原失败原因。",
+        "change": "沿用原领域实现；未因 Harness 整理重写算法。",
+        "interfaces": [
+          "spatial-provider"
+        ],
+        "changes": []
+      },
+      {
+        "id": "motion",
+        "name": "MotionCoordinator",
+        "folder": "motion_coordinator",
+        "owner": "RobotApp",
+        "role": "维护身体控制 owner、lease 与受限委托。",
+        "decision": "谁有权写身体，何时可以交接和释放。",
+        "change": "原控制权合同保留。",
+        "interfaces": [
+          "motion-lease"
+        ],
+        "changes": []
+      },
+      {
+        "id": "executor",
+        "name": "ActionExecutor",
+        "folder": "action_executor",
+        "owner": "RobotApp",
+        "role": "执行合法轨迹/参考，保留状态与动作结果。",
+        "decision": "轨迹与关节集合准入；原采样执行。",
+        "change": "沿用原运控实现，不扩展算法资格。",
+        "interfaces": [
+          "action-trajectory"
+        ],
+        "changes": []
+      },
+      {
+        "id": "body",
+        "name": "BodyGateway / HAL-SAL 后端",
+        "folder": "body_gateway + 本体适配",
+        "owner": "RobotApp / 本体边界",
+        "role": "将受租约约束的命令交到本体后端。",
+        "decision": "本体输入、标定、保护与设备写入。",
+        "change": "保留原边界；本轮未新增控制器。",
+        "interfaces": [
+          "body-command"
+        ],
+        "changes": []
+      },
+      {
+        "id": "verification",
+        "name": "ExecutionResults / TeamVerifier",
+        "folder": "adapters/ros + team_verifier",
+        "owner": "SystemApp",
+        "role": "结果适配器收集事实，Verifier 汇总完整任务目标。",
+        "decision": "结果属于谁由适配器核对；业务目标满足由 Verifier 判断。",
+        "change": "当前 Assignment 缓存身份与统一目标汇总。",
+        "interfaces": [
+          "results",
+          "verifier"
+        ],
+        "changes": [
+          "results"
+        ]
+      },
+      {
+        "id": "evolution",
+        "name": "PlanningExperiments / Validation / Versions",
+        "folder": "evolution_manager",
+        "owner": "SystemApp + 显式宿主机运行器",
+        "role": "记录候选、比较来源、独立资格与采用历史。",
+        "decision": "是否有资格采用；UNKNOWN 不自动变成功。",
+        "change": "冻结来源、baseline 资格、回滚、SIM 证据与工装验证接线。",
+        "interfaces": [
+          "adopt",
+          "rsi-spec",
+          "candidate-history",
+          "paired-qualification",
+          "public-validation",
+          "sim-contract",
+          "factory-spec",
+          "factory-evidence",
+          "rsi-evaluate",
+          "factory-runner",
+          "factory-lifecycle",
+          "profile-produce"
+        ],
+        "changes": [
+          "provenance",
+          "reasons",
+          "baseline",
+          "rollback",
+          "safety",
+          "factory"
+        ]
+      },
+      {
+        "id": "deployment",
+        "name": "SystemApp assembly / 原发布配置",
+        "folder": "assembly + deployment",
+        "owner": "宿主机 / 部署装配",
+        "role": "将持久配置、模型、Skill、角色身份和证据装配到原发布。",
+        "decision": "谁拥有服务与配置、何时启动/退出。",
+        "change": "启动与配置身份可追溯；本轮网页不做部署。",
+        "interfaces": [
+          "startup",
+          "paired-collect",
+          "factory-host"
+        ],
+        "changes": [
+          "startup"
+        ]
+      },
+      {
+        "id": "system-layer",
+        "name": "SystemApp",
+        "folder": "system_app",
+        "owner": "全场组织",
+        "role": "组织用户目标、计划、全场运行与业务核验。",
+        "decision": "完整任务完成由系统验收；不是 ROS 接受即完成。",
+        "change": "下图继续分解到具体类。",
+        "interfaces": [
+          "plan-jobs",
+          "plan-execute",
+          "team-submit",
+          "results",
+          "verifier"
+        ],
+        "changes": []
+      },
+      {
+        "id": "robot-layer",
+        "name": "RobotApp",
+        "folder": "robot_app",
+        "owner": "单机兑现",
+        "role": "把公开 Assignment 兑现为单机能力与可追溯结果。",
+        "decision": "单机状态和控制权；不代替全场目标核验。",
+        "change": "下图继续分解到 LocalTaskRuntime 与 Router。",
+        "interfaces": [
+          "robot-admission",
+          "local-advance",
+          "capability-route"
+        ],
+        "changes": []
+      },
+      {
+        "id": "providers",
+        "name": "Navigation / Manipulation / SpatialRuntime",
+        "folder": "领域 provider（按请求择一）",
+        "owner": "RobotApp",
+        "role": "这是三个并列领域实现，不是依次调用三个算法。",
+        "decision": "各自 readiness、算法执行和反馈。",
+        "change": "仅运动能力继续进入运控/身体写入；定位结果不走关节轨迹。",
+        "interfaces": [
+          "nav-provider",
+          "manip-provider",
+          "spatial-provider"
+        ],
+        "changes": []
+      },
+      {
+        "id": "knowledge",
+        "name": "KnowledgeMemory",
+        "folder": "knowledge_memory",
+        "owner": "SystemApp",
+        "role": "持久保存和检索有来源的历史知识。",
+        "decision": "决定记录是否符合查询范围，不决定当前现场事实。",
+        "change": "存储能力沿用；知识资格由原规划输入合同统一。",
+        "interfaces": [
+          "knowledge-query"
+        ],
+        "changes": [
+          "context"
+        ]
+      },
+      {
+        "id": "model",
+        "name": "SystemGatewayLLM",
+        "folder": "team_planner/infrastructure/model_gateway",
+        "owner": "SystemApp → 共享模型网关",
+        "role": "将受用途与预算约束的规划请求交给原模型 SDK。",
+        "decision": "校验预算、模型身份与输出来源；模型不直接执行任务。",
+        "change": "原 2048/1024 冲突已按原网关合同整理；没有放宽上限。",
+        "interfaces": [
+          "planning-model"
+        ],
+        "changes": [
+          "context"
+        ]
+      },
+      {
+        "id": "coordination",
+        "name": "CoordinationRuntime",
+        "folder": "coordination_runtime",
+        "owner": "RobotApp",
+        "role": "兑现原绑定的协同/委派能力，与导航、操作、空间分支并列。",
+        "decision": "核对绑定和对端合同；此分支不申请运动 lease。",
+        "change": "沿用原协同执行模块；未增加跨机任意接管。",
+        "interfaces": [
+          "coord-provider"
+        ],
+        "changes": []
+      }
+    ],
+    "graphs": [
+      {
+        "id": "software-overview",
+        "level": "L0 · 系统边界",
+        "title": "先看全场：谁组织，谁执行，谁验收",
+        "intro": "大框是软件职责边界；框内包含多个实际模块。跨框箭头标注公开合同，内部调用在后面逐层拆解。",
+        "height": 900,
+        "nodes": [
+          {
+            "id": "entry",
+            "module": "interaction",
+            "x": 350,
+            "y": 40,
+            "w": 500,
+            "h": 110,
+            "lines": [
+              "交互入口 · interaction_runtime",
+              "Web / 文字 / 语音 → SystemTaskNode"
+            ]
+          },
+          {
+            "id": "system",
+            "module": "system-layer",
+            "x": 350,
+            "y": 250,
+            "w": 500,
+            "h": 140,
+            "lines": [
+              "SystemApp · 全场组织",
+              "SystemPlanJobs / PlanningService / TeamRuntime",
+              "ExecutionResults / TeamVerifier"
+            ]
+          },
+          {
+            "id": "robot",
+            "module": "robot-layer",
+            "x": 350,
+            "y": 500,
+            "w": 500,
+            "h": 140,
+            "lines": [
+              "RobotApp · 单机兑现",
+              "LocalTaskRuntime → CapabilityRouter",
+              "领域 provider → 原执行链"
+            ]
+          },
+          {
+            "id": "body",
+            "module": "body",
+            "x": 350,
+            "y": 755,
+            "w": 500,
+            "h": 110,
+            "lines": [
+              "HAL / SAL · 本体适配",
+              "BodyGateway / 原模型、策略、执行器"
+            ]
+          },
+          {
+            "id": "facts",
+            "module": "context",
+            "x": 25,
+            "y": 260,
+            "w": 245,
+            "h": 160,
+            "lines": [
+              "当前事实与历史参考",
+              "PlanningContext",
+              "ContextStore",
+              "KnowledgeMemory"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "request",
+            "from_id": "entry",
+            "to_id": "system",
+            "points": "600,150 600,250",
+            "interface": "plan-jobs",
+            "label": "规划 / 澄清 / 确认",
+            "x": 620,
+            "y": 205,
+            "kind": "call"
+          },
+          {
+            "id": "assignment",
+            "from_id": "system",
+            "to_id": "robot",
+            "points": "600,390 600,500",
+            "interface": "assignment-wire",
+            "label": "ExecuteAssignment / V5",
+            "x": 620,
+            "y": 450,
+            "kind": "call"
+          },
+          {
+            "id": "command",
+            "from_id": "robot",
+            "to_id": "body",
+            "points": "600,640 600,755",
+            "interface": "body-command",
+            "label": "受租约约束的命令",
+            "x": 620,
+            "y": 705,
+            "kind": "call"
+          },
+          {
+            "id": "reply",
+            "from_id": "robot",
+            "to_id": "system",
+            "points": "850,570 1075,570 1075,320 850,320",
+            "interface": "assignment-callbacks",
+            "label": "反馈 / 终态",
+            "x": 890,
+            "y": 475,
+            "kind": "feedback"
+          },
+          {
+            "id": "context",
+            "from_id": "facts",
+            "to_id": "system",
+            "points": "270,325 350,325",
+            "interface": "context",
+            "label": "输入组织",
+            "x": 277,
+            "y": 300,
+            "kind": "data"
+          }
+        ],
+        "note": "RSI 改进是独立的证据—验证—采用闭环，不是普通任务每次必经的执行步骤。HAL/SAL 属于本体实现；Harness 通过原合同使用它。"
+      },
+      {
+        "id": "software-system",
+        "level": "L1 · SystemApp",
+        "title": "从一句任务，到固定计划与全场分派",
+        "intro": "任务语义、业务编译、版本确认、运行提交分别由原模块承担。这里按信息经过的顺序拆解，不新增软件层。",
+        "height": 530,
+        "nodes": [
+          {
+            "id": "jobs",
+            "module": "jobs",
+            "x": 40,
+            "y": 65,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "SystemPlanJobs",
+              "create / create_stage"
+            ]
+          },
+          {
+            "id": "context",
+            "module": "context",
+            "x": 450,
+            "y": 65,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "PlanningContext",
+              "context / enrich"
+            ]
+          },
+          {
+            "id": "planning",
+            "module": "planning",
+            "x": 860,
+            "y": 65,
+            "w": 300,
+            "h": 170,
+            "lines": [
+              "TeamPlanner → 工装编译",
+              "factory_full_cycle.py",
+              "workpiece_workflow.py",
+              "PlanningService 固定业务计划"
+            ]
+          },
+          {
+            "id": "execute",
+            "module": "planning",
+            "x": 860,
+            "y": 345,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "PlanningService.execute",
+              "核对 revision / hash 后提交"
+            ]
+          },
+          {
+            "id": "team",
+            "module": "team",
+            "x": 450,
+            "y": 345,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "TeamRuntime.submit",
+              "依赖、资源、节点与选机范围"
+            ]
+          },
+          {
+            "id": "repository",
+            "module": "repository",
+            "x": 40,
+            "y": 345,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "MissionRepository",
+              "任务事实、事件与责任持久化"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "input",
+            "from_id": "jobs",
+            "to_id": "context",
+            "points": "340,122 450,122",
+            "interface": "context",
+            "label": "收集本次输入",
+            "x": 355,
+            "y": 102,
+            "kind": "data"
+          },
+          {
+            "id": "compile",
+            "from_id": "context",
+            "to_id": "planning",
+            "points": "750,122 860,122",
+            "interface": "planning",
+            "label": "规划 / 编译",
+            "x": 765,
+            "y": 102,
+            "kind": "call"
+          },
+          {
+            "id": "confirm",
+            "from_id": "planning",
+            "to_id": "execute",
+            "points": "1010,235 1010,345",
+            "interface": "plan-execute",
+            "label": "READY → 用户确认版本",
+            "x": 790,
+            "y": 266,
+            "kind": "call"
+          },
+          {
+            "id": "submit",
+            "from_id": "execute",
+            "to_id": "team",
+            "points": "860,402 750,402",
+            "interface": "team-submit",
+            "label": "submit",
+            "x": 785,
+            "y": 380,
+            "kind": "call"
+          },
+          {
+            "id": "admit",
+            "from_id": "team",
+            "to_id": "repository",
+            "points": "450,402 340,402",
+            "interface": "mission-records",
+            "label": "admit / update",
+            "x": 351,
+            "y": 380,
+            "kind": "call"
+          }
+        ],
+        "note": "KnowledgeMemory 提供历史参考，SkillCatalog 核验包，ContextStore 提供当前事实；三者不是同一份状态。计划 READY 不等于已提交，更不等于动作完成。",
+        "related": [
+          "knowledge",
+          "model"
+        ]
+      },
+      {
+        "id": "software-robot",
+        "level": "L2 · RobotApp",
+        "title": "LocalTaskRuntime 推进步骤，Router 选择能力",
+        "intro": "本项目的准确类名是 LocalTaskRuntime。三个领域 provider 是并列分支；定位不会先做导航、再做操作，也不会默认进入关节轨迹。",
+        "height": 760,
+        "nodes": [
+          {
+            "id": "local",
+            "module": "local",
+            "x": 40,
+            "y": 65,
+            "w": 300,
+            "h": 140,
+            "lines": [
+              "LocalTaskRuntime",
+              "RobotNode._execute → submit",
+              "tick → dispatch.advance"
+            ]
+          },
+          {
+            "id": "router",
+            "module": "router",
+            "x": 450,
+            "y": 65,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "CapabilityRouter",
+              "execute_goal → 领域分派"
+            ]
+          },
+          {
+            "id": "motion",
+            "module": "motion",
+            "x": 860,
+            "y": 65,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "MotionCoordinator",
+              "owner / lease / transfer"
+            ]
+          },
+          {
+            "id": "nav",
+            "module": "nav",
+            "x": 40,
+            "y": 330,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "NavigationRuntime",
+              "导航领域能力"
+            ]
+          },
+          {
+            "id": "manip",
+            "module": "manip",
+            "x": 450,
+            "y": 330,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "ManipulationRuntime",
+              "操作领域能力"
+            ]
+          },
+          {
+            "id": "spatial",
+            "module": "spatial",
+            "x": 860,
+            "y": 330,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "SpatialRuntime",
+              "定位 / 建图领域能力"
+            ]
+          },
+          {
+            "id": "executor",
+            "module": "executor",
+            "x": 450,
+            "y": 600,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "ActionExecutor",
+              "原轨迹 / 参考执行"
+            ]
+          },
+          {
+            "id": "body",
+            "module": "body",
+            "x": 40,
+            "y": 600,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "BodyGateway → HAL/SAL",
+              "原本体命令写入"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "advance",
+            "from_id": "local",
+            "to_id": "router",
+            "points": "340,122 450,122",
+            "interface": "local-advance",
+            "label": "能力请求",
+            "x": 360,
+            "y": 102,
+            "kind": "call"
+          },
+          {
+            "id": "lease",
+            "from_id": "router",
+            "to_id": "motion",
+            "points": "750,122 860,122",
+            "interface": "motion-lease",
+            "label": "运动租约",
+            "x": 770,
+            "y": 102,
+            "kind": "call"
+          },
+          {
+            "id": "nav",
+            "from_id": "router",
+            "to_id": "nav",
+            "points": "550,180 550,240 190,240 190,330",
+            "interface": "nav-provider",
+            "label": "navigation.*",
+            "x": 230,
+            "y": 226,
+            "kind": "call"
+          },
+          {
+            "id": "manip",
+            "from_id": "router",
+            "to_id": "manip",
+            "points": "600,180 600,330",
+            "interface": "manip-provider",
+            "label": "manipulation.*",
+            "x": 610,
+            "y": 287,
+            "kind": "call"
+          },
+          {
+            "id": "spatial",
+            "from_id": "router",
+            "to_id": "spatial",
+            "points": "650,180 650,260 1010,260 1010,330",
+            "interface": "spatial-provider",
+            "label": "spatial.*",
+            "x": 815,
+            "y": 245,
+            "kind": "call"
+          },
+          {
+            "id": "trajectory",
+            "from_id": "manip",
+            "to_id": "executor",
+            "points": "600,445 600,600",
+            "interface": "action-trajectory",
+            "label": "操作轨迹路径",
+            "x": 615,
+            "y": 530,
+            "kind": "call"
+          },
+          {
+            "id": "nav-command",
+            "from_id": "nav",
+            "to_id": "body",
+            "points": "190,445 190,600",
+            "interface": "body-command",
+            "label": "导航身体命令",
+            "x": 205,
+            "y": 530,
+            "kind": "call"
+          },
+          {
+            "id": "write",
+            "from_id": "executor",
+            "to_id": "body",
+            "points": "450,657 340,657",
+            "interface": "body-command",
+            "label": "命令写入",
+            "x": 359,
+            "y": 635,
+            "kind": "call"
+          }
+        ],
+        "note": "这是代表性运动路径，领域实现还包含其他原控制通道。MotionCoordinator 不做规划；ActionExecutor 不决定业务成功；SpatialRuntime 通过原结果/上下文返回定位证据。 另有 coordination.* 并列委派分支，接口在下方单独列出；原设备与感知通道也按原任务节点类型分派。",
+        "related": [
+          "coordination"
+        ]
+      },
+      {
+        "id": "software-results",
+        "level": "L3 · 事实与完成",
+        "title": "谁产生结果，谁保存事实，谁确认完成",
+        "intro": "Assignment 任务回调与单步能力结果查询是两条相关但不同的反馈链。先核身份，再按完整目标验收，最后投影任务状态。",
+        "height": 540,
+        "nodes": [
+          {
+            "id": "query",
+            "module": "transport",
+            "x": 40,
+            "y": 65,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "RobotApp 能力结果查询",
+              "GetExecution / V3 / V4 / V5"
+            ]
+          },
+          {
+            "id": "results",
+            "module": "verification",
+            "x": 450,
+            "y": 65,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "ExecutionResults",
+              "当前 Assignment 的步骤结果"
+            ]
+          },
+          {
+            "id": "verifier",
+            "module": "verification",
+            "x": 860,
+            "y": 65,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "TeamVerifier.verify_mission",
+              "完整目标 / 设备与感知报告"
+            ]
+          },
+          {
+            "id": "callbacks",
+            "module": "team",
+            "x": 40,
+            "y": 345,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "AssignmentCallbacks",
+              "Action 进度与任务终态"
+            ]
+          },
+          {
+            "id": "team",
+            "module": "team",
+            "x": 450,
+            "y": 345,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "TeamRuntime.verified",
+              "按验收结论更新全场状态"
+            ]
+          },
+          {
+            "id": "repository",
+            "module": "repository",
+            "x": 860,
+            "y": 345,
+            "w": 300,
+            "h": 115,
+            "lines": [
+              "MissionRepository",
+              "保存事实 → 公共查询 / 态势"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "query",
+            "from_id": "query",
+            "to_id": "results",
+            "points": "340,122 450,122",
+            "interface": "execution-query",
+            "label": "能力回执",
+            "x": 360,
+            "y": 102,
+            "kind": "feedback"
+          },
+          {
+            "id": "verify",
+            "from_id": "results",
+            "to_id": "verifier",
+            "points": "750,122 860,122",
+            "interface": "verifier",
+            "label": "verify_mission",
+            "x": 761,
+            "y": 102,
+            "kind": "call"
+          },
+          {
+            "id": "step",
+            "from_id": "results",
+            "to_id": "team",
+            "points": "550,180 550,345",
+            "interface": "results",
+            "label": "步骤核验 / 推进",
+            "x": 365,
+            "y": 270,
+            "kind": "feedback"
+          },
+          {
+            "id": "verdict",
+            "from_id": "verifier",
+            "to_id": "team",
+            "points": "1010,180 1010,265 650,265 650,345",
+            "interface": "team-verdict",
+            "label": "VerificationReport",
+            "x": 765,
+            "y": 248,
+            "kind": "feedback"
+          },
+          {
+            "id": "callback",
+            "from_id": "callbacks",
+            "to_id": "team",
+            "points": "340,402 450,402",
+            "interface": "assignment-callbacks",
+            "label": "状态 / 原因",
+            "x": 352,
+            "y": 380,
+            "kind": "feedback"
+          },
+          {
+            "id": "store",
+            "from_id": "team",
+            "to_id": "repository",
+            "points": "750,402 860,402",
+            "interface": "mission-records",
+            "label": "持久投影",
+            "x": 772,
+            "y": 380,
+            "kind": "call"
+          }
+        ],
+        "note": "SUCCEEDED 的动作回执不是全场业务完成证明；缺目标证据仍保留 UNKNOWN / COMPLETED_UNVERIFIED。holding 与 remaining_responsibility 不因任务完成而自动清空。"
+      }
+    ],
+    "rights": [
+      {
+        "duty": "会话与对话",
+        "modules": [
+          "interaction",
+          "jobs"
+        ],
+        "owns": "接续目标、用户选机、澄清与确认；反馈原拒绝原因。",
+        "does_not": "不把“收到输入”或“计划就绪”说成机器人已经执行。",
+        "changes": [
+          "interaction",
+          "binding",
+          "progress"
+        ]
+      },
+      {
+        "duty": "当前上下文",
+        "modules": [
+          "context",
+          "repository",
+          "knowledge"
+        ],
+        "owns": "给本次规划和验收提供有来源的当前事实与任务进度。",
+        "does_not": "不把持久历史位置当作本次现场真值。",
+        "changes": [
+          "context",
+          "startup"
+        ]
+      },
+      {
+        "duty": "记忆与知识",
+        "modules": [
+          "context",
+          "planning",
+          "knowledge"
+        ],
+        "owns": "检索相关历史，核定适用性；核验业务绑定的 Skill 包。",
+        "does_not": "记忆不是命令；包引用不是核验结果。",
+        "changes": [
+          "context",
+          "binding"
+        ]
+      },
+      {
+        "duty": "规划与编译",
+        "modules": [
+          "jobs",
+          "planning",
+          "model"
+        ],
+        "owns": "把目标编成完整计划；固定版本、参数、依赖、资源与来源。",
+        "does_not": "公共生命周期不直接包办每个场景的业务构造。",
+        "changes": [
+          "planning"
+        ]
+      },
+      {
+        "duty": "执行与业务核验",
+        "modules": [
+          "team",
+          "local",
+          "router",
+          "verification"
+        ],
+        "owns": "全场分派、单机兑现、当前身份的事实收集与完整目标判定。",
+        "does_not": "不重写导航/操作算法，不绕过控制权与本体准入。",
+        "changes": [
+          "results",
+          "control"
+        ]
+      },
+      {
+        "duty": "改进与采用",
+        "modules": [
+          "evolution",
+          "deployment"
+        ],
+        "owns": "固定候选和来源，独立配对、资格判断、合法采用与回滚。",
+        "does_not": "普通任务跑通不授予 RSI 资格；本候选完整工装资格仍 UNKNOWN。",
+        "changes": [
+          "provenance",
+          "reasons",
+          "baseline",
+          "rollback",
+          "safety",
+          "factory"
+        ]
+      }
+    ],
+    "scope": "本页清单覆盖普通任务主链、关键本体执行边界及本轮 Harness 修改接口；不是全仓所有内部函数的枚举。"
   }
 }
