@@ -1,10 +1,10 @@
 {
-  "website_commit": "e8bd08752cc1a2335aa074817b7a76976bdefc14",
+  "website_commit": "83b66aba393ee2c875d0d9879b92b570c461803d",
   "snapshot_id": "snapshot.main-f08a69fee829.paper-v1",
   "paper": "2611.18359v1",
   "code": "f08a69fee82977631da3e74e834739315a14a504",
   "robot_runtime_verified": false,
-  "artifact_sha256": "344c9fbc45d7dfd7ca0b5068f3b1789a277e9fd059b4b36265c508baa23ab6e1",
+  "artifact_sha256": "00cd599f731139325e796ce71c0781b01436f805b354cbb336263394e5765c58",
   "site_files": [
     {
       "path": "site/.nojekyll",
@@ -17,13 +17,13 @@
       "bytes": 52976
     },
     {
-      "path": "site/assets/index-BySYTAKX.js",
-      "sha256": "2d6913acf7afc75e96169e8ff200a336c670f96e8b73cf61d71f8c7c9764bb31",
+      "path": "site/assets/index-S4S-8t_y.js",
+      "sha256": "46bea645b66c79d60bc9b979dc8b58cb11b637838b2622bd236d185ca9cb5de6",
       "bytes": 3021173
     },
     {
       "path": "site/build-info.json",
-      "sha256": "34a279ff3a83932a1ccc3bbcaf9d85f1964e63a2a1ee40660d51d52889d88654",
+      "sha256": "98ca7122d9d70cace91d72fe65b73abdb7889a4dfc4a9f5ef8bd365ff4af2477",
       "bytes": 239
     },
     {
@@ -137,13 +137,38 @@
       "bytes": 26211
     },
     {
+      "path": "site/candidates/harness-fcf0e4ce/candidate.json",
+      "sha256": "f5bc1ae5f2a53f6f092489b8d6de63c89b9c3cf71cb1d0f6014b857e5c42f97c",
+      "bytes": 197317
+    },
+    {
+      "path": "site/candidates/harness-fcf0e4ce/comparison.css",
+      "sha256": "a67c2c6a4408c374203404c4ff5651d8c8774036c12ec007709c5a1f66703b86",
+      "bytes": 10349
+    },
+    {
+      "path": "site/candidates/harness-fcf0e4ce/comparison.js",
+      "sha256": "9e997cc7a53394fb30fb61dff3ac5e33d16a84e0d192a7c78016cbee5bad046b",
+      "bytes": 4384
+    },
+    {
+      "path": "site/candidates/harness-fcf0e4ce/index.html",
+      "sha256": "96167a30ad2b543ace3ac0ec9ca24fc17d923ffca37402f3a8fb7d06527552b1",
+      "bytes": 53705
+    },
+    {
+      "path": "site/candidates/harness-fcf0e4ce/plan.md",
+      "sha256": "baca3dbb61c9065526c6e2afdfc13482ff8d601a981746736ffad8221227aea7",
+      "bytes": 25266
+    },
+    {
       "path": "site/credits.txt",
       "sha256": "1699c46d68e5adea026963a8c90fd1148e9f3a3c0330c5175cd93328eb69def3",
       "bytes": 287
     },
     {
       "path": "site/index.html",
-      "sha256": "c0f3de067f1a4b66ed2ed7f65cb4608e7ce499a144b8d32a3e6dbafeb5e45d88",
+      "sha256": "d7044599798673a2bcc313fdd8a57f061ee8e654a5352a3d66199f674aa8d75c",
       "bytes": 543
     },
     {
@@ -4459,6 +4484,31 @@
       "bytes": 26211
     },
     {
+      "path": "authoring/public/candidates/harness-fcf0e4ce/candidate.json",
+      "sha256": "f5bc1ae5f2a53f6f092489b8d6de63c89b9c3cf71cb1d0f6014b857e5c42f97c",
+      "bytes": 197317
+    },
+    {
+      "path": "authoring/public/candidates/harness-fcf0e4ce/comparison.css",
+      "sha256": "a67c2c6a4408c374203404c4ff5651d8c8774036c12ec007709c5a1f66703b86",
+      "bytes": 10349
+    },
+    {
+      "path": "authoring/public/candidates/harness-fcf0e4ce/comparison.js",
+      "sha256": "9e997cc7a53394fb30fb61dff3ac5e33d16a84e0d192a7c78016cbee5bad046b",
+      "bytes": 4384
+    },
+    {
+      "path": "authoring/public/candidates/harness-fcf0e4ce/index.html",
+      "sha256": "96167a30ad2b543ace3ac0ec9ca24fc17d923ffca37402f3a8fb7d06527552b1",
+      "bytes": 53705
+    },
+    {
+      "path": "authoring/public/candidates/harness-fcf0e4ce/plan.md",
+      "sha256": "baca3dbb61c9065526c6e2afdfc13482ff8d601a981746736ffad8221227aea7",
+      "bytes": 25266
+    },
+    {
       "path": "authoring/public/source-images/h02-20261130/source.h02.c01.png",
       "sha256": "b444bd5ae8191ff9a951be02a95f82375ae8a81b5910203bcd7f2839fd941281",
       "bytes": 200343
@@ -8345,8 +8395,8 @@
     },
     {
       "path": "authoring/scripts/build-harness-comparison.mjs",
-      "sha256": "76617969db81b92513037589cd5104e4b8d529e22dcbe0fe0fbf8c77c1380470",
-      "bytes": 12328
+      "sha256": "5b5830cf2f4d7bb644ecae7742b7324a0fe1e4623b37546b3829e3ed9c99725a",
+      "bytes": 14401
     },
     {
       "path": "authoring/scripts/chapter-html.mjs",
@@ -8410,7 +8460,7 @@
     },
     {
       "path": "authoring/src/components/Continuous.tsx",
-      "sha256": "1b5ca3deda7a77e0f4b49f851e2763d72677cba3559b5b5163a95c3f30aecd38",
+      "sha256": "a28c55f246117dc6051b82ffaba6ca3f76b290847bf8235d4f7ec97fbb2fd4c1",
       "bytes": 8969
     },
     {
