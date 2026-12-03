@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 const dir='public/candidates/harness-fcf0e4ce';
 const d=JSON.parse(fs.readFileSync(dir+'/candidate.json','utf8')),r=d.reader;
+const assetVersion=createHash('sha256').update(['candidate.json','comparison.js','comparison.css','reader.css'].map(name=>fs.readFileSync(dir+'/'+name)).reduce((all,bytes)=>Buffer.concat([all,bytes]),Buffer.alloc(0))).digest('hex').slice(0,12);
 const h=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const unique=(rows,key)=>assert.equal(new Set(rows.map(v=>v[key])).size,rows.length,`Duplicate ${key}`);
 for(const rows of [d.sources,d.contracts,r.duties,r.steps])unique(rows,'id');
@@ -56,5 +58,7 @@ const panelIds=new Set(['plan',...a.modules.map(m=>'module-'+m.id),...r.steps.ma
 for(const [,id]of html.matchAll(/data-panel="([^"]+)"/g))assert(panelIds.has(id),`Unknown panel ${id}`);
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'Duplicate HTML IDs');
 for(const [,id]of html.matchAll(/href="#([^"]+)"/g))assert(ids.includes(id),`Unknown anchor ${id}`);
-fs.writeFileSync(dir+'/index.html',html);
+const pinAssets=page=>page.replaceAll('href="comparison.css"',`href="comparison.css?v=${assetVersion}"`).replaceAll('href="reader.css"',`href="reader.css?v=${assetVersion}"`).replaceAll('src="comparison.js"',`src="comparison.js?v=${assetVersion}"`);
+fs.writeFileSync(dir+'/index.html',pinAssets(html));
+fs.writeFileSync(dir+'/comparison-records.html',pinAssets(fs.readFileSync(dir+'/comparison-records.html','utf8')));
 console.log(JSON.stringify({reader:r.revision,duties:r.duties.length,steps:r.steps.length,changes:covered.size,interfaces:d.contracts.length,sources:d.sources.length,software_modules:a.modules.length,software_graphs:a.graphs.length}));
