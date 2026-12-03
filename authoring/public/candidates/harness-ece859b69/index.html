@@ -1,0 +1,473 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harness 重构候选 · 风行天枢</title><link rel="stylesheet" href="candidate.css"></head><body>
+<header class="top"><a href="../../#/read/optimization?v=snapshot.main-f08a69fee829.paper-v1&anchor=optimization">具身架构图谱 · 返回原版本</a><span>候选交接 / 2026.12.02</span></header>
+<aside><strong>HARNESS REFACTOR</strong><a href="#overview">整体软件架构</a><a href="#ownership">谁负责什么</a><a href="#changes">改前与改后</a><a href="#interfaces">真实接口</a><a href="#execution">执行与验收</a><a href="#rsi">RSI 独立资格</a><a href="#integration">新场景怎样接入</a><a href="#evidence">证据与版本</a><a href="#full-plan">完整重构方案</a><p>连续向下阅读。<br>源码细节在浮窗打开；关闭后保留原位置。</p></aside>
+<main><section id="overview"><p class="eyebrow">FENGXING · TIANSHU / HARNESS CANDIDATE</p><h1>一套公共框架，<br>承接不同场景。</h1><p class="lead">保留已经跑通的工装系统，整理规划、结果、控制与证据的职责。实验室和地勤后续接入同一条公共链，不复制整套 SystemApp。</p><div class="badges"><span>独立候选 ece859b69</span><span>未合入 main</span><span class="pending">四机物理未验收</span><span class="pending">RSI UNKNOWN</span></div><div class="callout">本页只讲固定候选，不覆盖原 main-f08 / 论文 v1 页面。源码、软件检查、安装、真实模型、物理验收分层标注。</div><h2>从用户目标到真实完成</h2><p>向下是实际工作顺序。每层内部有多个模块；下图是职责与接口导读，不是新增进程或新的总控。</p>
+<div class="architecture"><article class="stage"><header><span>01</span><h3>用户提出目标</h3></header><div class="stage-body"><div class="node">文字 / 唤醒 / ASR</div><div class="connector"><span>原意图分类、选机、澄清</span><i></i></div><div class="node">SystemTaskNode / SystemPlanJobs</div></div></article><div class="vertical" aria-hidden="true"></div><article class="stage"><header><span>02</span><h3>生成并固定计划</h3></header><div class="stage-body"><div class="node">PlanningContext / SkillCatalog</div><div class="connector"><span>原模型规划与工装编译</span><i></i></div><div class="node">PlanningService · plan / revision / hash</div></div></article><div class="vertical" aria-hidden="true"></div><article class="stage"><header><span>03</span><h3>确认后组织全场</h3></header><div class="stage-body"><div class="node">TeamRuntime</div><div class="connector"><span>依赖、资源、原公开 Assignment</span><i></i></div><div class="node">RobotApp / LocalTaskRuntime</div></div></article><div class="vertical" aria-hidden="true"></div><article class="stage"><header><span>04</span><h3>兑现单机能力</h3></header><div class="stage-body"><div class="node">定位 / 导航 / 操作 / 运控 provider</div><div class="connector"><span>原控制交接与本体适配</span><i></i></div><div class="node">HAL/SAL · 实际仿真与设备</div></div></article><div class="vertical" aria-hidden="true"></div><article class="stage"><header><span>05</span><h3>回收事实，判断目标</h3></header><div class="stage-body"><div class="node">步骤事件 / GetExecution / 设备结果</div><div class="connector"><span>ExecutionResults 关联 → TeamVerifier 验收</span><i></i></div><div class="node">MissionRepository / ContextStore / 全局态势</div></div></article></div><p class="note">总图是连续流程导读，具体接口在下文查阅。第3层的 Assignment 与第5层的能力结果属于不同身份层级。线条表示上方文字所说明的调用或数据传递，不表示新的 ROS 消息类型。</p></section>
+<section id="ownership"><p class="eyebrow">RESPONSIBILITY</p><h2>SystemApp 组织全场，RobotApp 兑现单机。</h2><div class="three"><article><h3>SystemApp</h3><p>组织目标、事实、Skill、计划版本和确认；调度资源与参与者，跟踪真实任务进度。</p><p>TeamVerifier 判断业务目标，TeamRuntime 按原规则更新任务生命周期。</p></article><article><h3>RobotApp</h3><p>接收公开 Assignment，调用本机能力，处理控制交接，报告实际执行和剩余责任。</p><p>单机返回成功，不代表整个场景的目标已经完成。</p></article><article><h3>场景与本体</h3><p>场景提供业务步骤、资源、目标；HAL/SAL 适配本体、标定、传感器、策略和执行器。</p><p>不把工装专有步骤或 G1/G2/M20 差异塞进公共生命周期。</p></article></div><div class="callout">受理 ≠ 执行完成 ≠ 目标满足。取消受理也不等于已经释放物料、设备或身体控制责任。</div></section>
+<section id="changes"><p class="eyebrow">BEFORE / AFTER</p><h2>已经改变的 8 组职责</h2><p>这里列的是实际已提交变化。性能和成功率未做固定条件对照，不作提升承诺。</p><article class="change" id="change-HR03"><header><span class="tag">HR03</span><h3>场景构造回到原工装编译层</h3></header><div class="two"><div><h4>原来</h4><p>PlanningService 的计划生命周期与工装选择、轮次绑定、预览构造混在一起。</p></div><div><h4>现在</h4><p>select_factory_batch_plan、bind_factory_production 和 build_workpiece_preview 在现有工装模块提供业务内容；PlanningService 保留 TaskRequest、保存、revision/hash、续接和执行提交。</p></div></div><p class="benefit">收益：未来导览或地勤提供自己的业务构造，公共生命周期不用整份复制。没有增加插件框架。</p><p class="note">验证范围：HR02 固定输入与普通四机发布逐字节对照；原完整工序、参数、资源与 provenance 不变。</p><p class="code">提交 73c86732a / 933d7f74f</p><div class="refs"><button class="source-button" data-source="planning">源码依据 · bind_factory_batch</button><button class="source-button" data-source="selection">源码依据 · select_factory_batch_plan</button><button class="source-button" data-source="production">源码依据 · bind_factory_production</button><button class="source-button" data-source="preview">源码依据 · build_workpiece_preview</button></div></article><article class="change" id="change-HR04"><header><span class="tag">HR04</span><h3>结果有归属，完成判定有唯一责任</h3></header><div class="two"><div><h4>原来</h4><p>节点和步骤名复用时，旧 Assignment 的缓存或异步查询可能污染新轮次；全任务汇总分散在适配器与验证器。</p></div><div><h4>现在</h4><p>ExecutionResults 按当前实际派发 Assignment、能力请求和实例关联结果，移除被替换对象的缓存，保留未换机合法结果。TeamVerifier.verify_mission 统一汇总机器人及设备/感知目标。</p></div></div><p class="benefit">收益：旧回调不能把新任务写成完成；传输与缓存不再重复负责业务验收。</p><p class="note">验证范围：旧事件、旧查询、新轮次、未变 Assignment 的回归；holding、剩余责任、来源和 UNKNOWN 语义保留。</p><p class="code">提交 8a06668ad / 817b74722</p><div class="refs"><button class="source-button" data-source="results">源码依据 · _received</button><button class="source-button" data-source="result-identity">源码依据 · _store_result</button><button class="source-button" data-source="verifier">源码依据 · verify_mission</button></div></article><article class="change" id="change-HR05"><header><span class="tag">HR05</span><h3>取消后不被先前控制回执覆盖</h3></header><div class="two"><div><h4>原来</h4><p>暂停、恢复或查询已发出，取消后旧回执晚到仍可能写回 PAUSED、RUNNING 或 CONTROL_UNKNOWN。</p></div><div><h4>现在</h4><p>取消指定机器人时退役被取代的边界控制关联；旧回调失去当前身份。真正释放仍依据原控制和剩余责任。</p></div></div><p class="benefit">收益：页面和任务状态反映当前控制请求，取消受理不会被说成机器人已停止或空手。</p><p class="note">验证范围：原最小控制反例已转回归；旧共享模型/恢复夹具和语音断言已逐项结案，保留失败原件。</p><p class="code">提交 cfc4c6e65</p><div class="refs"><button class="source-button" data-source="control">源码依据 · control</button></div></article><article class="change" id="change-HR06"><header><span class="tag">HR06</span><h3>现场事实、历史知识和模型输入分清</h3></header><div class="two"><div><h4>原来</h4><p>规划层重复判断历史知识适用性，跨模块直接引用内部实现；部分澄清字段与预算声明和消费者不一致。</p></div><div><h4>现在</h4><p>KnowledgeMemory 负责知识资格并提供原函数的公开入口；PlanningContext 负责组合本次输入。澄清问题保持结构传递；普通 TeamPlanner 输出上限 1024、规划超时上限 60 秒对齐原网关用途。</p></div></div><p class="benefit">收益：不同请求复用同一知识判断，模型不会因为上游承诺了消费者拒绝的预算而在调用前失败。</p><p class="note">验证范围：合法请求进入原边界，非法请求仍拒绝；无静默截断、放宽网关或新增重试。R4 反思用途的 2048 不能与普通 TeamPlanner 用途混同。</p><p class="code">提交 bee4f7316 / b0f45ee3a / f17644f81 / 5897d1a4c / fc9700cd1 / e591acf8a</p><div class="refs"><button class="source-button" data-source="context">源码依据 · context</button><button class="source-button" data-source="knowledge">源码依据 · is_planning_knowledge</button></div></article><article class="change" id="change-HR07"><header><span class="tag">HR07</span><h3>业务绑定身份贯穿规划，试验版本不冒充可采用版本</h3></header><div class="two"><div><h4>原来</h4><p>已绑定机器人和内部包在 stage → jobs → context 中遗漏；trial 版本可能通过 rollback 变成 active。</p></div><div><h4>现在</h4><p>沿原调用链保留业务 robot_id 与 package_ref，经 SkillCatalog.get/read 核验后进入本次输入；rollback 明确拒绝 VALIDATION_TRIAL_ONLY，合法 baseline 与历史 ADOPT 回滚保留。</p></div></div><p class="benefit">收益：业务包不会因普通发现目录隐藏而丢失，也不会把传入引用当作自证；试验和正式采用的证据边界一致。</p><p class="note">验证范围：普通未选机仍澄清，错误 package/hash 仍拒绝；相关原失败已追踪，完整工装独立采用资格仍 UNKNOWN。</p><p class="code">提交 a14f109c3 / 4bb18051e / ce94b2fc8</p><div class="refs"><button class="source-button" data-source="business">源码依据 · _new_stage</button><button class="source-button" data-source="jobs">源码依据 · create_stage</button><button class="source-button" data-source="context">源码依据 · context</button><button class="source-button" data-source="rollback">源码依据 · rollback</button><button class="source-button" data-source="adopt">源码依据 · adopt</button></div></article><article class="change" id="change-HR08"><header><span class="tag">HR08</span><h3>确认拒绝说清原因，配置有持久来源</h3></header><div class="two"><div><h4>原来</h4><p>任务确认拒绝在交互层丢失具体 reason；测试设置可能被误当生产设置。</p></div><div><h4>现在</h4><p>保留原 MissionReceipt reason 与确认 plan/revision/hash，经原 task/rejected 返回。43 项原已校验默认值与 factory.operator、原 Team profile 持久保存，revision 2。</p></div></div><p class="benefit">收益：操作者能看见真实拒绝原因；重启后读取可追溯配置，而不是依赖某次测试进程的临时值。</p><p class="note">验证范围：普通 HTTP 四机计划 READY 后确认，真实拒绝 RSI_PLANNING_EQUIPMENT_EXECUTION_DISABLED 完整回传；这不是任务受理或执行成功。</p><p class="code">提交 4af1a0211；配置为候选发布资料</p><div class="refs"><button class="source-button" data-source="receipt">源码依据 · _execute_request</button></div></article><article class="change" id="change-HR09-startup"><header><span class="tag">HR09-startup</span><h3>每次启动保存自己的不可变回执</h3></header><div class="two"><div><h4>原来</h4><p>同一 data_dir 多次启动写固定 artifact_id，新的启动时间/UUID 与不可变存储冲突。</p></div><div><h4>现在</h4><p>process-memory-publication.&lt;startup_id&gt;；历史单份固定名可读，多次启动离线报告显式选择 startup-artifact-id。</p></div></div><p class="benefit">收益：保留每次启动事实和原报告引用，待确认计划可在同目录重启读回，不覆盖历史证据。</p><p class="note">验证范围：两个真实 System/HTTP 进程复用同目录，READY 计划与配置相同，两份回执均保留。未证明执行中的持物或设备责任恢复。</p><p class="code">提交 48f9a702d</p><div class="refs"><button class="source-button" data-source="startup">源码依据 · prepare_planning</button><button class="source-button" data-source="startup-report">源码依据 · startup_receipt</button></div></article><article class="change" id="change-HR09-progress"><header><span class="tag">HR09-progress</span><h3>任务进度由当前事实生成</h3></header><div class="two"><div><h4>原来</h4><p>模型读到历史规划/动作话题后，把 READY 或未知状态写成正在加工、已经就绪。</p></div><div><h4>现在</h4><p>非执行状态的进度前缀由原状态函数生成；模型只负责知识解释。明确 EXECUTING 的原路径保持。</p></div></div><p class="benefit">收益：模型生成的说明不再承担未执行进度的事实判断。未增加输出纠错器、兜底、重试或停机。</p><p class="note">验证范围：保留 3 份真实模型错误样本；最终 UNKNOWN 与 READY 两个真实模型样本通过。不是所有话题效果或物理验收。</p><p class="code">提交 566872017 → df77f6bba → 9c6d2e058 → ece859b69</p><div class="refs"><button class="source-button" data-source="broadcast">源码依据 · summarize</button></div></article></section>
+<section id="interfaces"><p class="eyebrow">PUBLIC BOUNDARIES & INTERNAL RESPONSIBILITIES</p><h2>把架构落到真实接口</h2><p>这是重构重点接口清单，包含原公开边界背后的进程内函数。内部函数不是对外新增 API。每张卡均可核对准确签名、文件位置和固定 SHA。</p><article class="contract" id="interface-planning"><h3>PlanningService.bind_factory_batch</h3><dl><dt>谁调用</dt><dd>计划作业/规划生命周期</dd><dt>流向哪里</dt><dd>现有工装编译函数 → 原计划保存/提交</dd><dt>输入</dt><dd>record、body、robots</dd><dt>输出</dt><dd>原业务绑定记录与原 TaskRequest/计划关联</dd><dt>条件 / 进度 / 失败</dt><dd>本次轮次、物料、Skill、标定按原合同；确认仍固定 revision/hash。</dd></dl><button class="source-button" data-source="planning">源码依据 · bind_factory_batch</button></article><article class="contract" id="interface-preview"><h3>build_workpiece_preview</h3><dl><dt>谁调用</dt><dd>PlanningService.prepare_workpiece</dd><dt>流向哪里</dt><dd>现有工装工作流/编译模块</dd><dt>输入</dt><dd>context、robot_id、object_id；skill、base_goals、base_goals_hash</dd><dt>输出</dt><dd>graph、summary、issues</dd><dt>条件 / 进度 / 失败</dt><dd>只构造业务预览；不取得机器人控制权，不独立保存计划。</dd></dl><button class="source-button" data-source="preview">源码依据 · build_workpiece_preview</button></article><article class="contract" id="interface-business"><h3>BusinessSessions._new_stage</h3><dl><dt>谁调用</dt><dd>原业务 tick/start 路径</dd><dt>流向哪里</dt><dd>SystemPlanJobs.create_stage</dd><dt>输入</dt><dd>已持久业务值、attempt、Planning Skill 版本</dd><dt>输出</dt><dd>保存 stage 意图并提交原规划作业</dd><dt>条件 / 进度 / 失败</dt><dd>robot_id 来自业务绑定；package_ref 必须由目录核验，不改变普通用户选机。</dd></dl><button class="source-button" data-source="business">源码依据 · _new_stage</button></article><article class="contract" id="interface-context"><h3>PlanningContext.context</h3><dl><dt>谁调用</dt><dd>SystemPlanJobs/PlanningService</dd><dt>流向哪里</dt><dd>ContextStore、SkillCatalog、KnowledgeMemory</dd><dt>输入</dt><dd>objective_text，include_memory、include_active、bound_package</dd><dt>输出</dt><dd>本次规划上下文</dd><dt>条件 / 进度 / 失败</dt><dd>现场事实和历史知识有不同来源；普通目录不因此暴露所有内部包。</dd></dl><button class="source-button" data-source="context">源码依据 · context</button></article><article class="contract" id="interface-results"><h3>ExecutionResults._received / _store_result</h3><dl><dt>谁调用</dt><dd>原 GetExecution 异步查询/步骤事件</dd><dt>流向哪里</dt><dd>TeamRuntime.step_verified、EvidenceStore、TeamVerifier</dd><dt>输入</dt><dd>当前 key、future、实际 CapabilityResult</dd><dt>输出</dt><dd>保存已核身份结果，推进原目标验证</dd><dt>条件 / 进度 / 失败</dt><dd>必须属于当前实际 Assignment、能力请求及生产实例；旧回调不能覆盖。</dd></dl><button class="source-button" data-source="results">源码依据 · _received</button></article><article class="contract" id="interface-verifier"><h3>TeamVerifier.verify_mission</h3><dl><dt>谁调用</dt><dd>ExecutionResults.report</dd><dt>流向哪里</dt><dd>原谓词 evaluate 与 provider reports</dd><dt>输入</dt><dd>goals、results、facts、provider_reports</dd><dt>输出</dt><dd>VerificationReport：verdict、goals、snapshot_id、reason</dd><dt>条件 / 进度 / 失败</dt><dd>required 失败为 UNSATISFIED，证据缺失为 UNKNOWN。任务状态终止不自动等于目标满足。</dd></dl><button class="source-button" data-source="verifier">源码依据 · verify_mission</button></article><article class="contract" id="interface-control"><h3>scoped_control.control</h3><dl><dt>谁调用</dt><dd>TeamRuntime 原作用域控制入口</dd><dt>流向哪里</dt><dd>原单机控制发送/回执、责任保存</dd><dt>输入</dt><dd>runtime、command</dd><dt>输出</dt><dd>原控制受理与后续状态</dd><dt>条件 / 进度 / 失败</dt><dd>暂停/取消受理、实际终止、holding/剩余责任分开；不新增自动关仿真。</dd></dl><button class="source-button" data-source="control">源码依据 · control</button></article><article class="contract" id="interface-receipt"><h3>SystemTaskNode._execute_request</h3><dl><dt>谁调用</dt><dd>文字/语音确认的原任务消息</dd><dt>流向哪里</dt><dd>原计划执行入口 → MissionReceipt → task/rejected</dd><dt>输入</dt><dd>确认消息及当前 plan/revision/hash</dd><dt>输出</dt><dd>原接受/拒绝消息，具体 reason</dd><dt>条件 / 进度 / 失败</dt><dd>无接受回执不宣布执行；传输未知仍按原合同。</dd></dl><button class="source-button" data-source="receipt">源码依据 · _execute_request</button></article><article class="contract" id="interface-broadcast"><h3>BroadcastScheduler.summarize</h3><dl><dt>谁调用</dt><dd>原周期播报工作流</dd><dt>流向哪里</dt><dd>原 LLMClient 和消息生成</dd><dt>输入</dt><dd>state、recent_events、mode、知识片段/llm</dd><dt>输出</dt><dd>summary，再经原 voice_speak/chat_answer</dd><dt>条件 / 进度 / 失败</dt><dd>未知、READY 进度由程序生成；模型调用成功不证明内容正确或任务完成。</dd></dl><button class="source-button" data-source="broadcast">源码依据 · summarize</button></article><article class="contract" id="interface-startup"><h3>prepare_planning</h3><dl><dt>谁调用</dt><dd>原 SystemApp 装配</dd><dt>流向哪里</dt><dd>原 EvidenceArtifacts 不可变存储</dd><dt>输入</dt><dd>node、config、args 等原装配参数</dd><dt>输出</dt><dd>带 startup_id 的进程记忆发布回执</dd><dt>条件 / 进度 / 失败</dt><dd>不自动恢复任务，不清算物料/设备/身体责任。</dd></dl><button class="source-button" data-source="startup">源码依据 · prepare_planning</button></article><article class="contract" id="interface-adopt"><h3>PlanningSkillVersions.adopt / rollback</h3><dl><dt>谁调用</dt><dd>原演化/版本 API</dd><dt>流向哪里</dt><dd>publication_proof、artifact 校验、原 active 事务</dd><dt>输入</dt><dd>候选、validation_id、expected_active；或目标历史版本</dd><dt>输出</dt><dd>采用/回滚事件与 active 版本</dd><dt>条件 / 进度 / 失败</dt><dd>ADOPT 要独立 PASS、improved、同 scope/版本/来源；trial 不得回滚采用。</dd></dl><button class="source-button" data-source="adopt">源码依据 · adopt</button></article><article class="contract" id="interface-rsi-spec"><h3>PlanningSkillValidation.request / evaluate</h3><dl><dt>谁调用</dt><dd>通用 BusinessLifecycle 的演化服务</dd><dt>流向哪里</dt><dd>PlanningMujocoPairs → 原证据存储/资格评价</dd><dt>输入</dt><dd>request_id、candidate_id；固定 validation specification</dd><dt>输出</dt><dd>独立报告 artifact；随后 publication_proof 查询</dd><dt>条件 / 进度 / 失败</dt><dd>现规格限定两目标和 OCCUPIED_RELEASE/ALL_CLEAR 配对；不等于 R4 完整工装。</dd></dl><button class="source-button" data-source="rsi-spec">源码依据 · request</button></article></section>
+<section id="execution"><p class="eyebrow">EXECUTION PLAN</p><h2>一步做什么，怎样算完成</h2><p>已完成软件步骤不重复重构。后续运行沿原发布工具、原完整任务、原物理锁与实际计数；用户要求等待地勤自然结束。</p><article class="step" id="step-C01"><header><span>C01</span><h3>冻结本次交接来源</h3><em>已完成</em></header><p>P8 原独立分支，产品 ece859b69，报告 715e25f22，起点 2e01958b；只读 fetch 最新 main e7c97096。</p><p class="acceptance"><strong>完成证明</strong>source-audit.json 的 SHA、符号和 main 差异可复核；7 个上游 Real2Sim 文件与候选修改交集为空。</p></article><article class="step" id="step-C02"><header><span>C02</span><h3>逐项结清旧失败</h3><em>已完成（已有证据复核）</em></header><p>复核 HR05 夹具/语音、HR06 七项、预算/超时、37 项冻结历史，不重复运行已通过的无关集合。</p><p class="acceptance"><strong>完成证明</strong>原450全纳入最终463；旧错误原件保留。37项历史有来源，原冻结索引仍漂移且不刷绿。</p></article><article class="step" id="step-C03"><header><span>C03</span><h3>安装与持久配置接线</h3><em>已完成（候选范围）</em></header><p>保留 app310 正常安装、继承 app312/native/模型/Skill/标定及 43 项 revision 2 设置，沿原角色发布。</p><p class="acceptance"><strong>完成证明</strong>安装31项、checker、6角色零积分通过；samecase READY计划与配置重启回读。不是活动发布采用。</p></article><article class="step" id="step-C04"><header><span>C04</span><h3>取得独立运行窗口</h3><em>等待外部会话</em></header><p>只读重查 physical.lock owner；等待地勤自然结束，再核原发布指针/退出状态和实际账户。</p><p class="acceptance"><strong>完成证明</strong>owner自然释放并保留旧case结果/计数；不关闭地勤、不抢锁、不套用旧case。</p></article><article class="step" id="step-C05"><header><span>C05</span><h3>沿原工具采用候选</h3><em>待执行</em></header><p>锁与发布身份核定后，按原 facrictl 的 plan/start 及独立case流程接入候选；先记录原指针和恢复路径。</p><p class="acceptance"><strong>完成证明</strong>同一run/epoch下原全套生产角色实际READY，持久路径和加载摘要匹配；check_only不替代运行。</p></article><article class="step" id="step-C06"><header><span>C06</span><h3>真实麦克风与播放</h3><em>待现场配合</em></header><p>届时提示用户说原唤醒词、“开始工装加工”、选择“所有机器人”，核计划后按原方式确认。</p><p class="acceptance"><strong>完成证明</strong>实际采集→唤醒→ASR→分类/澄清→完整计划→确认→公开执行；播放回执和现场可听分别记录。录音不能代替真麦克风。</p></article><article class="step" id="step-C07"><header><span>C07</span><h3>原四机完整 A→B→C→D→CH</h3><em>待执行</em></header><p>同一普通任务关联task/plan/revision/hash/mission/Assignment/execution/设备结果，保存全部工序及计数。</p><p class="acceptance"><strong>完成证明</strong>四机逐段到位、按放、设备周期、同件持有/释放/最终支撑、返航和业务目标均有真实证据；页面与终态一致。</p></article><article class="step" id="step-C08"><header><span>C08</span><h3>运行结束及问题归因</h3><em>待执行</em></header><p>按原流程由运行方结束自己的case，核实际退出/结算/角色清理；失败区分重构、基线和环境。</p><p class="acceptance"><strong>完成证明</strong>失败原件和计数不删，不自动重跑旧case，不靠改算法/门限通过。会话退出与任务完成单列。</p></article><article class="step" id="step-C09"><header><span>C09</span><h3>完整工装 RSI 独立合同</h3><em>本轮合同已细化，未实施验证器</em></header><p>分清通用两目标与 R4 九阶段/13节点/29谓词、普通四机52节点/116目标；复用 fixed_goal_results。</p><p class="acceptance"><strong>完成证明</strong>固定全目标、scope/hash、消费者、缺证项；完整公共安全证明仍无，保持UNKNOWN。</p></article><article class="step" id="step-C10"><header><span>C10</span><h3>RSI 最小接线与软件反例</h3><em>依赖 C09 证据生产合同</em></header><p>先落实公共安全/独立证据的生产者和数据覆盖，再扩展现有验证器与 R4 装配，不删两目标校验、不新建总控。</p><p class="acceptance"><strong>完成证明</strong>遗漏目标、错误来源/版本/seed、未清责任、缺安全证据均不得PASS；合法旧两目标合同不退化。</p></article><article class="step" id="step-C11"><header><span>C11</span><h3>RSI 独立配对及采用</h3><em>待独立物理资格</em></header><p>使用独立基线/候选case、原锁和账户，核相同scope/初态与真实计数；通过原 publication_proof/adopt。</p><p class="acceptance"><strong>完成证明</strong>完整独立报告实际PASS且improved、证据可读、expected_active一致才可采用；普通任务通过不补资格。</p></article><article class="step" id="step-C12"><header><span>C12</span><h3>HR10 网页与公共接入说明</h3><em>本机候选已完成，未公开发布</em></header><p>保留H02论文/main页面；新增 candidate.harness-ece859b69 独立入口、总图、改前改后、接口、验收及待办。</p><p class="acceptance"><strong>完成证明</strong>内容来源固定；不把候选当main/LIVE；旧版可访问，来源地址是文字，原始私有资料不入产物。</p></article><article class="step" id="step-C13"><header><span>C13</span><h3>最新 main 合入审阅</h3><em>文本合并审阅完成，运行结论待补</em></header><p>固定当前分支与上游差异，逐项复核公开接口/装配/普通行为。最终运行证据随审阅材料交付。</p><p class="acceptance"><strong>完成证明</strong>文件不交叉只代表文本风险低；未完成C07不签最终兼容。当前不直接合共享main、不切发布。</p></article></section>
+<section id="rsi"><p class="eyebrow">INDEPENDENT QUALIFICATION</p><h2>普通任务成功，不能替代 RSI 独立证明。</h2><p>通用 BusinessLifecycle 已绑定 PlanningSkillValidation.publication_proof。完整 R4 工装组合是另一条路径，当前没有完整工装独立验证与采用装配。</p><div class="table-wrap"><table><thead><tr><th>范围</th><th>真实目标</th><th>当前结论</th></tr></thead><tbody><tr><td>普通四机发布</td><td>52节点 / 36 Assignment / 16设备周期 / 112步骤 / 116目标</td><td>完整软件记录相同；候选物理未验收</td></tr><tr><td>R4工装</td><td>9阶段 / 13节点 / 29谓词</td><td>复用 fixed_goal_results；不是四机验收</td></tr><tr><td>通用独立验证</td><td>2目标，OCCUPIED_RELEASE / ALL_CLEAR</td><td>原合同保留；不能删除数量校验后宣称任意场景支持</td></tr></tbody></table></div><p>qualify_sources 当前仍明确缺 COMPLETE_PUBLIC_SAFETY_PROOF_UNAVAILABLE。必须先把完整公共安全证据的生产接口、覆盖范围和来源做实，再扩展现验证器；不能用“日志没有报碰撞”填零，也不能以软件检查造出 PASS。</p><div class="refs"><button class="source-button" data-source="rsi-assembly">源码依据 · prepare_factory_rsi</button><button class="source-button" data-source="business-assembly">源码依据 · prerun</button><button class="source-button" data-source="rsi-spec">源码依据 · request</button><button class="source-button" data-source="rsi-goals">源码依据 · fixed_goal_results</button><button class="source-button" data-source="rsi-qualification">源码依据 · qualify_sources</button><button class="source-button" data-source="adopt">源码依据 · adopt</button></div></section>
+<section id="integration"><p class="eyebrow">MULTI-SCENE INTEGRATION</p><h2>新场景提供内容，复用公共执行链。</h2><ol><li>定义业务目标与完成证据：到站、示意、讲解和访客继续属于导览业务。</li><li>用场景 Skill 与编译实现生成原任务模型，保留参数、依赖、资源和 provenance。</li><li>按实际机器人注册能力和 profile；provider 未装配就保持真实缺项。</li><li>经过原选机、澄清、固定版本确认、TeamRuntime 和公开 Assignment。</li><li>用真实能力与设备结果核对目标；新目标类型需要生产者和验证消费者一起接入。</li><li>独立完成场景软件、安装、公开入口、provider 和完整物理验证。</li></ol><p class="note">导览描述是接入教学，不是本分支已实现功能。实验室与地勤分支未修改，不复制 PlanningService，也不新增插件框架。</p></section>
+<section id="evidence"><p class="eyebrow">EVIDENCE & LIMITATIONS</p><h2>哪些已证明，哪些仍没有证明</h2><div class="table-wrap"><table><thead><tr><th>证据层</th><th>已取得</th><th>不能替代</th></tr></thead><tbody><tr><td>源码 / 软件</td><td>上一轮463项，包含原450；四机发布480443字节相同</td><td>全仓所有功能或完整物理</td></tr><tr><td>正常安装</td><td>31项相关检查；6角色零积分通过</td><td>活动生产角色实际联动</td></tr><tr><td>实际进程</td><td>同目录两次启动，READY计划与配置回读</td><td>执行中持物/设备责任恢复</td></tr><tr><td>真实模型</td><td>共6次请求，3份错误保留；最终2样本通过</td><td>真麦克风、播放、所有话题效果</td></tr><tr><td>物理 / RSI</td><td>本候选最终完整验收未执行；RSI UNKNOWN</td><td>不授予任何新成功或采用资格</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>保留项</th><th>状态</th><th>含义</th></tr></thead><tbody><tr><td>RUNTIME</td><td>BLOCKED</td><td>地勤持有物理锁，活动发布采用和四机实际工序尚未验收。</td></tr><tr><td>MIC</td><td>NOT_COVERED</td><td>真实麦克风/现场播放等待运行窗口和用户发声；不以合成音频替代。</td></tr><tr><td>RSI</td><td>UNKNOWN</td><td>完整工装独立公共安全、配对目标/报告/采用装配与实际证明仍缺。</td></tr><tr><td>ACTIVE_RECOVERY</td><td>NOT_COVERED</td><td>本次重启只证明READY待确认计划；执行中持物、设备与身体责任恢复未证明。</td></tr><tr><td>FROZEN</td><td>历史已核，原检查FAIL保留</td><td>37项历史授权已结清；原冻结摘要仍有漂移，409 artifacts历史验证不替代运行资格。</td></tr><tr><td>F04</td><td>保留原接口</td><td>公共摘要是否增加execution_id为演进讨论；原详细progress/received_evidence已保留关联，本轮无确证丢失，不强加字段。</td></tr><tr><td>MERGE</td><td>NOT_DONE</td><td>机器人分支未推送/合main；网站候选与机器人部署是独立发布。</td></tr></tbody></table></div><div class="identity"><p>候选产品 <code>ece859b696a64f71a55abb95aa7d2077136a9f06</code></p><p>源报告 <code>715e25f229a0bbafed907b71db438a9e80a307aa</code></p><p>重构起点 <code>2e01958b0922a52d7110882264bd45934b5a07e8</code></p><p>审阅时 main <code>e7c97096061895417113e85135c2b36398e4e2c7</code></p><p>原论文仍固定 2611.18359v1。最新 main 的7个Real2Sim变更与本分支文件交集为空；本轮未合并。</p></div></section>
+<section id="full-plan"><p class="eyebrow">COMPLETE HANDOFF</p><h2>完整重构方案</h2><p>下文与 P8 方案内容同步；路径用于核对，来源地址不做外部超链接。公开成品不含原始证据归档或私有配置。</p><div class="plan"><h1>Harness 重构完整方案与执行清单 v2.0</h1>
+<p>2026-12-02。本方案延续原 HR01–HR10，不另建 Harness、不改实验室或地勤分支。普通生产收尾与 RSI 独立改进资格分开验收。<strong>已有软件整理完成，不代表整体运行验收完成。</strong></p>
+<h2>1. 最终要交付什么</h2>
+<p>同一套 SystemApp/RobotApp 公共框架承接不同场景。场景给出业务目标、Skill/编译内容、资源与完成条件；SystemApp 固定计划和版本、组织全场执行、汇总真实结果；RobotApp 兑现本机公开能力并报告事实；HAL/SAL 保留本体、传感器、标定、策略和执行器差异。</p>
+<p>最终证明仍是用户普通入口发布任务、选择所有机器人、确认后完成原工装全工序。实验室/地勤后续接入这套接口，各自取得场景与本体资格；本轮不复制公共规划/运行模块到它们的分支。</p>
+<h2>2. 固定版本与资料位置</h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>固定身份</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>源码工作区</td>
+<td>/home/lenovo/harness-refactor/source</td>
+</tr>
+<tr>
+<td>分支</td>
+<td>codex/harness-refactor-20261130</td>
+</tr>
+<tr>
+<td>最初统一main</td>
+<td>2e01958b0922a52d7110882264bd45934b5a07e8</td>
+</tr>
+<tr>
+<td>已验证产品</td>
+<td>ece859b696a64f71a55abb95aa7d2077136a9f06</td>
+</tr>
+<tr>
+<td>本轮读取报告HEAD</td>
+<td>715e25f229a0bbafed907b71db438a9e80a307aa</td>
+</tr>
+<tr>
+<td>本轮远端main</td>
+<td>e7c97096061895417113e85135c2b36398e4e2c7</td>
+</tr>
+<tr>
+<td>最终安装</td>
+<td>/home/lenovo/harness-refactor/install-ece859b69/app310</td>
+</tr>
+<tr>
+<td>未激活角色发布</td>
+<td>/mnt/robot-data/factory-releases/harness-hr09-final-20261202/release/role-release.json</td>
+</tr>
+<tr>
+<td>上一轮完整证据</td>
+<td>/home/lenovo/harness-refactor/evidence/HR09-preparation-20261202</td>
+</tr>
+<tr>
+<td>本轮核对</td>
+<td>/home/lenovo/harness-refactor/evidence/HR10-completion-20261202</td>
+</tr>
+</tbody></table>
+<p>最新main新增7个Real2Sim文件，与候选从2e01958b起的修改文件交集为空；现有Git三参数merge-tree未报告文本冲突；新参数--write-tree不受Git2.34支持的失败原件保留。这是文本核对，未实际合并，不证明运行语义兼容。候选源码、安装、活动发布必须分别记录。日后合入新main或改代码后，不得把本次安装与物理身份自动迁给新提交。</p>
+<h2>3. 整体调用与完成责任</h2>
+<pre><code class="language-text">普通文字 / 真实语音
+  → 原分类、澄清、选机 → SystemTaskNode / SystemPlanJobs
+  → PlanningContext（当前事实 + 经核验Skill + 有来源历史知识）
+  → 原模型规划 + 场景业务编译 → PlanningService 保存计划与版本
+  → 用户确认 plan_id / revision / hash
+  → TeamRuntime（依赖、资源、设备与机器人分派）
+  → 原 ExecuteAssignment → RobotApp / LocalTaskRuntime
+  → 原定位、导航、操作、运控 provider → HAL/SAL → 实际本体/仿真
+  → 原步骤事件 / GetExecution / 设备结果
+  → ExecutionResults 关联事实 → TeamVerifier 判断固定目标
+  → MissionRepository / ContextStore → 全局态势与交互
+</code></pre>
+<p>SystemApp负责全任务组织和最终业务验收，RobotApp负责单机执行事实与本机控制责任。TeamVerifier判断目标是否满足；TeamRuntime依原规则更新生命周期；MissionRepository保存计划/任务事实。模型生成文本、Action返回、任务受理和业务成功是四件不同的事。</p>
+<p>暂停/取消受理不等于立即物理停止；设备周期结束不等于物料已取走；任务图删除不清算holding、设备、空间或身体责任。原权限、输入验证、标定与失败证据继续保留。</p>
+<h2>4. 已实施的改前、改后和收益</h2>
+<p>HR01 已固定原统一 main、独立分支及多场景职责设计；HR02 已固定普通四机行为输入、完整编译图与计划/任务/结果身份，并把软件记录与历史物理证据分开。用户明确先完成重构后再做最后物理，因此 HR02 没有为了重复取证自动重跑物理。</p>
+<p>HR03–HR07 的已证实产品修复、夹具修正和调用边界核对已完成；HR07 的完整 RSI 资格单独列入 C09–C11。HR08 已完成正常安装、候选角色接线与持久设置的软件范围；生产活动采用与最终完整运行仍进入 C04–C08。HR09 的启动身份与进度修复已完成，实际四机/麦克风仍待执行。HR10 本机候选与接入说明完成，公开发布与共享main合入未执行。</p>
+<h3>HR03：场景构造回到原工装编译层</h3>
+<ul>
+<li>原来：PlanningService 的计划生命周期与工装选择、轮次绑定、预览构造混在一起。</li>
+<li>现在：select_factory_batch_plan、bind_factory_production 和 build_workpiece_preview 在现有工装模块提供业务内容；PlanningService 保留 TaskRequest、保存、revision/hash、续接和执行提交。</li>
+<li>收益：未来导览或地勤提供自己的业务构造，公共生命周期不用整份复制。没有增加插件框架。</li>
+<li>证据范围：HR02 固定输入与普通四机发布逐字节对照；原完整工序、参数、资源与 provenance 不变。</li>
+<li>产品提交：<code>73c86732a / 933d7f74f</code>。</li>
+</ul>
+<h3>HR04：结果有归属，完成判定有唯一责任</h3>
+<ul>
+<li>原来：节点和步骤名复用时，旧 Assignment 的缓存或异步查询可能污染新轮次；全任务汇总分散在适配器与验证器。</li>
+<li>现在：ExecutionResults 按当前实际派发 Assignment、能力请求和实例关联结果，移除被替换对象的缓存，保留未换机合法结果。TeamVerifier.verify_mission 统一汇总机器人及设备/感知目标。</li>
+<li>收益：旧回调不能把新任务写成完成；传输与缓存不再重复负责业务验收。</li>
+<li>证据范围：旧事件、旧查询、新轮次、未变 Assignment 的回归；holding、剩余责任、来源和 UNKNOWN 语义保留。</li>
+<li>产品提交：<code>8a06668ad / 817b74722</code>。</li>
+</ul>
+<h3>HR05：取消后不被先前控制回执覆盖</h3>
+<ul>
+<li>原来：暂停、恢复或查询已发出，取消后旧回执晚到仍可能写回 PAUSED、RUNNING 或 CONTROL_UNKNOWN。</li>
+<li>现在：取消指定机器人时退役被取代的边界控制关联；旧回调失去当前身份。真正释放仍依据原控制和剩余责任。</li>
+<li>收益：页面和任务状态反映当前控制请求，取消受理不会被说成机器人已停止或空手。</li>
+<li>证据范围：原最小控制反例已转回归；旧共享模型/恢复夹具和语音断言已逐项结案，保留失败原件。</li>
+<li>产品提交：<code>cfc4c6e65</code>。</li>
+</ul>
+<h3>HR06：现场事实、历史知识和模型输入分清</h3>
+<ul>
+<li>原来：规划层重复判断历史知识适用性，跨模块直接引用内部实现；部分澄清字段与预算声明和消费者不一致。</li>
+<li>现在：KnowledgeMemory 负责知识资格并提供原函数的公开入口；PlanningContext 负责组合本次输入。澄清问题保持结构传递；普通 TeamPlanner 输出上限 1024、规划超时上限 60 秒对齐原网关用途。</li>
+<li>收益：不同请求复用同一知识判断，模型不会因为上游承诺了消费者拒绝的预算而在调用前失败。</li>
+<li>证据范围：合法请求进入原边界，非法请求仍拒绝；无静默截断、放宽网关或新增重试。R4 反思用途的 2048 不能与普通 TeamPlanner 用途混同。</li>
+<li>产品提交：<code>bee4f7316 / b0f45ee3a / f17644f81 / 5897d1a4c / fc9700cd1 / e591acf8a</code>。</li>
+</ul>
+<h3>HR07：业务绑定身份贯穿规划，试验版本不冒充可采用版本</h3>
+<ul>
+<li>原来：已绑定机器人和内部包在 stage → jobs → context 中遗漏；trial 版本可能通过 rollback 变成 active。</li>
+<li>现在：沿原调用链保留业务 robot_id 与 package_ref，经 SkillCatalog.get/read 核验后进入本次输入；rollback 明确拒绝 VALIDATION_TRIAL_ONLY，合法 baseline 与历史 ADOPT 回滚保留。</li>
+<li>收益：业务包不会因普通发现目录隐藏而丢失，也不会把传入引用当作自证；试验和正式采用的证据边界一致。</li>
+<li>证据范围：普通未选机仍澄清，错误 package/hash 仍拒绝；相关原失败已追踪，完整工装独立采用资格仍 UNKNOWN。</li>
+<li>产品提交：<code>a14f109c3 / 4bb18051e / ce94b2fc8</code>。</li>
+</ul>
+<h3>HR08：确认拒绝说清原因，配置有持久来源</h3>
+<ul>
+<li>原来：任务确认拒绝在交互层丢失具体 reason；测试设置可能被误当生产设置。</li>
+<li>现在：保留原 MissionReceipt reason 与确认 plan/revision/hash，经原 task/rejected 返回。43 项原已校验默认值与 factory.operator、原 Team profile 持久保存，revision 2。</li>
+<li>收益：操作者能看见真实拒绝原因；重启后读取可追溯配置，而不是依赖某次测试进程的临时值。</li>
+<li>证据范围：普通 HTTP 四机计划 READY 后确认，真实拒绝 RSI_PLANNING_EQUIPMENT_EXECUTION_DISABLED 完整回传；这不是任务受理或执行成功。</li>
+<li>产品提交：<code>4af1a0211；配置为候选发布资料</code>。</li>
+</ul>
+<h3>HR09-startup：每次启动保存自己的不可变回执</h3>
+<ul>
+<li>原来：同一 data_dir 多次启动写固定 artifact_id，新的启动时间/UUID 与不可变存储冲突。</li>
+<li>现在：process-memory-publication.&lt;startup_id&gt;；历史单份固定名可读，多次启动离线报告显式选择 startup-artifact-id。</li>
+<li>收益：保留每次启动事实和原报告引用，待确认计划可在同目录重启读回，不覆盖历史证据。</li>
+<li>证据范围：两个真实 System/HTTP 进程复用同目录，READY 计划与配置相同，两份回执均保留。未证明执行中的持物或设备责任恢复。</li>
+<li>产品提交：<code>48f9a702d</code>。</li>
+</ul>
+<h3>HR09-progress：任务进度由当前事实生成</h3>
+<ul>
+<li>原来：模型读到历史规划/动作话题后，把 READY 或未知状态写成正在加工、已经就绪。</li>
+<li>现在：非执行状态的进度前缀由原状态函数生成；模型只负责知识解释。明确 EXECUTING 的原路径保持。</li>
+<li>收益：模型生成的说明不再承担未执行进度的事实判断。未增加输出纠错器、兜底、重试或停机。</li>
+<li>证据范围：保留 3 份真实模型错误样本；最终 UNKNOWN 与 READY 两个真实模型样本通过。不是所有话题效果或物理验收。</li>
+<li>产品提交：<code>566872017 → df77f6bba → 9c6d2e058 → ece859b69</code>。</li>
+</ul>
+<h2>5. 公共接入合同（真实接口，不是新增API草案）</h2>
+<p>下表是本次重构的重点接口；函数准确签名、文件行号与SHA见source-audit.json。旧公开HTTP/ROS wire与原Skill未升级。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>接口</th>
+<th>调用者/上游</th>
+<th>下游</th>
+<th>输入</th>
+<th>输出</th>
+<th>前提与范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>planning</td>
+<td>PlanningService.bind_factory_batch</td>
+<td>计划作业/规划生命周期</td>
+<td>现有工装编译函数 → 原计划保存/提交</td>
+<td>record、body、robots</td>
+<td>原业务绑定记录与原 TaskRequest/计划关联</td>
+<td>本次轮次、物料、Skill、标定按原合同；确认仍固定 revision/hash。</td>
+</tr>
+<tr>
+<td>preview</td>
+<td>build_workpiece_preview</td>
+<td>PlanningService.prepare_workpiece</td>
+<td>现有工装工作流/编译模块</td>
+<td>context、robot_id、object_id；skill、base_goals、base_goals_hash</td>
+<td>graph、summary、issues</td>
+<td>只构造业务预览；不取得机器人控制权，不独立保存计划。</td>
+</tr>
+<tr>
+<td>business</td>
+<td>BusinessSessions._new_stage</td>
+<td>原业务 tick/start 路径</td>
+<td>SystemPlanJobs.create_stage</td>
+<td>已持久业务值、attempt、Planning Skill 版本</td>
+<td>保存 stage 意图并提交原规划作业</td>
+<td>robot_id 来自业务绑定；package_ref 必须由目录核验，不改变普通用户选机。</td>
+</tr>
+<tr>
+<td>context</td>
+<td>PlanningContext.context</td>
+<td>SystemPlanJobs/PlanningService</td>
+<td>ContextStore、SkillCatalog、KnowledgeMemory</td>
+<td>objective_text，include_memory、include_active、bound_package</td>
+<td>本次规划上下文</td>
+<td>现场事实和历史知识有不同来源；普通目录不因此暴露所有内部包。</td>
+</tr>
+<tr>
+<td>results</td>
+<td>ExecutionResults._received / _store_result</td>
+<td>原 GetExecution 异步查询/步骤事件</td>
+<td>TeamRuntime.step_verified、EvidenceStore、TeamVerifier</td>
+<td>当前 key、future、实际 CapabilityResult</td>
+<td>保存已核身份结果，推进原目标验证</td>
+<td>必须属于当前实际 Assignment、能力请求及生产实例；旧回调不能覆盖。</td>
+</tr>
+<tr>
+<td>verifier</td>
+<td>TeamVerifier.verify_mission</td>
+<td>ExecutionResults.report</td>
+<td>原谓词 evaluate 与 provider reports</td>
+<td>goals、results、facts、provider_reports</td>
+<td>VerificationReport：verdict、goals、snapshot_id、reason</td>
+<td>required 失败为 UNSATISFIED，证据缺失为 UNKNOWN。任务状态终止不自动等于目标满足。</td>
+</tr>
+<tr>
+<td>control</td>
+<td>scoped_control.control</td>
+<td>TeamRuntime 原作用域控制入口</td>
+<td>原单机控制发送/回执、责任保存</td>
+<td>runtime、command</td>
+<td>原控制受理与后续状态</td>
+<td>暂停/取消受理、实际终止、holding/剩余责任分开；不新增自动关仿真。</td>
+</tr>
+<tr>
+<td>receipt</td>
+<td>SystemTaskNode._execute_request</td>
+<td>文字/语音确认的原任务消息</td>
+<td>原计划执行入口 → MissionReceipt → task/rejected</td>
+<td>确认消息及当前 plan/revision/hash</td>
+<td>原接受/拒绝消息，具体 reason</td>
+<td>无接受回执不宣布执行；传输未知仍按原合同。</td>
+</tr>
+<tr>
+<td>broadcast</td>
+<td>BroadcastScheduler.summarize</td>
+<td>原周期播报工作流</td>
+<td>原 LLMClient 和消息生成</td>
+<td>state、recent_events、mode、知识片段/llm</td>
+<td>summary，再经原 voice_speak/chat_answer</td>
+<td>未知、READY 进度由程序生成；模型调用成功不证明内容正确或任务完成。</td>
+</tr>
+<tr>
+<td>startup</td>
+<td>prepare_planning</td>
+<td>原 SystemApp 装配</td>
+<td>原 EvidenceArtifacts 不可变存储</td>
+<td>node、config、args 等原装配参数</td>
+<td>带 startup_id 的进程记忆发布回执</td>
+<td>不自动恢复任务，不清算物料/设备/身体责任。</td>
+</tr>
+<tr>
+<td>adopt</td>
+<td>PlanningSkillVersions.adopt / rollback</td>
+<td>原演化/版本 API</td>
+<td>publication_proof、artifact 校验、原 active 事务</td>
+<td>候选、validation_id、expected_active；或目标历史版本</td>
+<td>采用/回滚事件与 active 版本</td>
+<td>ADOPT 要独立 PASS、improved、同 scope/版本/来源；trial 不得回滚采用。</td>
+</tr>
+<tr>
+<td>rsi-spec</td>
+<td>PlanningSkillValidation.request / evaluate</td>
+<td>通用 BusinessLifecycle 的演化服务</td>
+<td>PlanningMujocoPairs → 原证据存储/资格评价</td>
+<td>request_id、candidate_id；固定 validation specification</td>
+<td>独立报告 artifact；随后 publication_proof 查询</td>
+<td>现规格限定两目标和 OCCUPIED_RELEASE/ALL_CLEAR 配对；不等于 R4 完整工装。</td>
+</tr>
+</tbody></table>
+<h2>6. 后续场景最小接入步骤</h2>
+<ol>
+<li><strong>先定义业务完成条件。</strong> 工装是加工/检测/出料/返航；导览可定义到站、示意结束、讲解完成、访客明确继续等条件。后者是教学示例，尚不是代码已有字段。</li>
+<li><strong>提供场景业务内容。</strong> 通过现有Skill目录和场景自己的编译实现生成原任务模型，填写目标、依赖、资源、版本与step provenance。不复制PlanningService，不让LLM直接生成关节命令。</li>
+<li><strong>注册参与者与能力。</strong> 根据实际本体声明公开能力/profile和资源。G1/G2/M20名称相同不代表能力已装配；未装配provider保持真实缺项。</li>
+<li><strong>绑定场景事实。</strong> 地图、工位/展台、传感器外参、设备、对象身份来自各场景正式来源。当前事实不从历史知识或渲染世界真值冒充。</li>
+<li><strong>复用普通计划和确认。</strong> 请求经过原选机/澄清、plan/revision/hash确认，再经TeamRuntime与公开Assignment执行。</li>
+<li><strong>补领域目标语义。</strong> 能由既有谓词表达就复用；确需新目标类型时在原验证边界扩展生产者/消费者，保存缺证UNKNOWN，不能只加一个文字成功标记。</li>
+<li><strong>逐层验收。</strong> 编译/软件→正常安装→原公开请求→真实provider→完整场景物理；每一层标明范围。一个场景成功不授予另一个本体或REAL资格。</li>
+</ol>
+<p>示例：一次“到硬件展台、收臂、讲解、等待继续”导览，站点/朝向/通道/讲解内容属于场景；到站与手臂能力属于RobotApp/provider；等待访客确认属于任务/交互流程；最终站点目标由SystemApp验收。此示例不创建新端点，不在本轮修改实验室分支。</p>
+<h2>7. 从现在到收尾：逐项动作与完成证明</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>状态</th>
+<th>要做什么</th>
+<th>怎么做</th>
+<th>如何证明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C01</td>
+<td>已完成</td>
+<td>冻结本次交接来源</td>
+<td>P8 原独立分支，产品 ece859b69，报告 715e25f22，起点 2e01958b；只读 fetch 最新 main e7c97096。</td>
+<td>source-audit.json 的 SHA、符号和 main 差异可复核；7 个上游 Real2Sim 文件与候选修改交集为空。</td>
+</tr>
+<tr>
+<td>C02</td>
+<td>已完成（已有证据复核）</td>
+<td>逐项结清旧失败</td>
+<td>复核 HR05 夹具/语音、HR06 七项、预算/超时、37 项冻结历史，不重复运行已通过的无关集合。</td>
+<td>原450全纳入最终463；旧错误原件保留。37项历史有来源，原冻结索引仍漂移且不刷绿。</td>
+</tr>
+<tr>
+<td>C03</td>
+<td>已完成（候选范围）</td>
+<td>安装与持久配置接线</td>
+<td>保留 app310 正常安装、继承 app312/native/模型/Skill/标定及 43 项 revision 2 设置，沿原角色发布。</td>
+<td>安装31项、checker、6角色零积分通过；samecase READY计划与配置重启回读。不是活动发布采用。</td>
+</tr>
+<tr>
+<td>C04</td>
+<td>等待外部会话</td>
+<td>取得独立运行窗口</td>
+<td>只读重查 physical.lock owner；等待地勤自然结束，再核原发布指针/退出状态和实际账户。</td>
+<td>owner自然释放并保留旧case结果/计数；不关闭地勤、不抢锁、不套用旧case。</td>
+</tr>
+<tr>
+<td>C05</td>
+<td>待执行</td>
+<td>沿原工具采用候选</td>
+<td>锁与发布身份核定后，按原 facrictl 的 plan/start 及独立case流程接入候选；先记录原指针和恢复路径。</td>
+<td>同一run/epoch下原全套生产角色实际READY，持久路径和加载摘要匹配；check_only不替代运行。</td>
+</tr>
+<tr>
+<td>C06</td>
+<td>待现场配合</td>
+<td>真实麦克风与播放</td>
+<td>届时提示用户说原唤醒词、“开始工装加工”、选择“所有机器人”，核计划后按原方式确认。</td>
+<td>实际采集→唤醒→ASR→分类/澄清→完整计划→确认→公开执行；播放回执和现场可听分别记录。录音不能代替真麦克风。</td>
+</tr>
+<tr>
+<td>C07</td>
+<td>待执行</td>
+<td>原四机完整 A→B→C→D→CH</td>
+<td>同一普通任务关联task/plan/revision/hash/mission/Assignment/execution/设备结果，保存全部工序及计数。</td>
+<td>四机逐段到位、按放、设备周期、同件持有/释放/最终支撑、返航和业务目标均有真实证据；页面与终态一致。</td>
+</tr>
+<tr>
+<td>C08</td>
+<td>待执行</td>
+<td>运行结束及问题归因</td>
+<td>按原流程由运行方结束自己的case，核实际退出/结算/角色清理；失败区分重构、基线和环境。</td>
+<td>失败原件和计数不删，不自动重跑旧case，不靠改算法/门限通过。会话退出与任务完成单列。</td>
+</tr>
+<tr>
+<td>C09</td>
+<td>本轮合同已细化，未实施验证器</td>
+<td>完整工装 RSI 独立合同</td>
+<td>分清通用两目标与 R4 九阶段/13节点/29谓词、普通四机52节点/116目标；复用 fixed_goal_results。</td>
+<td>固定全目标、scope/hash、消费者、缺证项；完整公共安全证明仍无，保持UNKNOWN。</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>依赖 C09 证据生产合同</td>
+<td>RSI 最小接线与软件反例</td>
+<td>先落实公共安全/独立证据的生产者和数据覆盖，再扩展现有验证器与 R4 装配，不删两目标校验、不新建总控。</td>
+<td>遗漏目标、错误来源/版本/seed、未清责任、缺安全证据均不得PASS；合法旧两目标合同不退化。</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>待独立物理资格</td>
+<td>RSI 独立配对及采用</td>
+<td>使用独立基线/候选case、原锁和账户，核相同scope/初态与真实计数；通过原 publication_proof/adopt。</td>
+<td>完整独立报告实际PASS且improved、证据可读、expected_active一致才可采用；普通任务通过不补资格。</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>本机候选已完成，未公开发布</td>
+<td>HR10 网页与公共接入说明</td>
+<td>保留H02论文/main页面；新增 candidate.harness-ece859b69 独立入口、总图、改前改后、接口、验收及待办。</td>
+<td>内容来源固定；不把候选当main/LIVE；旧版可访问，来源地址是文字，原始私有资料不入产物。</td>
+</tr>
+<tr>
+<td>C13</td>
+<td>文本合并审阅完成，运行结论待补</td>
+<td>最新 main 合入审阅</td>
+<td>固定当前分支与上游差异，逐项复核公开接口/装配/普通行为。最终运行证据随审阅材料交付。</td>
+<td>文件不交叉只代表文本风险低；未完成C07不签最终兼容。当前不直接合共享main、不切发布。</td>
+</tr>
+</tbody></table>
+<h3>C04–C08 的原运行入口</h3>
+<p>先只读确认实际状态，不能复制上次PID作为当前owner：</p>
+<pre><code class="language-bash">cd /home/lenovo/harness-refactor/source
+git status --short --branch
+git rev-parse HEAD
+lslocks --json --notruncate -o PID,COMMAND,PATH
+</code></pre>
+<p>候选plan可沿已有工具查看（只规划启动，不表示服务READY）：</p>
+<pre><code class="language-bash">FACRI_FACTORY_ROLE_RELEASE=/mnt/robot-data/factory-releases/harness-hr09-final-20261202/release/role-release.json FACRI_FACTORY_STATE=/home/lenovo/harness-refactor/evidence/HR10-completion-20261202/candidate-state.json ./facrictl --setup factory plan --full-process
+</code></pre>
+<p><strong>当前不执行start/stop/指针切换。</strong> 用户已要求等待地勤自然结束。取得窗口后再核实际budget账户、独立case与当前原工具参数，保存完整实跑命令。不得为写出一条固定命令猜测case、余额、锁owner或音频设备。</p>
+<p>用户现场交互顺序固定为“开始工装加工”→“所有机器人”→核对完整计划→原确认；若原意图服务需要澄清，按真实提示处理。任务原话、识别文本和选机回执都留存，不从内部Planner直接派发代替。</p>
+<h2>8. RSI 独立验收合同与剩余工程</h2>
+<h3>8.1 先区分现有三条路径</h3>
+<ul>
+<li>通用 <code>BusinessLifecycle.prerun</code> 已装配 <code>PlanningSkillValidation</code> 并将 <code>publication_proof</code> 绑定到版本库。不能写成所有RSI回调都未接。</li>
+<li>现 <code>PlanningSkillValidation.request</code> 固定两个goal_ids、OCCUPIED_RELEASE/ALL_CLEAR条件；<code>PlanningMujocoPairs</code>复用原物理owner和来源核验。</li>
+<li>完整工装 <code>prepare_factory_rsi</code> 另建 <code>PlanningSkillVersions</code>、<code>PlanningExperiments</code>、原BusinessSessions；当前未给该版本库绑定完整工装独立validation/publication_proof。<code>execute_round</code>明确标为 TASK_EXECUTION_ONLY_NOT_INDEPENDENT_VALIDATION。</li>
+</ul>
+<h3>8.2 不把三种目标集合互换</h3>
+<p>普通四机固定发布：52节点、36机器人Assignment、16设备周期、112步骤、116目标、40资源、52provenance记录。
+R4工装固定目标：9阶段、13节点、29谓词（以实际编译合同为准）；源取件、工件身份、接受方/设备状态等证据保持原合同。
+通用独立验证：目前是2目标与两种工位条件。不能把len(goal_ids)==2删除后宣称支持任意完整工序。</p>
+<h3>8.3 最小推进顺序与验证内容</h3>
+<ol>
+<li>固定R4完整goal_contract与framework/Skill版本，复用factory_workflow/固定编译结果；复用fixed_goal_results检查所有必需阶段/节点/谓词，候选漏节点也必须产生缺项。</li>
+<li>逐项列出证据生产者：RobotApp能力结果、设备回执、同件holding/释放/最终支撑、公共任务目标、原生reset/计数/关闭证明；安全结论必须给出实际覆盖与来源，不能由“没有碰撞日志”推导零违规。</li>
+<li>明确完整公共安全报告的真实生产接口与允许覆盖。当前没有完整生产者/合同，qualify_sources仍给COMPLETE_PUBLIC_SAFETY_PROOF_UNAVAILABLE和UNKNOWN；本轮不凭空写一个PASS生成器。</li>
+<li>证据生产合同明确后，在现验证实现扩展固定完整工装规格与源读取；保留原两目标路径。先用漏目标、错版本/源、未清责任、缺安全、旧回执等反例验证，不增线上停机或额外物理门限。</li>
+<li>复用原adopt的subject_kind、subject/baseline SHA、scene/scope、独立PASS、improved、case/evidence及真实模型审计；expected_active与历史事件保留。</li>
+<li>独立配对case取得真正证据后再判资格；普通四机通过、6次真实模型请求或软件回归都不替代。</li>
+</ol>
+<p>本步产出的是核实后的接口/证据设计；完整独立验收器实现与物理配对仍未完成。不给未知项虚构producer，不自动切换任何RSI active版本。</p>
+<h2>9. 不漏报的结论清单</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>当前结论</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RUNTIME</td>
+<td>BLOCKED</td>
+<td>地勤持有物理锁，活动发布采用和四机实际工序尚未验收。</td>
+</tr>
+<tr>
+<td>MIC</td>
+<td>NOT_COVERED</td>
+<td>真实麦克风/现场播放等待运行窗口和用户发声；不以合成音频替代。</td>
+</tr>
+<tr>
+<td>RSI</td>
+<td>UNKNOWN</td>
+<td>完整工装独立公共安全、配对目标/报告/采用装配与实际证明仍缺。</td>
+</tr>
+<tr>
+<td>ACTIVE_RECOVERY</td>
+<td>NOT_COVERED</td>
+<td>本次重启只证明READY待确认计划；执行中持物、设备与身体责任恢复未证明。</td>
+</tr>
+<tr>
+<td>FROZEN</td>
+<td>历史已核，原检查FAIL保留</td>
+<td>37项历史授权已结清；原冻结摘要仍有漂移，409 artifacts历史验证不替代运行资格。</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>保留原接口</td>
+<td>公共摘要是否增加execution_id为演进讨论；原详细progress/received_evidence已保留关联，本轮无确证丢失，不强加字段。</td>
+</tr>
+<tr>
+<td>MERGE</td>
+<td>NOT_DONE</td>
+<td>机器人分支未推送/合main；网站候选与机器人部署是独立发布。</td>
+</tr>
+</tbody></table>
+<p>已确认的软件证据沿用上一轮463/463、正常安装31/31、6角色零积分；四机发布记录480443字节，SHA256 <code>cbe4a63550aaf3ae5b269efe2276956366d210c43f149edb68b21ab2aa06e7ba</code>。这些是分层证据，不累计成一个“全部通过”数字。本轮文档/网页变更不重复无关机器人回归。</p>
+<h2>10. 网站与交接</h2>
+<p>保留现有H02/main-f08、论文2611.18359v1和旧f49页面。候选使用独立ID <code>candidate.harness-ece859b69</code>，不重新给旧来源盖上候选commit。正文按总图→职责→改前改后→真实接口→执行清单→资格边界连续滚动；小细节用原生浮窗。来源地址用纯文本，原始证据/私有配置不进静态资源。</p>
+<p>网站内容更新与机器人发布是两个事务。先本机核内容、链接、阅读行为和生产构建；网站发布沿已有Pages流程。机器人合入审阅只准备差异与证据，最终运行未完成不宣布“工装仍完整通过”。不自动将实验室或地勤代码合入当前分支。</p>
+<h2>11. 结束标准</h2>
+<p>普通Harness收尾需要C01–C08和C12–C13中的交接/审阅完成，并明确实际合入决定；RSI独立工作需要C09–C11实际完成。若物理owner未释放或用户未发声，报告等待项，保留候选；不得把这种外部条件改写为通过。已经完成的小步不重复重构，后续只修有确证反例的最小问题。</p>
+</div></section>
+<footer>candidate.harness-ece859b69 · SOURCE / SOFTWARE / INSTALL / MODEL / PHYSICS 分层记录</footer></main>
+<dialog id="detail"><form method="dialog"><button class="close">关闭，返回原位置</button></form><div id="detail-content"></div></dialog><script type="module" src="candidate.js"></script></body></html>

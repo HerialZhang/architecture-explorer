@@ -1,0 +1,648 @@
+{
+  "id": "candidate.harness-ece859b69",
+  "paper": "2611.18359v1",
+  "product_commit": "ece859b696a64f71a55abb95aa7d2077136a9f06",
+  "source_commit": "715e25f229a0bbafed907b71db438a9e80a307aa",
+  "baseline": "2e01958b0922a52d7110882264bd45934b5a07e8",
+  "main_at_review": "e7c97096061895417113e85135c2b36398e4e2c7",
+  "changes": [
+    {
+      "id": "HR03",
+      "title": "场景构造回到原工装编译层",
+      "before": "PlanningService 的计划生命周期与工装选择、轮次绑定、预览构造混在一起。",
+      "after": "select_factory_batch_plan、bind_factory_production 和 build_workpiece_preview 在现有工装模块提供业务内容；PlanningService 保留 TaskRequest、保存、revision/hash、续接和执行提交。",
+      "benefit": "未来导览或地勤提供自己的业务构造，公共生命周期不用整份复制。没有增加插件框架。",
+      "refs": [
+        "planning",
+        "selection",
+        "production",
+        "preview"
+      ],
+      "commit": "73c86732a / 933d7f74f",
+      "proof": "HR02 固定输入与普通四机发布逐字节对照；原完整工序、参数、资源与 provenance 不变。"
+    },
+    {
+      "id": "HR04",
+      "title": "结果有归属，完成判定有唯一责任",
+      "before": "节点和步骤名复用时，旧 Assignment 的缓存或异步查询可能污染新轮次；全任务汇总分散在适配器与验证器。",
+      "after": "ExecutionResults 按当前实际派发 Assignment、能力请求和实例关联结果，移除被替换对象的缓存，保留未换机合法结果。TeamVerifier.verify_mission 统一汇总机器人及设备/感知目标。",
+      "benefit": "旧回调不能把新任务写成完成；传输与缓存不再重复负责业务验收。",
+      "refs": [
+        "results",
+        "result-identity",
+        "verifier"
+      ],
+      "commit": "8a06668ad / 817b74722",
+      "proof": "旧事件、旧查询、新轮次、未变 Assignment 的回归；holding、剩余责任、来源和 UNKNOWN 语义保留。"
+    },
+    {
+      "id": "HR05",
+      "title": "取消后不被先前控制回执覆盖",
+      "before": "暂停、恢复或查询已发出，取消后旧回执晚到仍可能写回 PAUSED、RUNNING 或 CONTROL_UNKNOWN。",
+      "after": "取消指定机器人时退役被取代的边界控制关联；旧回调失去当前身份。真正释放仍依据原控制和剩余责任。",
+      "benefit": "页面和任务状态反映当前控制请求，取消受理不会被说成机器人已停止或空手。",
+      "refs": [
+        "control"
+      ],
+      "commit": "cfc4c6e65",
+      "proof": "原最小控制反例已转回归；旧共享模型/恢复夹具和语音断言已逐项结案，保留失败原件。"
+    },
+    {
+      "id": "HR06",
+      "title": "现场事实、历史知识和模型输入分清",
+      "before": "规划层重复判断历史知识适用性，跨模块直接引用内部实现；部分澄清字段与预算声明和消费者不一致。",
+      "after": "KnowledgeMemory 负责知识资格并提供原函数的公开入口；PlanningContext 负责组合本次输入。澄清问题保持结构传递；普通 TeamPlanner 输出上限 1024、规划超时上限 60 秒对齐原网关用途。",
+      "benefit": "不同请求复用同一知识判断，模型不会因为上游承诺了消费者拒绝的预算而在调用前失败。",
+      "refs": [
+        "context",
+        "knowledge"
+      ],
+      "commit": "bee4f7316 / b0f45ee3a / f17644f81 / 5897d1a4c / fc9700cd1 / e591acf8a",
+      "proof": "合法请求进入原边界，非法请求仍拒绝；无静默截断、放宽网关或新增重试。R4 反思用途的 2048 不能与普通 TeamPlanner 用途混同。"
+    },
+    {
+      "id": "HR07",
+      "title": "业务绑定身份贯穿规划，试验版本不冒充可采用版本",
+      "before": "已绑定机器人和内部包在 stage → jobs → context 中遗漏；trial 版本可能通过 rollback 变成 active。",
+      "after": "沿原调用链保留业务 robot_id 与 package_ref，经 SkillCatalog.get/read 核验后进入本次输入；rollback 明确拒绝 VALIDATION_TRIAL_ONLY，合法 baseline 与历史 ADOPT 回滚保留。",
+      "benefit": "业务包不会因普通发现目录隐藏而丢失，也不会把传入引用当作自证；试验和正式采用的证据边界一致。",
+      "refs": [
+        "business",
+        "jobs",
+        "context",
+        "rollback",
+        "adopt"
+      ],
+      "commit": "a14f109c3 / 4bb18051e / ce94b2fc8",
+      "proof": "普通未选机仍澄清，错误 package/hash 仍拒绝；相关原失败已追踪，完整工装独立采用资格仍 UNKNOWN。"
+    },
+    {
+      "id": "HR08",
+      "title": "确认拒绝说清原因，配置有持久来源",
+      "before": "任务确认拒绝在交互层丢失具体 reason；测试设置可能被误当生产设置。",
+      "after": "保留原 MissionReceipt reason 与确认 plan/revision/hash，经原 task/rejected 返回。43 项原已校验默认值与 factory.operator、原 Team profile 持久保存，revision 2。",
+      "benefit": "操作者能看见真实拒绝原因；重启后读取可追溯配置，而不是依赖某次测试进程的临时值。",
+      "refs": [
+        "receipt"
+      ],
+      "commit": "4af1a0211；配置为候选发布资料",
+      "proof": "普通 HTTP 四机计划 READY 后确认，真实拒绝 RSI_PLANNING_EQUIPMENT_EXECUTION_DISABLED 完整回传；这不是任务受理或执行成功。"
+    },
+    {
+      "id": "HR09-startup",
+      "title": "每次启动保存自己的不可变回执",
+      "before": "同一 data_dir 多次启动写固定 artifact_id，新的启动时间/UUID 与不可变存储冲突。",
+      "after": "process-memory-publication.<startup_id>；历史单份固定名可读，多次启动离线报告显式选择 startup-artifact-id。",
+      "benefit": "保留每次启动事实和原报告引用，待确认计划可在同目录重启读回，不覆盖历史证据。",
+      "refs": [
+        "startup",
+        "startup-report"
+      ],
+      "commit": "48f9a702d",
+      "proof": "两个真实 System/HTTP 进程复用同目录，READY 计划与配置相同，两份回执均保留。未证明执行中的持物或设备责任恢复。"
+    },
+    {
+      "id": "HR09-progress",
+      "title": "任务进度由当前事实生成",
+      "before": "模型读到历史规划/动作话题后，把 READY 或未知状态写成正在加工、已经就绪。",
+      "after": "非执行状态的进度前缀由原状态函数生成；模型只负责知识解释。明确 EXECUTING 的原路径保持。",
+      "benefit": "模型生成的说明不再承担未执行进度的事实判断。未增加输出纠错器、兜底、重试或停机。",
+      "refs": [
+        "broadcast"
+      ],
+      "commit": "566872017 → df77f6bba → 9c6d2e058 → ece859b69",
+      "proof": "保留 3 份真实模型错误样本；最终 UNKNOWN 与 READY 两个真实模型样本通过。不是所有话题效果或物理验收。"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "planning",
+      "title": "PlanningService.bind_factory_batch",
+      "caller": "计划作业/规划生命周期",
+      "downstream": "现有工装编译函数 → 原计划保存/提交",
+      "input": "record、body、robots",
+      "output": "原业务绑定记录与原 TaskRequest/计划关联",
+      "conditions": "本次轮次、物料、Skill、标定按原合同；确认仍固定 revision/hash。"
+    },
+    {
+      "id": "preview",
+      "title": "build_workpiece_preview",
+      "caller": "PlanningService.prepare_workpiece",
+      "downstream": "现有工装工作流/编译模块",
+      "input": "context、robot_id、object_id；skill、base_goals、base_goals_hash",
+      "output": "graph、summary、issues",
+      "conditions": "只构造业务预览；不取得机器人控制权，不独立保存计划。"
+    },
+    {
+      "id": "business",
+      "title": "BusinessSessions._new_stage",
+      "caller": "原业务 tick/start 路径",
+      "downstream": "SystemPlanJobs.create_stage",
+      "input": "已持久业务值、attempt、Planning Skill 版本",
+      "output": "保存 stage 意图并提交原规划作业",
+      "conditions": "robot_id 来自业务绑定；package_ref 必须由目录核验，不改变普通用户选机。"
+    },
+    {
+      "id": "context",
+      "title": "PlanningContext.context",
+      "caller": "SystemPlanJobs/PlanningService",
+      "downstream": "ContextStore、SkillCatalog、KnowledgeMemory",
+      "input": "objective_text，include_memory、include_active、bound_package",
+      "output": "本次规划上下文",
+      "conditions": "现场事实和历史知识有不同来源；普通目录不因此暴露所有内部包。"
+    },
+    {
+      "id": "results",
+      "title": "ExecutionResults._received / _store_result",
+      "caller": "原 GetExecution 异步查询/步骤事件",
+      "downstream": "TeamRuntime.step_verified、EvidenceStore、TeamVerifier",
+      "input": "当前 key、future、实际 CapabilityResult",
+      "output": "保存已核身份结果，推进原目标验证",
+      "conditions": "必须属于当前实际 Assignment、能力请求及生产实例；旧回调不能覆盖。"
+    },
+    {
+      "id": "verifier",
+      "title": "TeamVerifier.verify_mission",
+      "caller": "ExecutionResults.report",
+      "downstream": "原谓词 evaluate 与 provider reports",
+      "input": "goals、results、facts、provider_reports",
+      "output": "VerificationReport：verdict、goals、snapshot_id、reason",
+      "conditions": "required 失败为 UNSATISFIED，证据缺失为 UNKNOWN。任务状态终止不自动等于目标满足。"
+    },
+    {
+      "id": "control",
+      "title": "scoped_control.control",
+      "caller": "TeamRuntime 原作用域控制入口",
+      "downstream": "原单机控制发送/回执、责任保存",
+      "input": "runtime、command",
+      "output": "原控制受理与后续状态",
+      "conditions": "暂停/取消受理、实际终止、holding/剩余责任分开；不新增自动关仿真。"
+    },
+    {
+      "id": "receipt",
+      "title": "SystemTaskNode._execute_request",
+      "caller": "文字/语音确认的原任务消息",
+      "downstream": "原计划执行入口 → MissionReceipt → task/rejected",
+      "input": "确认消息及当前 plan/revision/hash",
+      "output": "原接受/拒绝消息，具体 reason",
+      "conditions": "无接受回执不宣布执行；传输未知仍按原合同。"
+    },
+    {
+      "id": "broadcast",
+      "title": "BroadcastScheduler.summarize",
+      "caller": "原周期播报工作流",
+      "downstream": "原 LLMClient 和消息生成",
+      "input": "state、recent_events、mode、知识片段/llm",
+      "output": "summary，再经原 voice_speak/chat_answer",
+      "conditions": "未知、READY 进度由程序生成；模型调用成功不证明内容正确或任务完成。"
+    },
+    {
+      "id": "startup",
+      "title": "prepare_planning",
+      "caller": "原 SystemApp 装配",
+      "downstream": "原 EvidenceArtifacts 不可变存储",
+      "input": "node、config、args 等原装配参数",
+      "output": "带 startup_id 的进程记忆发布回执",
+      "conditions": "不自动恢复任务，不清算物料/设备/身体责任。"
+    },
+    {
+      "id": "adopt",
+      "title": "PlanningSkillVersions.adopt / rollback",
+      "caller": "原演化/版本 API",
+      "downstream": "publication_proof、artifact 校验、原 active 事务",
+      "input": "候选、validation_id、expected_active；或目标历史版本",
+      "output": "采用/回滚事件与 active 版本",
+      "conditions": "ADOPT 要独立 PASS、improved、同 scope/版本/来源；trial 不得回滚采用。"
+    },
+    {
+      "id": "rsi-spec",
+      "title": "PlanningSkillValidation.request / evaluate",
+      "caller": "通用 BusinessLifecycle 的演化服务",
+      "downstream": "PlanningMujocoPairs → 原证据存储/资格评价",
+      "input": "request_id、candidate_id；固定 validation specification",
+      "output": "独立报告 artifact；随后 publication_proof 查询",
+      "conditions": "现规格限定两目标和 OCCUPIED_RELEASE/ALL_CLEAR 配对；不等于 R4 完整工装。"
+    }
+  ],
+  "steps": [
+    {
+      "id": "C01",
+      "status": "已完成",
+      "title": "冻结本次交接来源",
+      "action": "P8 原独立分支，产品 ece859b69，报告 715e25f22，起点 2e01958b；只读 fetch 最新 main e7c97096。",
+      "acceptance": "source-audit.json 的 SHA、符号和 main 差异可复核；7 个上游 Real2Sim 文件与候选修改交集为空。"
+    },
+    {
+      "id": "C02",
+      "status": "已完成（已有证据复核）",
+      "title": "逐项结清旧失败",
+      "action": "复核 HR05 夹具/语音、HR06 七项、预算/超时、37 项冻结历史，不重复运行已通过的无关集合。",
+      "acceptance": "原450全纳入最终463；旧错误原件保留。37项历史有来源，原冻结索引仍漂移且不刷绿。"
+    },
+    {
+      "id": "C03",
+      "status": "已完成（候选范围）",
+      "title": "安装与持久配置接线",
+      "action": "保留 app310 正常安装、继承 app312/native/模型/Skill/标定及 43 项 revision 2 设置，沿原角色发布。",
+      "acceptance": "安装31项、checker、6角色零积分通过；samecase READY计划与配置重启回读。不是活动发布采用。"
+    },
+    {
+      "id": "C04",
+      "status": "等待外部会话",
+      "title": "取得独立运行窗口",
+      "action": "只读重查 physical.lock owner；等待地勤自然结束，再核原发布指针/退出状态和实际账户。",
+      "acceptance": "owner自然释放并保留旧case结果/计数；不关闭地勤、不抢锁、不套用旧case。"
+    },
+    {
+      "id": "C05",
+      "status": "待执行",
+      "title": "沿原工具采用候选",
+      "action": "锁与发布身份核定后，按原 facrictl 的 plan/start 及独立case流程接入候选；先记录原指针和恢复路径。",
+      "acceptance": "同一run/epoch下原全套生产角色实际READY，持久路径和加载摘要匹配；check_only不替代运行。"
+    },
+    {
+      "id": "C06",
+      "status": "待现场配合",
+      "title": "真实麦克风与播放",
+      "action": "届时提示用户说原唤醒词、“开始工装加工”、选择“所有机器人”，核计划后按原方式确认。",
+      "acceptance": "实际采集→唤醒→ASR→分类/澄清→完整计划→确认→公开执行；播放回执和现场可听分别记录。录音不能代替真麦克风。"
+    },
+    {
+      "id": "C07",
+      "status": "待执行",
+      "title": "原四机完整 A→B→C→D→CH",
+      "action": "同一普通任务关联task/plan/revision/hash/mission/Assignment/execution/设备结果，保存全部工序及计数。",
+      "acceptance": "四机逐段到位、按放、设备周期、同件持有/释放/最终支撑、返航和业务目标均有真实证据；页面与终态一致。"
+    },
+    {
+      "id": "C08",
+      "status": "待执行",
+      "title": "运行结束及问题归因",
+      "action": "按原流程由运行方结束自己的case，核实际退出/结算/角色清理；失败区分重构、基线和环境。",
+      "acceptance": "失败原件和计数不删，不自动重跑旧case，不靠改算法/门限通过。会话退出与任务完成单列。"
+    },
+    {
+      "id": "C09",
+      "status": "本轮合同已细化，未实施验证器",
+      "title": "完整工装 RSI 独立合同",
+      "action": "分清通用两目标与 R4 九阶段/13节点/29谓词、普通四机52节点/116目标；复用 fixed_goal_results。",
+      "acceptance": "固定全目标、scope/hash、消费者、缺证项；完整公共安全证明仍无，保持UNKNOWN。"
+    },
+    {
+      "id": "C10",
+      "status": "依赖 C09 证据生产合同",
+      "title": "RSI 最小接线与软件反例",
+      "action": "先落实公共安全/独立证据的生产者和数据覆盖，再扩展现有验证器与 R4 装配，不删两目标校验、不新建总控。",
+      "acceptance": "遗漏目标、错误来源/版本/seed、未清责任、缺安全证据均不得PASS；合法旧两目标合同不退化。"
+    },
+    {
+      "id": "C11",
+      "status": "待独立物理资格",
+      "title": "RSI 独立配对及采用",
+      "action": "使用独立基线/候选case、原锁和账户，核相同scope/初态与真实计数；通过原 publication_proof/adopt。",
+      "acceptance": "完整独立报告实际PASS且improved、证据可读、expected_active一致才可采用；普通任务通过不补资格。"
+    },
+    {
+      "id": "C12",
+      "status": "本机候选已完成，未公开发布",
+      "title": "HR10 网页与公共接入说明",
+      "action": "保留H02论文/main页面；新增 candidate.harness-ece859b69 独立入口、总图、改前改后、接口、验收及待办。",
+      "acceptance": "内容来源固定；不把候选当main/LIVE；旧版可访问，来源地址是文字，原始私有资料不入产物。"
+    },
+    {
+      "id": "C13",
+      "status": "文本合并审阅完成，运行结论待补",
+      "title": "最新 main 合入审阅",
+      "action": "固定当前分支与上游差异，逐项复核公开接口/装配/普通行为。最终运行证据随审阅材料交付。",
+      "acceptance": "文件不交叉只代表文本风险低；未完成C07不签最终兼容。当前不直接合共享main、不切发布。"
+    }
+  ],
+  "remaining": [
+    {
+      "id": "RUNTIME",
+      "status": "BLOCKED",
+      "meaning": "地勤持有物理锁，活动发布采用和四机实际工序尚未验收。"
+    },
+    {
+      "id": "MIC",
+      "status": "NOT_COVERED",
+      "meaning": "真实麦克风/现场播放等待运行窗口和用户发声；不以合成音频替代。"
+    },
+    {
+      "id": "RSI",
+      "status": "UNKNOWN",
+      "meaning": "完整工装独立公共安全、配对目标/报告/采用装配与实际证明仍缺。"
+    },
+    {
+      "id": "ACTIVE_RECOVERY",
+      "status": "NOT_COVERED",
+      "meaning": "本次重启只证明READY待确认计划；执行中持物、设备与身体责任恢复未证明。"
+    },
+    {
+      "id": "FROZEN",
+      "status": "历史已核，原检查FAIL保留",
+      "meaning": "37项历史授权已结清；原冻结摘要仍有漂移，409 artifacts历史验证不替代运行资格。"
+    },
+    {
+      "id": "F04",
+      "status": "保留原接口",
+      "meaning": "公共摘要是否增加execution_id为演进讨论；原详细progress/received_evidence已保留关联，本轮无确证丢失，不强加字段。"
+    },
+    {
+      "id": "MERGE",
+      "status": "NOT_DONE",
+      "meaning": "机器人分支未推送/合main；网站候选与机器人部署是独立发布。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "planning",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/proposals.py",
+      "symbol": "bind_factory_batch",
+      "signature": "bind_factory_batch(self, record, body, robots)",
+      "line": 747,
+      "end_line": 769,
+      "sha256": "df1a1ef203bda145ab84c7923d90a4128c71bcd7a1a154724a97ac24f77d34fe",
+      "excerpt": " 747      def bind_factory_batch(self, record, body, robots):\n 748          \"\"\"Bind the main workpiece preview to the same case plan as fixed factory startup.\"\"\"\n 749          source = self.config.get('factory_interactive_plan')\n 750          if not source:\n 751              return record\n 752          candidate = json.loads(Path(source).read_text())\n 753          skill = load_workpiece_skill(self.catalog)\n 754          from embodied_core.equipment import EquipmentAssignmentNode\n 755          from ..domain.compilation.factory_full_cycle import select_factory_batch_plan\n 756          plan = select_factory_batch_plan(candidate, robots, run_id=self.config['run_id'],\n 757              scene_revision=self.config['scene_revision'], skill=skill)\n 758          from ..domain.compilation.factory_full_cycle import bind_factory_production\n 759          plan, slots = bind_factory_production(plan, robots, run_id=self.config['run_id'],\n 760              request_id=body['request_id'], business_graph=record.get('business_graph'), skill=skill)\n 761          compiled=json.loads(dumps(asdict(plan)))\n 762          request = TaskRequest(body['request_id'], body['objective_text'], tuple(robots),\n 763              session_ref=self.config['run_id'], slots=slots, equipment_scope=tuple(n.equipment_id for n in plan.nodes\n 764                  if isinstance(n, EquipmentAssignmentNode))).validate()\n 765          bound=dict(record, task_type='factory-production',\n 766              compiled=compiled, request=asdict(request), hash=fingerprint(compiled),\n 767              execution_eligible=True, factory_bound=True, workpiece_skill=skill_ref(skill),\n 768              checks=dict(business_complete=True, graph_valid=True, execution_eligible=True, issues=[]))\n 769          return self._bind_factory_continuation(bound,body,robots)",
+      "excerpt_end": 769
+    },
+    {
+      "id": "selection",
+      "path": "src/system_app/system_app/modules/team_planner/domain/compilation/factory_full_cycle.py",
+      "symbol": "select_factory_batch_plan",
+      "signature": "select_factory_batch_plan(candidate, robots, *, run_id, scene_revision, skill)",
+      "line": 107,
+      "end_line": 145,
+      "sha256": "90ec4a89c6a28682e72ae92b137d16f303bdffd1a2f52613cb15cae9eef9bc17",
+      "excerpt": " 107  def select_factory_batch_plan(candidate, robots, *, run_id, scene_revision, skill):\n 108      \"\"\"Validate the pinned factory graph and select complete requested lines.\"\"\"\n 109      from hashlib import sha256\n 110      from embodied_core.mission_serialization import dumps, parse_plan\n 111      from .workpiece_workflow import skill_ref\n 112      if candidate.get('workpiece_skill') != skill_ref(skill):\n 113          raise ValueError('WORKPIECE_SKILL_PLAN_MISMATCH')\n 114      compiled = candidate['plan']\n 115      if (candidate['run_id'] != run_id\n 116              or candidate['scene_revision'] != scene_revision\n 117              or candidate['sha256'] != sha256(dumps(compiled).encode()).hexdigest()):\n 118          raise ValueError('FACTORY_INTERACTIVE_PLAN_IDENTITY_MISMATCH')\n 119      plan = parse_plan(compiled)\n 120      bound_robots = tuple(dict.fromkeys(n.assignment.robot_id for n in plan.nodes\n 121          if isinstance(n, RobotAssignmentNode)))\n 122      if (bound_robots != tuple(f'robot_r{i}' for i in range(1, 5)) or not robots\n 123              or len(set(robots)) != len(robots) or not set(robots) <= set(bound_robots)\n 124              or plan.plan_id != run_id+'.full-process'):\n 125          raise ValueError('FACTORY_INTERACTIVE_PLAN_SCOPE_MISMATCH')\n 126      for node in plan.nodes:\n 127          line = node.node_id.split('.')[0]\n 128          if (line not in bound_robots or\n 129                  not (isinstance(node, RobotAssignmentNode) and node.assignment.robot_id == line or\n 130                       isinstance(node, EquipmentAssignmentNode) and\n 131                       node.equipment_id in {area+line[-1] for area in 'ABCD'})):\n 132              raise ValueError('FACTORY_INTERACTIVE_LINE_SCOPE_MISMATCH')\n 133      validate_workpiece_cycle(plan, robots, skill=skill)\n 134      if set(robots) != set(bound_robots):\n 135          ids = {node.node_id for node in plan.nodes if node.node_id.split('.')[0] in robots}\n 136          intervals = compiled['resource_intervals']\n 137          if any((row['acquire_node'] in ids) != (row['release_node'] in ids) for row in intervals):\n 138              raise ValueError('WORKPIECE_CANCEL_CROSS_DEPENDENCY')\n 139          compiled = dict(compiled,\n 140              nodes=[node for node in compiled['nodes'] if node['node_id'] in ids],\n 141              goals=[goal for goal in compiled['goals'] if goal['node_id'] in ids],\n 142              resource_intervals=[row for row in intervals if row['acquire_node'] in ids])\n 143          # Validate the surviving dependency and device ARM links before publishing.\n 144          plan = parse_plan(compiled)\n 145      return plan",
+      "excerpt_end": 145
+    },
+    {
+      "id": "production",
+      "path": "src/system_app/system_app/modules/team_planner/domain/compilation/factory_full_cycle.py",
+      "symbol": "bind_factory_production",
+      "signature": "bind_factory_production(plan, robots, *, run_id, request_id, business_graph, skill)",
+      "line": 689,
+      "end_line": 702,
+      "sha256": "90ec4a89c6a28682e72ae92b137d16f303bdffd1a2f52613cb15cae9eef9bc17",
+      "excerpt": " 689  def bind_factory_production(plan, robots, *, run_id, request_id, business_graph, skill):\n 690      \"\"\"Bind a selected Skill graph to the preview's material and production round.\"\"\"\n 691      from hashlib import sha256\n 692      # Rebind the same Skill-compiled graph to one new production round.\n 693      # Physical targets/profiles remain scene-owned; only live material and\n 694      # execution identities change, so no old request is replayed.\n 695      materials={node['robot_id']:node['object_id'] for node in\n 696          (business_graph or {}).get('nodes',()) if node.get('robot_id') in robots and node.get('object_id')}\n 697      cycle=run_id+'.p'+sha256(request_id.encode()).hexdigest()[:10]\n 698      replacements={'payload_'+robot[-2:]:materials.get(robot,'payload_'+robot[-2:]) for robot in robots}\n 699      plan=rebind_factory_cycle(plan,tuple(robots),cycle,\n 700          {r:replacements['payload_'+r[-2:]] for r in robots},skill=skill)\n 701      return plan, dict(production_cycle_id=cycle,\n 702          material_refs={r:replacements['payload_'+r[-2:]] for r in robots})",
+      "excerpt_end": 702
+    },
+    {
+      "id": "preview",
+      "path": "src/system_app/system_app/modules/team_planner/domain/compilation/workpiece_workflow.py",
+      "symbol": "build_workpiece_preview",
+      "signature": "build_workpiece_preview(context, robot_id, object_id, *, skill, base_goals, base_goals_hash)",
+      "line": 113,
+      "end_line": 195,
+      "sha256": "6ca58fbfc75128086c4c4321ab3048a35680549ba6fc9982cef80ec73eea7d95",
+      "excerpt": " 113  def build_workpiece_preview(context, robot_id, object_id, *, skill, base_goals, base_goals_hash):\n 114      \"\"\"Construct Skill-owned preview content; lifecycle admission and storage stay outside.\"\"\"\n 115      workflow = skill.workflow\n 116      capabilities_by_action = workflow['capabilities']\n 117      index = robot_id[-1]\n 118      stations = [stage['station']+index for stage in workflow['stations']]\n 119      map_ref = context.get('map_ref') or {}\n 120      nodes = []\n 121      for stage in (*workflow['stations'], None):\n 122          role = stage['station'] if stage else 'CH'\n 123          station = role + index\n 124          stage_name = stage['label'] if stage else '回充'\n 125          title = stage['title'] if stage else stage_name\n 126          actions = list((stage['entry'] if stage else workflow['home'])['steps'])\n 127          if stage:\n 128              if stage['button']['approach']:\n 129                  actions.append('button_position')\n 130              actions.extend(['press', 'wait', *stage['exit']])\n 131          available = bool(stage and stage['equipment']['completion'] == 'workpiece_available')\n 132          node_id = 'workpiece.'+index+'.'+station\n 133          steps = []\n 134          for action in actions:\n 135              step_id = node_id+'.s'+str(len(steps)+1)\n 136              kind, cap = 'CAPABILITY_PREVIEW', capabilities_by_action.get(action, '')\n 137              if action == 'wait':\n 138                  label = '设备周期'\n 139                  kind = 'CONDITION_WAIT'\n 140                  parameters = dict(station_id=station, requires_device_receipt=True, workpiece_available=available)\n 141              elif action == 'button_position':\n 142                  label, cap = '平移至按钮点', capabilities_by_action['button_position']\n 143                  parameters = dict(station_id=station, button_position_status='MISSING',\n 144                                    frame_id='base_link', reference='current_base', target_role='button_position')\n 145              elif action == 'press':\n 146                  label, cap = PRESS_LABEL, capabilities_by_action['press']\n 147                  parameters = dict(station_id=station, operation_position_status='MISSING', requires_device_arm=True)\n 148              else:\n 149                  label = action_label(action, role, workflow)\n 150                  if action == 'navigate_button':\n 151                      parameters = dict(station_id=station, button_position_status='MISSING')",
+      "excerpt_end": 151
+    },
+    {
+      "id": "results",
+      "path": "src/system_app/system_app/adapters/ros/verification_results.py",
+      "symbol": "_received",
+      "signature": "_received(self, key, future)",
+      "line": 157,
+      "end_line": 171,
+      "sha256": "4b8420bf4765e0ed322f45b9d46149789bb3368e58d1d05c61e77e0034acd693",
+      "excerpt": " 157      def _received(self, key, future):\n 158          with self.node.team.lock:\n 159              self._prune_replaced(key[0])\n 160              entry = self.targets.get(key)\n 161              if entry is None or entry['future'] is not future:\n 162                  return\n 163              entry['future'] = None\n 164              try:\n 165                  response = future.result()\n 166                  if not response.found or not response.terminal:\n 167                      return\n 168                  result = from_result_wire(response.result)\n 169                  self._store_result(key, result)\n 170              except Exception as exc:\n 171                  self.node.get_logger().warning('EXECUTION_QUERY_UNAVAILABLE: ' + str(exc))",
+      "excerpt_end": 171
+    },
+    {
+      "id": "result-identity",
+      "path": "src/system_app/system_app/adapters/ros/verification_results.py",
+      "symbol": "_store_result",
+      "signature": "_store_result(self, key, result)",
+      "line": 173,
+      "end_line": 192,
+      "sha256": "4b8420bf4765e0ed322f45b9d46149789bb3368e58d1d05c61e77e0034acd693",
+      "excerpt": " 173      def _store_result(self, key, result):\n 174          entry = self.targets[key]\n 175          request = entry['request']\n 176          descriptor = self.node.registry.describe(request.context.robot_id)\n 177          if descriptor.instance_id != entry['instance_id']:\n 178              raise ValueError('EXECUTION_QUERY_INSTANCE_CHANGED')\n 179          fields = ('robot_id', 'run_id', 'task_id', 'request_id', 'schema_version', 'contract_version')\n 180          if (result.execution_id != entry['execution_id'] or result.capability_id != request.capability_id or\n 181                  any(getattr(result.context, f) != getattr(request.context, f) for f in fields)):\n 182              raise ValueError('EXECUTION_QUERY_SCOPE_MISMATCH')\n 183          if key in self.results:\n 184              if self.results[key] != result: raise ValueError('EXECUTION_RESULT_CONFLICT')\n 185              return\n 186          self.results[key] = result\n 187          self.node.team.step_verified(*key,result)\n 188          self.node.evidence.append({'event': 'verified_capability_result',\n 189              'mission_id': key[0], 'node_id': key[1], 'step_id': key[2],\n 190              'producer_instance': entry['instance_id'], 'result': asdict(result)})\n 191          self.report_node(key[0], key[1])\n 192          self.report(key[0])",
+      "excerpt_end": 192
+    },
+    {
+      "id": "verifier",
+      "path": "src/system_app/system_app/modules/team_verifier/runtime.py",
+      "symbol": "verify_mission",
+      "signature": "verify_mission(self, goals, results, facts, provider_reports)",
+      "line": 20,
+      "end_line": 36,
+      "sha256": "53195d80a4af6a00bafa1303b8f3b1364cecf173dca9f6ffb58768141823fd62",
+      "excerpt": "  20      def verify_mission(self, goals, results, facts, provider_reports):\n  21          \"\"\"Combine robot goals with already verified equipment/perception reports.\"\"\"\n  22          robot_goals = tuple(g for g in goals if g.kind not in ('equipment_completed', 'perception_completed'))\n  23          robot_report = self.verify(robot_goals, results, facts)\n  24          evaluations = {g.predicate_id: g for g in robot_report.goals}\n  25          for goal in goals:\n  26              if goal.kind not in ('equipment_completed', 'perception_completed'):\n  27                  continue\n  28              report = provider_reports.get(goal.node_id)\n  29              known = report.goals if report is not None else ()\n  30              evaluation = next((g for g in known if g.predicate_id == goal.predicate_id), None)\n  31              evaluations[goal.predicate_id] = evaluation or GoalEvaluation(\n  32                  goal.predicate_id, 'UNKNOWN', 'PROVIDER_RESULT_UNAVAILABLE')\n  33          required = [evaluations[g.predicate_id].verdict for g in goals if g.required]\n  34          verdict = _required_verdict(required)\n  35          return VerificationReport(verdict, tuple(evaluations[g.predicate_id] for g in goals),\n  36                                    facts.snapshot_id, '' if verdict == 'SATISFIED' else 'GOAL_' + verdict)",
+      "excerpt_end": 36
+    },
+    {
+      "id": "control",
+      "path": "src/system_app/system_app/modules/team_runtime/application/scoped_control.py",
+      "symbol": "control",
+      "signature": "control(runtime, command)",
+      "line": 22,
+      "end_line": 82,
+      "sha256": "9398035d4e6fca61fb6f35198e3ada535034eee8ad57d67a41c294cde31a85e7",
+      "excerpt": "  22  def control(runtime,command):\n  23      view=runtime.get(command.mission_id);plan=runtime.repository.plan(view.mission_id)\n  24      scope=tuple(command.robot_ids) or tuple(dict.fromkeys(n.assignment.robot_id for n in plan.nodes if isinstance(n,RobotAssignmentNode)))\n  25      known={n.assignment.robot_id for n in plan.nodes if isinstance(n,RobotAssignmentNode)}\n  26      if not scope or not set(scope)<=known:raise ValueError('CONTROL_ROBOT_SCOPE_MISMATCH')\n  27      if view.state in ('SUCCEEDED','FAILED','CANCELED','COMPLETED_UNVERIFIED'):\n  28          return ControlReceipt(True,view.mission_id,view.state,'ALREADY_TERMINAL')\n  29      if command.operation not in ('PAUSE','RESUME','CANCEL'):raise ValueError('CONTROL_NOT_SUPPORTED')\n  30      if command.operation=='CANCEL':\n  31          intent=view.revision_intent or {};batch=intent.get('batch')\n  32          if batch and batch['state']=='RUNNING':\n  33              for child in batch['children']:\n  34                  if child['robot_id'] in scope and child['state']=='PENDING':\n  35                      child.update(state='CANCELED',receipt=dict(accepted=False,reason='USER_CANCELED'))\n  36              runtime.repository.update(view.mission_id,revision_intent=dict(intent,batch=batch))\n  37      scope=tuple(robot for robot in scope if any(node_robot(plan,n)==robot and\n  38          view.node_states[n.node_id]['state'] not in ('SUCCEEDED','CANCELED') for n in plan.nodes))\n  39      if not scope:\n  40          receipt=ControlReceipt(True,view.mission_id,view.state,'SCOPE_ALREADY_TERMINAL')\n  41          runtime.repository.control(command,receipt)\n  42          return receipt\n  43      selected={n.node_id for n in plan.nodes if node_robot(plan,n) in scope}\n  44      runs=view.robot_runs\n  45      for robot in scope:\n  46          runs.setdefault(robot,dict(robot_id=robot))\n  47          runs[robot].update(dispatch_state={'PAUSE':'PAUSE_REQUESTED','RESUME':'RESUME_REQUESTED','CANCEL':'CANCEL_REQUESTED'}[command.operation],\n  48              pending_control_id=command.control_id,control_operation=command.operation)\n  49      runtime.repository.update(view.mission_id,robot_runs=runs)\n  50      if command.operation=='CANCEL':\n  51          # Cancellation supersedes boundary replies, not another robot's control.\n  52          for robot in scope:\n  53              runtime.pending_assignment_controls.pop((view.mission_id,robot),None)\n  54          for node_id in selected:\n  55              if view.node_states[node_id]['state']=='PENDING':\n  56                  states=runtime.get(view.mission_id).node_states\n  57                  states[node_id]['dispatch_skipped_before_acquire']=True\n  58                  runtime.repository.update(view.mission_id,node_states=states)\n  59                  runtime._node_state(view.mission_id,node_id,'CANCELED','USER_CANCELED')\n  60          runtime._cancel_remote(view.mission_id,node_ids=selected)",
+      "excerpt_end": 60
+    },
+    {
+      "id": "context",
+      "path": "src/system_app/system_app/modules/team_planner/application/planning/context.py",
+      "symbol": "context",
+      "signature": "context(self, objective_text='', *, include_memory=True, include_active=False, bound_package=None)",
+      "line": 13,
+      "end_line": 153,
+      "sha256": "3624484ab40ddb35635dfb597fe8c055ff30a6adf0d951b07fd2fcf6469eb508",
+      "excerpt": "  13      def context(self, objective_text=\"\", *, include_memory=True, include_active=False, bound_package=None):\n  14          candidates=tuple(sorted(self.execution_contexts))\n  15          snapshot=self.context_store.snapshot(candidates,('capabilities','planning'))\n  16          expected={o['object_id']:o for o in self.config['profile']['objects']}\n  17          display=getattr(self.team,'perception',None)\n  18          display_sensors=display.planning_snapshot() if display is not None else []\n  19          available=[]\n  20          object_rows=None;object_stamp=None\n  21          native_holders={f.value['native_instance_id']:f.robot_id for f in snapshot.facts\n  22              if f.key=='planning' and f.value.get('native_instance_id')}\n  23          for robot in candidates:\n  24              if any(name in snapshot.missing for name in (robot+':capabilities',robot+':planning')):\n  25                  continue\n  26              context=self.execution_contexts[robot]\n  27              facts_by_key={f.key:f for f in snapshot.facts if f.robot_id==robot}\n  28              fact,capabilities=facts_by_key['planning'],facts_by_key['capabilities']\n  29              value=fact.value\n  30              if (fact.origin!='SIM' or fact.instance_id!=context['instance_id'] or\n  31                      capabilities.instance_id!=context['instance_id']):\n  32                  raise ValueError('PLANNING_INSTANCE_OR_ORIGIN_MISMATCH')\n  33              for key in ('run_id','scene_revision'):\n  34                  if value.get(key)!=self.config[key]:\n  35                      raise ValueError('PLANNING_CONTEXT_IDENTITY_MISMATCH: '+key)\n  36              if value.get('model_identity')!=context['description'].identity:\n  37                  raise ValueError('PLANNING_CONTEXT_IDENTITY_MISMATCH: model_identity')\n  38              if (not include_active and value.get('active_assignment_id')) or value.get('remaining_responsibility') not in ('NONE','HOLD_OBJECT','HOLD_DISPLAY'):\n  39                  continue\n  40              objects=value.get('objects')\n  41              if not isinstance(objects,list):\n  42                  raise ValueError('PLANNING_OBJECT_FACTS_UNAVAILABLE')\n  43              production=any('base_object_ref' in o for o in objects)\n  44              if (not production and {o.get('object_id') for o in objects}!=set(expected) or\n  45                      production and any(o.get('base_object_ref') not in expected for o in objects)):\n  46                  raise ValueError('PLANNING_OBJECT_SET_MISMATCH')\n  47              rows=[]\n  48              for o in objects:\n  49                  holder=o.get('holder_robot_id','')\n  50                  if o['holding'] and 'holder_instance_id' in o:\n  51                      holder=native_holders.get(o['holder_instance_id'])",
+      "excerpt_end": 51
+    },
+    {
+      "id": "knowledge",
+      "path": "src/system_app/system_app/modules/knowledge_memory/domain/context.py",
+      "symbol": "is_planning_knowledge",
+      "signature": "is_planning_knowledge(record)",
+      "line": 29,
+      "end_line": 33,
+      "sha256": "c2b97835cff5090920f881d503655c7eba119b9fd4ea78826c45aeb37412d26f",
+      "excerpt": "  29  def is_planning_knowledge(record):\n  30      \"\"\"Exclude dialogue and explanatory content from functional planning hints.\"\"\"\n  31      return (not record.source_uri.startswith('interaction://')\n  32              and record.origin != 'AUTHORED_CONFIG'\n  33              and (getattr(record, 'payload', None) or {}).get('knowledge_scope') != 'explanatory_only')",
+      "excerpt_end": 33
+    },
+    {
+      "id": "business",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/business.py",
+      "symbol": "_new_stage",
+      "signature": "_new_stage(self, value)",
+      "line": 189,
+      "end_line": 207,
+      "sha256": "eed487bb93337813e11d319d001b5a9d2a58c0e60291598a5efdecd058124926",
+      "excerpt": " 189      def _new_stage(self, value):\n 190          attempt = value[\"attempt\"]\n 191          context = self._snapshot(value)\n 192          if len(attempt[\"stages\"]) >= len(value[\"contract\"][\"goals\"]):\n 193              raise ValueError(\"BUSINESS_STAGE_LIMIT\")\n 194          request_id = \"stage.\" + str(uuid4())\n 195          version_id = attempt[\"planning_skill_version\"]\n 196          skill = dict(version_id=version_id, sha256=attempt[\"planning_skill_ref\"][\"sha256\"],\n 197                       document=self.versions.document(version_id), package_ref=self.versions.get(version_id)[\"package_ref\"])\n 198          business = dict(contract=value[\"contract\"], goal_states=attempt[\"goal_states\"],\n 199                          business_id=value[\"business_id\"], attempt_id=attempt[\"attempt_id\"],\n 200                          robot_id=self.scene[\"robot_id\"])\n 201          stage = dict(stage_id=request_id, plan_id=\"plan.\" + request_id, state=\"PLANNING\",\n 202                       business_context=deepcopy(business), selected_goal_ids=[], consumed=False)\n 203          attempt[\"stages\"].append(stage)\n 204          self._event(value, \"STAGE_PLANNING\", stage_id=request_id)\n 205          self._save(value)  # Durable intent before admission to the asynchronous planner.\n 206          self.jobs.create_stage(dict(request_id=request_id, objective_text=value[\"contract\"][\"objective_text\"]),\n 207                                 business_context=business, planning_skill=skill)",
+      "excerpt_end": 207
+    },
+    {
+      "id": "jobs",
+      "path": "src/system_app/system_app/modules/team_planner/lifecycle/jobs.py",
+      "symbol": "create_stage",
+      "signature": "create_stage(self, body, *, business_context, planning_skill)",
+      "line": 75,
+      "end_line": 76,
+      "sha256": "29578ce23cf119b04673ea90830d8f696c6fdb51c3b19f704526202c727f6042",
+      "excerpt": "  75      def create_stage(self, body, *, business_context, planning_skill):\n  76          return self._create(body, business_context=business_context, planning_skill=planning_skill)",
+      "excerpt_end": 76
+    },
+    {
+      "id": "rollback",
+      "path": "src/system_app/system_app/modules/evolution_manager/infrastructure/storage/planning_skills.py",
+      "symbol": "rollback",
+      "signature": "rollback(self, scene_id, version_id, *, expected_active)",
+      "line": 171,
+      "end_line": 183,
+      "sha256": "f8fb6b3940e284e76b5fc0cbacf64b2a6e3b5fa948a56ff04e96f37e55d8de4f",
+      "excerpt": " 171      def rollback(self, scene_id, version_id, *, expected_active):\n 172          value = self.get(version_id)\n 173          if value[\"qualification\"] == \"VALIDATION_TRIAL_ONLY\":\n 174              raise ValueError(\"PLANNING_ROLLBACK_UNQUALIFIED\")\n 175          if value[\"scene_id\"] != scene_id or value[\"qualification\"] == \"UNVALIDATED\":\n 176              # A candidate is rollback-eligible only if a prior adoption event exists.\n 177              with self.repository.lock:\n 178                  rows = self.repository.db.execute(\"SELECT document FROM planning_skill_events\").fetchall()\n 179              if value[\"scene_id\"] != scene_id or not any(\n 180                      (e := json.loads(raw[0])).get(\"version_id\") == version_id and e.get(\"operation\") == \"ADOPT\"\n 181                      for raw in rows):\n 182                  raise ValueError(\"PLANNING_ROLLBACK_UNQUALIFIED\")\n 183          return self._activate(value, expected_active, \"ROLLBACK\", \"\")",
+      "excerpt_end": 183
+    },
+    {
+      "id": "adopt",
+      "path": "src/system_app/system_app/modules/evolution_manager/infrastructure/storage/planning_skills.py",
+      "symbol": "adopt",
+      "signature": "adopt(self, candidate_id, *, validation_id, expected_active)",
+      "line": 143,
+      "end_line": 169,
+      "sha256": "f8fb6b3940e284e76b5fc0cbacf64b2a6e3b5fa948a56ff04e96f37e55d8de4f",
+      "excerpt": " 143      def adopt(self, candidate_id, *, validation_id, expected_active):\n 144          if self.publication_proof is None:\n 145              raise ValueError(\"PLANNING_INDEPENDENT_VALIDATION_UNAVAILABLE\")\n 146          candidate = self.get(candidate_id)\n 147          if candidate[\"qualification\"] == \"VALIDATION_TRIAL_ONLY\":\n 148              raise ValueError(\"PLANNING_TRIAL_NOT_ADOPTABLE\")\n 149          proof = self.publication_proof(validation_id)\n 150          parent = self.get(candidate[\"parent_version\"])\n 151          baseline_id = proof.get(\"adoption_baseline_version\", parent[\"version_id\"])\n 152          ancestor = parent\n 153          while ancestor[\"version_id\"] != baseline_id and ancestor[\"parent_version\"]:\n 154              ancestor = self.get(ancestor[\"parent_version\"])\n 155          if ancestor[\"version_id\"] != baseline_id:\n 156              raise ValueError(\"PLANNING_VALIDATION_BASELINE_NOT_ANCESTOR\")\n 157          required = dict(subject_kind=\"PLANNING_SKILL\", verdict=\"PASS\",\n 158                          qualification=\"INDEPENDENT_MUJOCO\", improved=True,\n 159                          subject_sha256=candidate[\"skill\"][\"sha256\"],\n 160                          baseline_sha256=ancestor[\"skill\"][\"sha256\"], scope=candidate[\"scope\"],\n 161                          candidate_id=candidate_id, scene_id=candidate[\"scene_id\"])\n 162          if any(proof.get(k) != v for k, v in required.items()) or not proof.get(\"case_ids\") or not proof.get(\"evidence_refs\"):\n 163              raise ValueError(\"PLANNING_VALIDATION_NOT_ADOPTABLE\")\n 164          audit = self.artifacts.read_artifact(ArtifactRef(**candidate[\"model_audit\"]))\n 165          if (candidate[\"skill\"][\"origin\"] != \"LLM\" or audit.get(\"origin\") != \"LLM\" or\n 166                  not audit.get(\"model\") or not audit.get(\"provider\")):\n 167              raise ValueError(\"PLANNING_REAL_MODEL_REQUIRED\")\n 168          return self._activate(candidate, expected_active, \"ADOPT\", validation_id,\n 169                                required_parent=baseline_id)",
+      "excerpt_end": 169
+    },
+    {
+      "id": "receipt",
+      "path": "src/system_app/system_app/modules/interaction_runtime/infrastructure/workers/task.py",
+      "symbol": "_execute_request",
+      "signature": "_execute_request(self, msg)",
+      "line": 683,
+      "end_line": 776,
+      "sha256": "a9c309de790968721a155ff886349ae954020ed44144d54c96570725c9bde91b",
+      "excerpt": " 683      def _execute_request(self, msg):\n 684          with self.lock:\n 685              if self._resetting:return dict(accepted=False,summary='正在重置，等待任务取消回执后再开始。')\n 686              owner = _clarification_owner(msg)\n 687              pending = self.pending_plan\n 688              confirmation = msg.get('confirmation')\n 689              if confirmation is not None and confirmation not in ('accept', 'decline'):\n 690                  return {}\n 691              if confirmation and (not pending or not owner or pending.get('owner') != owner\n 692                                   or not pending.get('execution_confirmation')):\n 693                  return {}\n 694              if not owner or (pending and pending.get('owner') != owner):\n 695                  return {'accepted':False,'summary':'无法确认本会话的任务，请先核对任务状态。'}\n 696              prompt = pending.get('execution_confirmation') if pending else None\n 697              if prompt and time.monotonic() >= prompt['expires_at']:\n 698                  pending.pop('execution_confirmation', None)\n 699                  return {'accepted':False,'summary':'执行确认已过期，请在任务规划窗口核对并确认。'}\n 700              if confirmation == 'decline':\n 701                  pending.pop('execution_confirmation', None)\n 702                  return {'accepted':False,'summary':'好的，已暂缓启动。如需执行，可在核对任务规划后再次确认。'}\n 703              if not pending or pending['status'] in ('FAILED', 'CANCELED'):\n 704                  return {'accepted':False, 'needs_plan':True,\n 705                          'summary':'当前暂无可执行的任务规划，请先指定需要调度的机器人以生成规划。'}\n 706              if pending['status']=='NEEDS_CLARIFICATION':\n 707                  return {'accepted':False,'summary':'当前任务仍需补充信息：'+str(pending.get('question') or '请确认机器人。')}\n 708              if pending['status']!='READY':\n 709                  return {'accepted':False,'summary':'当前规划尚未完成，请等待或查看状态。'}\n 710              try:\n 711                  plan=self.gateway.call('/agent/plans/'+pending['plan_id'])\n 712                  if plan.get('plan_id') != pending['plan_id']:\n 713                      raise ValueError('PLAN_IDENTITY_MISMATCH')\n 714                  if prompt and any(plan.get(key) != prompt[key] for key in ('plan_id', 'revision', 'hash')):\n 715                      pending.pop('execution_confirmation', None)\n 716                      return {'accepted':False,'summary':'计划已更新，请在任务规划窗口核对并确认。'}\n 717                  if plan.get('status') == 'SUBMITTED':\n 718                      return {'accepted':False,'summary':'此计划已提交，请查看执行进度。'}\n 719                  if plan.get('status') != 'READY':\n 720                      raise ValueError('PLAN_NOT_READY')\n 721                  is_workpiece_inspect = plan.get('task_type') == 'workpiece-inspection'",
+      "excerpt_end": 721
+    },
+    {
+      "id": "broadcast",
+      "path": "src/system_app/system_app/modules/interaction_runtime/application/broadcast_scheduler.py",
+      "symbol": "summarize",
+      "signature": "summarize(self, state: dict, recent_events: list, mode: str, *, llm=None, knowledge_snippets: list[dict] | None=None, on_error=None)",
+      "line": 1345,
+      "end_line": 1451,
+      "sha256": "e43b613486ff06d985f73fe5809ea871c4c374c2c68647732e95140b9856b898",
+      "excerpt": "1345      def summarize(\n1346          self,\n1347          state: dict,\n1348          recent_events: list,\n1349          mode: str,\n1350          *,\n1351          llm=None,\n1352          knowledge_snippets: list[dict] | None = None,\n1353          on_error=None,\n1354      ) -> str:\n1355          \"\"\"Produce a strictly length-capped contextual broadcast summary with 30-point anti-repetition rotation.\"\"\"\n1356          cfg = MODE_CONFIG[mode]\n1357          max_chars = cfg[\"max_chars\"]\n1358          with self._lock:\n1359              fallback_seq = self._angle_seq\n1360              topic_cooldown = list(self._topic_history)\n1361              spoken_points = list(self._spoken_points)\n1362              forbidden_titles = list(self._spoken_point_titles)\n1363              recent_spoken = list(self._recent_summaries)\n1364              summary_history = list(self._summary_history)\n1365              topic_key, _base_hint, focus = _select_broadcast_topic(\n1366                  state or {},\n1367                  recent_events,\n1368                  recent_topics=topic_cooldown,\n1369                  fallback_seq=fallback_seq,\n1370              )\n1371              point = _select_content_point(\n1372                  topic_key,\n1373                  focus,\n1374                  spoken_points=spoken_points,\n1375                  seq=fallback_seq,\n1376              )\n1377              point_id = point[\"point_id\"]\n1378              point_title = point[\"title\"]\n1379              topic_hint = point[\"hint\"]\n1380              self._angle_seq += 1\n1381              self._recent_topics.append(topic_key)\n1382              self._topic_history.append(topic_key)\n1383              self._spoken_points.append(point_id)",
+      "excerpt_end": 1383
+    },
+    {
+      "id": "startup",
+      "path": "src/system_app/system_app/assembly.py",
+      "symbol": "prepare_planning",
+      "signature": "prepare_planning(node, args, cleanup)",
+      "line": 59,
+      "end_line": 115,
+      "sha256": "ea3eb868f20384d9d7955e7480f1867614931d8ebca89760553b62045da3bdf6",
+      "excerpt": "  59  def prepare_planning(node, args, cleanup):\n  60      \"\"\"System service composition, usable without starting an HTTP listener.\"\"\"\n  61      import json\n  62      import os\n  63      from pathlib import Path\n  64      from .modules.team_planner import PlanningService, SystemPlanJobs, SystemGatewayLLM, TeamPlanner\n  65  \n  66      if args.team_agent_profile and not args.task_planning_config:\n  67          raise ValueError('SYSTEM_TEAM_AGENT_REQUIRES_TASK_PLANNING')\n  68      if not args.task_planning_config:\n  69          return\n  70      config = json.loads(Path(args.task_planning_config).read_text())\n  71      prepare_workstation_memory(node, config, Path(args.task_planning_config))\n  72      if config.get('process_memory_applicability'):\n  73          from .modules.knowledge_memory.application.production import import_process_report,process_startup_receipt\n  74          ids=import_process_report(node.memory,config)\n  75          from .modules.evidence_store import EvidenceArtifacts\n  76          receipt=process_startup_receipt(node.memory,config,ids)\n  77          EvidenceArtifacts(args.data_dir).write_artifact(\n  78              artifact_id='process-memory-publication.'+receipt['startup_id'],origin='SIM',payload=receipt)\n  79      from .modules.team_runtime.infrastructure.configuration.resources import load_resource_policy\n  80      policy=load_resource_policy(config,Path(args.task_planning_config))\n  81      if policy is not None:\n  82          node.team.resource_policy=policy\n  83          node.team.resource_capacities=policy.capacities\n  84      node.planning = PlanningService(config, context_store=node.context_store,\n  85          execution_contexts=node.execution_contexts, catalog=node.compiler_endpoint.catalog,\n  86          team=node.team, memory=node.memory)\n  87      from .modules.team_planner import compile_plan\n  88      node.team.compile_revision = lambda draft: compile_plan(draft, node.compiler_endpoint.catalog,\n  89          node.context_store.snapshot(tuple(node.execution_contexts), (\"capabilities\",)),\n  90          execution_contexts=node.execution_contexts)\n  91      node.connections.enable_planning_context()\n  92      if config.get('full_process_dispatch'):\n  93          node.team.ordered_submission = True\n  94          node.team.independent_operation_failures = True\n  95      if not args.team_agent_profile:\n  96          return\n  97      profile = json.loads(Path(args.team_agent_profile).read_text())",
+      "excerpt_end": 97
+    },
+    {
+      "id": "startup-report",
+      "path": "tools/verification/factory_full_cycle_report.py",
+      "symbol": "startup_receipt",
+      "signature": "startup_receipt(output, artifact_id=None)",
+      "line": 57,
+      "end_line": 66,
+      "sha256": "8061ef5346225cc5cd631d468db846aba9996010bdba843abdae1ed76c353683",
+      "excerpt": "  57  def startup_receipt(output,artifact_id=None):\n  58      \"\"\"Read an exact immutable startup; never guess between multiple starts.\"\"\"\n  59      from system_app.modules.evidence_store import EvidenceArtifacts\n  60      artifacts=EvidenceArtifacts(Path(output)/'system')\n  61      if artifact_id is None:\n  62          candidates=list(artifacts.root.glob('process-memory-publication*.json'))\n  63          if len(candidates)!=1:raise ValueError('FULL_REPORT_EXPLICIT_STARTUP_REQUIRED')\n  64          artifact_id=candidates[0].stem\n  65      value=artifacts.view(artifact_id)\n  66      return value['payload'],artifacts.root/(artifact_id+'.json')",
+      "excerpt_end": 66
+    },
+    {
+      "id": "rsi-qualification",
+      "path": "src/system_app/system_app/modules/evolution_manager/infrastructure/validation/reports.py",
+      "symbol": "qualify_sources",
+      "signature": "qualify_sources(sources, case, *, variant, program_sha256, scope, max_steps)",
+      "line": 34,
+      "end_line": 98,
+      "sha256": "922c846f8c4f3316bedc18b93ef7c9d2abe5c3d39a057599ec56e4422072497e",
+      "excerpt": "  34  def qualify_sources(sources, case, *, variant, program_sha256, scope, max_steps):\n  35      manifest, reset = sources.get(\"manifest\") or {}, sources.get(\"reset\") or {}\n  36      batch, state = sources.get(\"batch\") or {}, sources.get(\"state\") or {}\n  37      run_id, reasons = manifest.get(\"run_id\"), []\n  38      actual_scope = dict(model_identity=manifest.get(\"model_hash\"), scene_revision=manifest.get(\"physics_scene_hash\"))\n  39      physical = manifest.get(\"physics_backend\") == \"mujoco\" and isinstance(run_id, str) and bool(run_id)\n  40      if not physical or actual_scope != scope:\n  41          reasons.append(\"NATIVE_IDENTITY_UNCONFIRMED\")\n  42      initial, planar = sources.get(\"initial_world\") or {}, sources.get(\"initial_snapshot\") or {}\n  43      snapshot = planar.get(\"initial_snapshot\") or {}\n  44      reset_ok = (physical and manifest.get(\"reset_evidence\") == reset\n  45          and reset.get(\"schema_version\") == \"facri.reset-readback.v1\" and reset.get(\"run_id\") == run_id\n  46          and type(reset.get(\"epoch\")) is int and reset[\"epoch\"] == 0\n  47          and type(reset.get(\"process_id\")) is int and reset[\"process_id\"] > 0\n  48          and reset.get(\"backend\") == \"mujoco\" and reset.get(\"reset_count\") == 1\n  49          and reset.get(\"native_step_count\") == 0 and type(reset.get(\"adopted_seed\")) is int\n  50          and reset[\"adopted_seed\"] == case[\"seed\"] == reset.get(\"requested_seed\")\n  51          and reset.get(\"behavior_seed\") == case[\"seed\"] and sha(reset.get(\"rng_state_sha256\"))\n  52          and reset.get(\"initial_world_sha256\") == case[\"initial_world_sha256\"] == digest(initial)\n  53          and reset.get(\"initial_snapshot_sha256\") == digest(snapshot)\n  54          and snapshot.get(\"tick\") == 0 and snapshot.get(\"sim_time_ns\") == 0\n  55          and all(reset.get(k) == v for k, v in scope.items()))\n  56      if not reset_ok:\n  57          reasons.append(\"RESET_READBACK_UNCONFIRMED\")\n  58      counts, steps = sources.get(\"physics_counts\") or {}, None\n  59      if set(counts) == {\"warmup\", \"session\"} and all(type(v) is int and v >= 0 for v in counts.values()):\n  60          steps = sum(counts.values())\n  61      settlement = sources.get(\"settlement\") or {}\n  62      budget_ok = (type(steps) is int and 0 < steps <= max_steps\n  63          and settlement.get(\"case_id\") == run_id and settlement.get(\"status\") in (\"SETTLED_RUNTIME\", \"SETTLED_FAIL\")\n  64          and settlement.get(\"actual_physics_steps\") == steps\n  65          and settlement.get(\"actual_session_steps\") == counts.get(\"session\")\n  66          and settlement.get(\"actual_warmup_steps\") == counts.get(\"warmup\")\n  67          and type(settlement.get(\"physics_step_cap\")) is int and steps <= settlement[\"physics_step_cap\"] <= max_steps\n  68          and manifest.get(\"total_physics_steps\") == steps)\n  69      if not budget_ok:\n  70          reasons.append(\"NATIVE_BUDGET_UNCONFIRMED\")\n  71      identity_ok = (batch.get(\"run_id\") == run_id and batch.get(\"epoch\") == reset.get(\"epoch\")\n  72          and batch.get(\"origin\") == \"SIM\" and batch.get(\"program_sha256\") == program_sha256",
+      "excerpt_end": 72
+    },
+    {
+      "id": "rsi-spec",
+      "path": "src/system_app/system_app/modules/evolution_manager/application/validation/planning.py",
+      "symbol": "request",
+      "signature": "request(self, payload)",
+      "line": 14,
+      "end_line": 50,
+      "sha256": "a741cdf97edeffedc9bd247b4804d16ed1274c9593365f494dd1bf0725ec0923",
+      "excerpt": "  14      def request(self, payload):\n  15          if set(payload) != {\"request_id\",\"candidate_id\"}:\n  16              raise ValueError(\"PLANNING_VALIDATION_FIELDS_INVALID\")\n  17          old=self.jobs.receipt(payload[\"request_id\"],\"PLANNING_VALIDATION\",payload)\n  18          if old:return old\n  19          if self.runner is None:\n  20              raise ValueError(\"PLANNING_INDEPENDENT_MUJOCO_RUNNER_UNAVAILABLE\")\n  21          candidate=self.versions.get(payload[\"candidate_id\"])\n  22          if candidate[\"skill\"][\"origin\"]!=\"LLM\" or not candidate[\"parent_version\"]:\n  23              raise ValueError(\"PLANNING_REAL_MODEL_CANDIDATE_REQUIRED\")\n  24          baseline=self.versions.get(candidate[\"parent_version\"])\n  25          spec=deepcopy(self.specification)\n  26          required={\"scope\",\"cases\",\"budget_account\",\"lock_path\",\"max_steps_per_case\",\"max_sim_seconds\",\n  27                    \"min_duration_improvement\",\"goal_contract_hash\",\"goal_ids\",\"framework_sha256\"}\n  28          if not required<=set(spec) or spec[\"scope\"]!=candidate[\"scope\"] or len(spec[\"goal_ids\"])!=2:\n  29              raise ValueError(\"PLANNING_VALIDATION_SPEC_INVALID\")\n  30          for key in (\"goal_contract_hash\",\"framework_sha256\"):\n  31              if not isinstance(spec[key],str) or len(spec[key])!=64:\n  32                  raise ValueError(\"PLANNING_VALIDATION_HASH_INVALID\")\n  33          if {row.get(\"condition\") for row in spec[\"cases\"]}!={\"OCCUPIED_RELEASE\",\"ALL_CLEAR\"}:\n  34              raise ValueError(\"PLANNING_VALIDATION_REGRESSION_PAIR_REQUIRED\")\n  35          spec_ref=self.artifacts.write_artifact(artifact_id=\"planning-criteria.\"+str(uuid4()),\n  36                                                payload=spec,origin=\"VALIDATION_CONFIG\")\n  37          def work():\n  38              subject=ArtifactRef(**candidate[\"skill\"]);base=ArtifactRef(**baseline[\"skill\"])\n  39              rows=self.runner.run_pairs(spec=deepcopy(spec),subject=subject,baseline=base)\n  40              report=self.evaluate(spec,rows,subject.sha256,base.sha256)\n  41              report.update(subject_kind=\"PLANNING_SKILL\",qualification=\"INDEPENDENT_MUJOCO\",\n  42                  scope=candidate[\"scope\"],subject_sha256=subject.sha256,baseline_sha256=base.sha256,\n  43                  candidate_id=candidate[\"version_id\"],scene_id=candidate[\"scene_id\"],\n  44                  case_ids=[r[\"case_id\"] for r in spec[\"cases\"]],criteria_ref=asdict(spec_ref),results=rows)\n  45              ref=self.artifacts.write_artifact(artifact_id=\"planning-validation.\"+str(uuid4()),\n  46                                              payload=report,origin=\"INDEPENDENT_MUJOCO\")\n  47              return dict(subject_kind=\"PLANNING_SKILL\",scene_id=candidate[\"scene_id\"],\n  48                  candidate_id=candidate[\"version_id\"],report=report,artifact=asdict(ref))\n  49          return self.jobs.submit(payload[\"request_id\"],\"PLANNING_VALIDATION\",payload,work,\n  50              metadata=dict(scene_id=candidate[\"scene_id\"],candidate_id=candidate[\"version_id\"]))",
+      "excerpt_end": 50
+    },
+    {
+      "id": "rsi-goals",
+      "path": "src/system_app/system_app/modules/team_planner/domain/factory_verification.py",
+      "symbol": "fixed_goal_results",
+      "signature": "fixed_goal_results(contract, mission)",
+      "line": 6,
+      "end_line": 54,
+      "sha256": "ed23b4987558abaa41b13cdeaac5a84bb14558ec54979b33f724e4879da15456",
+      "excerpt": "   6  def fixed_goal_results(contract, mission):\n   7      \"\"\"Check every fixed goal, including nodes a bad candidate might have omitted.\"\"\"\n   8      # Goal evidence includes the historical pick HOLD_OBJECT; only the final result owns current responsibility.\n   9      states = deepcopy(mission[\"node_states\"])\n  10      # Original single-assignment missions publish verification on the mission, not the node.\n  11      if len(states)==1 and mission.get(\"robot_id\")==contract[\"robot_id\"]:\n  12          key,row=next(iter(states.items()))\n  13          verification=mission.get(\"verification\") or {}\n  14          goals=verification.get(\"goals\",[])\n  15          if (not row.get(\"verification\") and mission.get(\"mission_id\") and verification.get(\"snapshot_id\") and\n  16                  goals and all(g.get(\"predicate_id\",\"\").startswith(key+\".\") and\n  17                                g.get(\"owner_robot_id\")==contract[\"robot_id\"] for g in goals)):\n  18              row[\"verification\"]=verification\n  19              row[\"mission_verification\"]=dict(mission_id=mission[\"mission_id\"],\n  20                  snapshot_id=verification[\"snapshot_id\"],predicate_ids=[g[\"predicate_id\"] for g in goals])\n  21      results = {}\n  22      for stage in contract[\"required_stages\"]:\n  23          ids = [contract[\"robot_id\"]+\".\"+name for name in BLOCKS[stage][1]]\n  24          rows = [states.get(key, {}) for key in ids]\n  25          expected = {g[\"predicate_id\"]: g[\"node_id\"] for g in contract.get(\"goal_predicates\", [])\n  26                      if g[\"node_id\"] in ids}\n  27          missing = [predicate for predicate, node in expected.items()\n  28                     if predicate not in {g.get(\"predicate_id\") for g in\n  29                         states.get(node, {}).get(\"verification\", {}).get(\"goals\", [])}]\n  30          complete = not missing and all(row.get(\"state\") == \"SUCCEEDED\" and\n  31              row.get(\"verification\", {}).get(\"verdict\") == \"SATISFIED\" and\n  32              (row.get(\"verification_artifact\", {}).get(\"origin\") == \"SIM\" or row.get(\"mission_verification\")) and\n  33              row.get(\"result\", {}).get(\"origin\") == \"SIM\" and\n  34              row.get(\"result\", {}).get(\"remaining_responsibility\") == \"NONE\" and\n  35              not row.get(\"result\", {}).get(\"holding\", \"\") and\n  36              row.get(\"verification\", {}).get(\"goals\") and all(\n  37                  g.get(\"verdict\") == \"SATISFIED\" and g.get(\"execution_origin\") == \"SIM\" and\n  38                  g.get(\"evidence_refs\")\n  39                  for g in row[\"verification\"][\"goals\"]) for row in rows)\n  40          observed_failure = any(row.get(\"state\") in {\"FAILED\", \"REJECTED\", \"CANCELED\"}\n  41              or row.get(\"verification\", {}).get(\"verdict\") == \"UNSATISFIED\"\n  42              or row.get(\"result\", {}).get(\"remaining_responsibility\") not in (None,\"NONE\",\"UNKNOWN\")\n  43              or bool(row.get(\"result\", {}).get(\"holding\"))\n  44              or any(g.get(\"verdict\") == \"UNSATISFIED\"",
+      "excerpt_end": 44
+    },
+    {
+      "id": "rsi-assembly",
+      "path": "src/system_app/system_app/rsi_lifecycle.py",
+      "symbol": "prepare_factory_rsi",
+      "signature": "prepare_factory_rsi(node, gateway, args, cleanup)",
+      "line": 7,
+      "end_line": 63,
+      "sha256": "be88a2b3684f2a29483c816ac65d65081c01e1780037e9f37edba5c11b07bd42",
+      "excerpt": "   7  def prepare_factory_rsi(node, gateway, args, cleanup):\n   8      config = node.planning.config if getattr(node, \"plan_jobs\", None) else {}\n   9      directory = config.get(\"rsi_state_dir\") or os.environ.get(\"EMBODIED_RSI_STATE_DIR\")\n  10      if not directory and config.get(\"rsi_enabled\") and getattr(args,\"memory_dir\",None):\n  11          # Existing shared memory mount persists experiment versions across new physical cases.\n  12          directory=str(Path(args.memory_dir)/\"rsi-r4\")\n  13      if not directory or not config.get(\"factory_interactive_plan\"):\n  14          return\n  15      from .modules.team_planner import BusinessState\n  16      from .modules.team_planner.domain.factory_workflow import scenario\n  17      from .modules.evidence_store import EvidenceArtifacts\n  18      from .modules.evolution_manager import PlanningSkillVersions\n  19      from .modules.evolution_manager.lifecycle.planning_experiments import PlanningExperiments\n  20      from .modules.reflection_engine import JsonModelClient\n  21  \n  22      root = Path(directory)\n  23      if not root.is_absolute():\n  24          raise ValueError(\"RSI_STATE_ABSOLUTE_PATH_REQUIRED\")\n  25      state = BusinessState(root).prerun()\n  26      cleanup.callback(state.close)\n  27      versions = PlanningSkillVersions(state, EvidenceArtifacts(root))\n  28      scene = scenario()\n  29      scope = {k:config[k] for k in (\"model_identity\", \"scene_revision\")}\n  30      scene[\"contract\"][\"physical_scope\"] = scope\n  31      from .modules.team_planner.domain.compilation.workpiece_workflow import load_workpiece_skill\n  32      manifest = load_workpiece_skill(node.planning.catalog)\n  33      document = node.planning.catalog.read(manifest.skill_id, manifest.version, manifest.sha256)\n  34      package = dict(skill_id=manifest.skill_id, version=manifest.version, sha256=manifest.sha256)\n  35      versions.register(scene[\"scenario_id\"],\n  36          dict(skill_id=manifest.skill_id, instructions_md=document.body), scope,\n  37          origin=\"BASELINE_CONFIG\", package_ref=package)\n  38      if versions.active(scene[\"scenario_id\"])[\"package_ref\"] != package:\n  39          raise ValueError(\"RSI_BASE_SKILL_PACKAGE_CHANGED\")\n  40      profile = json.loads(Path(args.team_agent_profile).read_text())\n  41      model = JsonModelClient(profile[\"endpoint\"], profile[\"model_ref\"],\n  42          api_key_env=profile[\"token_env\"], profile_revision=profile[\"profile_revision\"],\n  43          max_tokens=2048, enable_thinking=False, temperature=0,\n  44          scope=\"system-planning\", caller_id=\"system-agent\")\n  45      business = None",
+      "excerpt_end": 45
+    },
+    {
+      "id": "business-assembly",
+      "path": "src/system_app/system_app/business_lifecycle.py",
+      "symbol": "prerun",
+      "signature": "prerun(self)",
+      "line": 15,
+      "end_line": 64,
+      "sha256": "8b321c217a3d6cb17b8b795bc8a12bebc5754991c724f75748aac8262306ad2d",
+      "excerpt": "  15      def prerun(self):\n  16          node, config = self.node, self.config\n  17          scene = config[\"rsi_scene_one\"]\n  18          required = {\"scene_id\",\"robot_id\",\"scope\",\"goals\",\"station_conditions\",\"sensing_policy\",\"state_dir\"}\n  19          if not required <= set(scene) or set(scene)-required-{\"model\",\"priority\",\"allow_defer\",\"validation\",\"validation_runner\",\"trial_skill\"}:\n  20              raise ValueError(\"RSI_SCENE_ONE_CONFIG_INVALID\")\n  21          if not getattr(node,\"plan_jobs\",None):\n  22              raise ValueError(\"RSI_SCENE_ONE_REQUIRES_SYSTEM_AGENT\")\n  23          if scene[\"robot_id\"] != config[\"robot_id\"]:\n  24              raise ValueError(\"RSI_SCENE_ONE_ROBOT_MISMATCH\")\n  25          if scene[\"scope\"] != {key:config[key] for key in (\"model_identity\",\"scene_revision\")}:\n  26              raise ValueError(\"RSI_SCENE_ONE_SCOPE_MISMATCH\")\n  27          if {row[\"object_id\"] for row in config[\"profile\"][\"objects\"]} != {row[\"object_id\"] for row in scene[\"goals\"]}:\n  28              raise ValueError(\"RSI_SCENE_ONE_OBJECT_SET_MISMATCH\")\n  29          stations = {g[k] for g in scene[\"goals\"] for k in (\"source_station\",\"target_station\")}\n  30          if not stations <= set(config[\"profile\"][\"stations\"]) or not stations <= set(scene[\"station_conditions\"]):\n  31              raise ValueError(\"RSI_SCENE_ONE_STATIONS_UNBOUND\")\n  32          directory = Path(scene[\"state_dir\"])\n  33          if not directory.is_absolute():\n  34              raise ValueError(\"RSI_STATE_ABSOLUTE_PATH_REQUIRED\")\n  35          self.state = BusinessState(directory).prerun()\n  36          artifacts = EvidenceArtifacts(directory)\n  37          versions = PlanningSkillVersions(self.state, artifacts)\n  38          manifest = node.planning.catalog.get(\"factory_actions\",\"1.0\")\n  39          document = node.planning.catalog.read(manifest.skill_id,manifest.version,manifest.sha256)\n  40          package_ref = dict(skill_id=manifest.skill_id,version=manifest.version,sha256=manifest.sha256)\n  41          versions.register(scene[\"scene_id\"],dict(skill_id=manifest.skill_id,instructions_md=document.body),\n  42                            scene[\"scope\"],origin=\"BASELINE_CONFIG\",package_ref=package_ref)\n  43          if versions.active(scene[\"scene_id\"])[\"package_ref\"] != package_ref:\n  44              raise ValueError(\"RSI_BASE_SKILL_PACKAGE_CHANGED\")\n  45          if scene.get(\"trial_skill\"):\n  46              trial = load_planning_trial(scene[\"trial_skill\"])\n  47              version = versions.register_trial(scene[\"scene_id\"],trial[\"skill\"],scene[\"scope\"],\n  48                  package_ref=package_ref,expected_sha256=trial[\"skill_sha256\"])\n  49              scene = dict(scene,trial_version=version[\"version_id\"])\n  50          self.jobs = EvolutionJobs(self.state).prerun().run()\n  51          sessions = BusinessSessions(node.planning,node.plan_jobs,versions,artifacts,scene,repository=self.state)\n  52          self.sessions = sessions.prerun()\n  53          # Evidence-derived occupancy enters the original planning snapshot, never a global oracle.",
+      "excerpt_end": 53
+    }
+  ],
+  "presentation": {
+    "physicsBadge": "四机物理未验收",
+    "executionIntro": "已完成软件步骤不重复重构。后续运行沿原发布工具、原完整任务、原物理锁与实际计数；用户要求等待地勤自然结束。",
+    "evidenceRows": [
+      [
+        "源码 / 软件",
+        "上一轮463项，包含原450；四机发布480443字节相同",
+        "全仓所有功能或完整物理"
+      ],
+      [
+        "正常安装",
+        "31项相关检查；6角色零积分通过",
+        "活动生产角色实际联动"
+      ],
+      [
+        "实际进程",
+        "同目录两次启动，READY计划与配置回读",
+        "执行中持物/设备责任恢复"
+      ],
+      [
+        "真实模型",
+        "共6次请求，3份错误保留；最终2样本通过",
+        "真麦克风、播放、所有话题效果"
+      ],
+      [
+        "物理 / RSI",
+        "本候选最终完整验收未执行；RSI UNKNOWN",
+        "不授予任何新成功或采用资格"
+      ]
+    ],
+    "mainReview": "原论文仍固定 2611.18359v1。最新 main 的7个Real2Sim变更与本分支文件交集为空；本轮未合并。",
+    "versionLinks": [],
+    "planPlainLinks": false,
+    "sourceLabel": "源报告",
+    "contractFile": null
+  }
+}

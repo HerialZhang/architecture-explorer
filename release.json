@@ -1,10 +1,10 @@
 {
-  "website_commit": "f8c8d1f9709daadaa54f5e35ca695a8f57fba609",
+  "website_commit": "e8bd08752cc1a2335aa074817b7a76976bdefc14",
   "snapshot_id": "snapshot.main-f08a69fee829.paper-v1",
   "paper": "2611.18359v1",
   "code": "f08a69fee82977631da3e74e834739315a14a504",
   "robot_runtime_verified": false,
-  "artifact_sha256": "8320b6c89cb149795652aa83b9f12b0bee9d8046fcacd132b477dea2d1acc0d9",
+  "artifact_sha256": "344c9fbc45d7dfd7ca0b5068f3b1789a277e9fd059b4b36265c508baa23ab6e1",
   "site_files": [
     {
       "path": "site/.nojekyll",
@@ -17,14 +17,124 @@
       "bytes": 52976
     },
     {
-      "path": "site/assets/index-C8y9qbMv.js",
-      "sha256": "6695a6a37094ebe0e5e6aa316994707bb5a4c7e2537ec36bf64962cdf87c3654",
-      "bytes": 3020977
+      "path": "site/assets/index-BySYTAKX.js",
+      "sha256": "2d6913acf7afc75e96169e8ff200a336c670f96e8b73cf61d71f8c7c9764bb31",
+      "bytes": 3021173
     },
     {
       "path": "site/build-info.json",
-      "sha256": "dfe2a4640b69b9874587d6850ad827a7c563f4dc549729fc6178bfd3bba00d51",
+      "sha256": "34a279ff3a83932a1ccc3bbcaf9d85f1964e63a2a1ee40660d51d52889d88654",
       "bytes": 239
+    },
+    {
+      "path": "site/candidates/harness-3469b9775/candidate.css",
+      "sha256": "ca197b8c479e85331e689b1a18a181670a29b775435fa4c81d01abecdf11e9df",
+      "bytes": 6085
+    },
+    {
+      "path": "site/candidates/harness-3469b9775/candidate.js",
+      "sha256": "363a1b8d57a73cb634de33ad6d100d552cb0ca52f48581f3d3abb4f520ab551b",
+      "bytes": 1367
+    },
+    {
+      "path": "site/candidates/harness-3469b9775/candidate.json",
+      "sha256": "6f2d14140ae7ca4739f51c825c2cffa04e098e0839a406641fb405b0aacb287e",
+      "bytes": 125716
+    },
+    {
+      "path": "site/candidates/harness-3469b9775/index.html",
+      "sha256": "753eb5dbf4a59a992fcca69428f20830c772678208a44099c76332794fc6f39a",
+      "bytes": 73738
+    },
+    {
+      "path": "site/candidates/harness-3469b9775/plan.md",
+      "sha256": "8fa2929ebc0e85e2634467c821f3f87197cb97840296a4c56640dd031ef511be",
+      "bytes": 24397
+    },
+    {
+      "path": "site/candidates/harness-3469b9775/rsi-contract.md",
+      "sha256": "51b2596325ba78e2694e818d6aa81131965b8adb07233f5face5ca9470c4bb90",
+      "bytes": 3991
+    },
+    {
+      "path": "site/candidates/harness-81b3dc0d/candidate.json",
+      "sha256": "9f990d0efa2deb256b6b2b9d95eeae828eed998113bcd7103750004eefc3baa0",
+      "bytes": 156527
+    },
+    {
+      "path": "site/candidates/harness-81b3dc0d/comparison.css",
+      "sha256": "cc9b2aa21c9c00ec35ba3037e87f4cbbdb3f8bc323e87db0d58dc9ce012db8de",
+      "bytes": 9661
+    },
+    {
+      "path": "site/candidates/harness-81b3dc0d/comparison.js",
+      "sha256": "176994c91cb7d40be14d0b03a12c7837cbbb20a424a47bc883d27a44dc69d501",
+      "bytes": 4384
+    },
+    {
+      "path": "site/candidates/harness-81b3dc0d/index.html",
+      "sha256": "05214e7b59a0d28d62c9904c859b2f4f13344e5e1ca0fd7f1891265f954f8674",
+      "bytes": 48497
+    },
+    {
+      "path": "site/candidates/harness-81b3dc0d/plan.md",
+      "sha256": "d39ac1fbdbb1e53599181171ace52da3094845387d6c3b21173037229d594aad",
+      "bytes": 25578
+    },
+    {
+      "path": "site/candidates/harness-be4bf0fc9/candidate.css",
+      "sha256": "ca197b8c479e85331e689b1a18a181670a29b775435fa4c81d01abecdf11e9df",
+      "bytes": 6085
+    },
+    {
+      "path": "site/candidates/harness-be4bf0fc9/candidate.js",
+      "sha256": "363a1b8d57a73cb634de33ad6d100d552cb0ca52f48581f3d3abb4f520ab551b",
+      "bytes": 1367
+    },
+    {
+      "path": "site/candidates/harness-be4bf0fc9/candidate.json",
+      "sha256": "e8a55413b929fb91ae03ae251a96be41ca51a8d7d5b84535e7cde3d45b40a426",
+      "bytes": 89743
+    },
+    {
+      "path": "site/candidates/harness-be4bf0fc9/index.html",
+      "sha256": "02bd483c40371e35f7207ab7836710ee7698da9545fec2a452a20de27fb8faf4",
+      "bytes": 79089
+    },
+    {
+      "path": "site/candidates/harness-be4bf0fc9/plan.md",
+      "sha256": "f0e74d96b1379b68c4766fe8e0801612a59d52791752b2523db972b655ae3ca6",
+      "bytes": 29757
+    },
+    {
+      "path": "site/candidates/harness-be4bf0fc9/rsi-contract.md",
+      "sha256": "9da290a5c87d55a36e2d4c1fc4d04ff1239befe9bc2d89c5443470f99871757c",
+      "bytes": 7358
+    },
+    {
+      "path": "site/candidates/harness-ece859b69/candidate.css",
+      "sha256": "ca197b8c479e85331e689b1a18a181670a29b775435fa4c81d01abecdf11e9df",
+      "bytes": 6085
+    },
+    {
+      "path": "site/candidates/harness-ece859b69/candidate.js",
+      "sha256": "363a1b8d57a73cb634de33ad6d100d552cb0ca52f48581f3d3abb4f520ab551b",
+      "bytes": 1367
+    },
+    {
+      "path": "site/candidates/harness-ece859b69/candidate.json",
+      "sha256": "43697ada9ed823f1c6c634aa956b40cd61aa2e5345afe8b11988d4498f9631c3",
+      "bytes": 76160
+    },
+    {
+      "path": "site/candidates/harness-ece859b69/index.html",
+      "sha256": "598c8df7ffd0c13489f74faaaee293f6a25c7ae04eb924b9ad0b21a4546f4026",
+      "bytes": 63260
+    },
+    {
+      "path": "site/candidates/harness-ece859b69/plan.md",
+      "sha256": "da1d0267a319c1426bc46ab367f526f6db1cd2ad646ef7d307a6cd3c6191a8e2",
+      "bytes": 26211
     },
     {
       "path": "site/credits.txt",
@@ -33,7 +143,7 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "dc918d3aa552ea83ad6f58b6d852e34a015cd775040881c48724b0e5f1d71670",
+      "sha256": "c0f3de067f1a4b66ed2ed7f65cb4608e7ce499a144b8d32a3e6dbafeb5e45d88",
       "bytes": 543
     },
     {
@@ -4235,8 +4345,118 @@
     },
     {
       "path": "authoring/package.json",
-      "sha256": "9775e2bb41ac643831a530362c61aded56f5e32c8f05f17bd9b6f2e39ac630f1",
-      "bytes": 810
+      "sha256": "28deed07066ab6c77966d879346e3f886113d9b15cc3a319d060d108de8c2091",
+      "bytes": 953
+    },
+    {
+      "path": "authoring/public/candidates/harness-3469b9775/candidate.css",
+      "sha256": "ca197b8c479e85331e689b1a18a181670a29b775435fa4c81d01abecdf11e9df",
+      "bytes": 6085
+    },
+    {
+      "path": "authoring/public/candidates/harness-3469b9775/candidate.js",
+      "sha256": "363a1b8d57a73cb634de33ad6d100d552cb0ca52f48581f3d3abb4f520ab551b",
+      "bytes": 1367
+    },
+    {
+      "path": "authoring/public/candidates/harness-3469b9775/candidate.json",
+      "sha256": "6f2d14140ae7ca4739f51c825c2cffa04e098e0839a406641fb405b0aacb287e",
+      "bytes": 125716
+    },
+    {
+      "path": "authoring/public/candidates/harness-3469b9775/index.html",
+      "sha256": "753eb5dbf4a59a992fcca69428f20830c772678208a44099c76332794fc6f39a",
+      "bytes": 73738
+    },
+    {
+      "path": "authoring/public/candidates/harness-3469b9775/plan.md",
+      "sha256": "8fa2929ebc0e85e2634467c821f3f87197cb97840296a4c56640dd031ef511be",
+      "bytes": 24397
+    },
+    {
+      "path": "authoring/public/candidates/harness-3469b9775/rsi-contract.md",
+      "sha256": "51b2596325ba78e2694e818d6aa81131965b8adb07233f5face5ca9470c4bb90",
+      "bytes": 3991
+    },
+    {
+      "path": "authoring/public/candidates/harness-81b3dc0d/candidate.json",
+      "sha256": "9f990d0efa2deb256b6b2b9d95eeae828eed998113bcd7103750004eefc3baa0",
+      "bytes": 156527
+    },
+    {
+      "path": "authoring/public/candidates/harness-81b3dc0d/comparison.css",
+      "sha256": "cc9b2aa21c9c00ec35ba3037e87f4cbbdb3f8bc323e87db0d58dc9ce012db8de",
+      "bytes": 9661
+    },
+    {
+      "path": "authoring/public/candidates/harness-81b3dc0d/comparison.js",
+      "sha256": "176994c91cb7d40be14d0b03a12c7837cbbb20a424a47bc883d27a44dc69d501",
+      "bytes": 4384
+    },
+    {
+      "path": "authoring/public/candidates/harness-81b3dc0d/index.html",
+      "sha256": "05214e7b59a0d28d62c9904c859b2f4f13344e5e1ca0fd7f1891265f954f8674",
+      "bytes": 48497
+    },
+    {
+      "path": "authoring/public/candidates/harness-81b3dc0d/plan.md",
+      "sha256": "d39ac1fbdbb1e53599181171ace52da3094845387d6c3b21173037229d594aad",
+      "bytes": 25578
+    },
+    {
+      "path": "authoring/public/candidates/harness-be4bf0fc9/candidate.css",
+      "sha256": "ca197b8c479e85331e689b1a18a181670a29b775435fa4c81d01abecdf11e9df",
+      "bytes": 6085
+    },
+    {
+      "path": "authoring/public/candidates/harness-be4bf0fc9/candidate.js",
+      "sha256": "363a1b8d57a73cb634de33ad6d100d552cb0ca52f48581f3d3abb4f520ab551b",
+      "bytes": 1367
+    },
+    {
+      "path": "authoring/public/candidates/harness-be4bf0fc9/candidate.json",
+      "sha256": "e8a55413b929fb91ae03ae251a96be41ca51a8d7d5b84535e7cde3d45b40a426",
+      "bytes": 89743
+    },
+    {
+      "path": "authoring/public/candidates/harness-be4bf0fc9/index.html",
+      "sha256": "02bd483c40371e35f7207ab7836710ee7698da9545fec2a452a20de27fb8faf4",
+      "bytes": 79089
+    },
+    {
+      "path": "authoring/public/candidates/harness-be4bf0fc9/plan.md",
+      "sha256": "f0e74d96b1379b68c4766fe8e0801612a59d52791752b2523db972b655ae3ca6",
+      "bytes": 29757
+    },
+    {
+      "path": "authoring/public/candidates/harness-be4bf0fc9/rsi-contract.md",
+      "sha256": "9da290a5c87d55a36e2d4c1fc4d04ff1239befe9bc2d89c5443470f99871757c",
+      "bytes": 7358
+    },
+    {
+      "path": "authoring/public/candidates/harness-ece859b69/candidate.css",
+      "sha256": "ca197b8c479e85331e689b1a18a181670a29b775435fa4c81d01abecdf11e9df",
+      "bytes": 6085
+    },
+    {
+      "path": "authoring/public/candidates/harness-ece859b69/candidate.js",
+      "sha256": "363a1b8d57a73cb634de33ad6d100d552cb0ca52f48581f3d3abb4f520ab551b",
+      "bytes": 1367
+    },
+    {
+      "path": "authoring/public/candidates/harness-ece859b69/candidate.json",
+      "sha256": "43697ada9ed823f1c6c634aa956b40cd61aa2e5345afe8b11988d4498f9631c3",
+      "bytes": 76160
+    },
+    {
+      "path": "authoring/public/candidates/harness-ece859b69/index.html",
+      "sha256": "598c8df7ffd0c13489f74faaaee293f6a25c7ae04eb924b9ad0b21a4546f4026",
+      "bytes": 63260
+    },
+    {
+      "path": "authoring/public/candidates/harness-ece859b69/plan.md",
+      "sha256": "da1d0267a319c1426bc46ab367f526f6db1cd2ad646ef7d307a6cd3c6191a8e2",
+      "bytes": 26211
     },
     {
       "path": "authoring/public/source-images/h02-20261130/source.h02.c01.png",
@@ -8119,6 +8339,16 @@
       "bytes": 89775
     },
     {
+      "path": "authoring/scripts/build-harness-candidate.mjs",
+      "sha256": "a9fb08e385c981ae355b70bfea73fce053b0d648f256a8a659d63b7f6dd2f753",
+      "bytes": 11213
+    },
+    {
+      "path": "authoring/scripts/build-harness-comparison.mjs",
+      "sha256": "76617969db81b92513037589cd5104e4b8d529e22dcbe0fe0fbf8c77c1380470",
+      "bytes": 12328
+    },
+    {
       "path": "authoring/scripts/chapter-html.mjs",
       "sha256": "a2df9e56da52f454c28910024497ffc6aa852484b822f379bd091ee6ee0c3b12",
       "bytes": 977
@@ -8180,8 +8410,8 @@
     },
     {
       "path": "authoring/src/components/Continuous.tsx",
-      "sha256": "7427da5b68eb379869d909d35dc3cea0d226fc8eecbb503ecd4942bcd0fe1c30",
-      "bytes": 8791
+      "sha256": "1b5ca3deda7a77e0f4b49f851e2763d72677cba3559b5b5163a95c3f30aecd38",
+      "bytes": 8969
     },
     {
       "path": "authoring/src/components/Details.tsx",

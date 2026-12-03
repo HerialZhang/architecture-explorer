@@ -7,9 +7,10 @@
     "prepare:content": "node scripts/prepare-content.mjs",
     "check:content": "node scripts/check-content.mjs",
     "test:journeys": "tsc -p tsconfig.tests.json && node --test tests/*.test.mjs",
-    "build": "npm run check:content && npm run prepare:content && tsc --noEmit && vite build",
+    "build": "npm run check:content && npm run prepare:content && npm run prepare:candidate && tsc --noEmit && vite build",
     "dev": "npm run prepare:content && vite --host 127.0.0.1",
-    "preview": "vite preview --host 127.0.0.1"
+    "preview": "vite preview --host 127.0.0.1",
+    "prepare:candidate": "node scripts/build-harness-candidate.mjs && node scripts/build-harness-comparison.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
