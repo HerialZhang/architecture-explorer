@@ -7126,6 +7126,1006 @@
         "duty_id": "improvement"
       }
     ],
-    "process_revision": "process-explanation-v1"
+    "process_revision": "process-explanation-v1",
+    "flow_atlas": {
+      "revision": "logical-interface-data-flow-v1",
+      "intro": "先沿总览看目标怎样变成可核验的任务，再看六张职责泳道图。每一行是一笔交接：箭头说明方向，左侧写真实接口、传递内容和结果。泳道是明确标名的职责分组，不代表新增软件类，也不是逐时间戳的运行日志。",
+      "authority": [
+        {
+          "id": "user",
+          "owner": "用户与交互会话",
+          "modules": [
+            "task-node"
+          ],
+          "decides": "用户选机、补充目标并确认待执行的计划。SystemTaskNode 保存会话关联和确认身份。",
+          "requires": "本次会话、pending_plan、plan_id / revision / hash。",
+          "boundary": "收到一句话、产生计划或播报进度，都不能宣称机器人已完成。",
+          "interfaces": [
+            "conversation-submit",
+            "receipt"
+          ]
+        },
+        {
+          "id": "plan",
+          "owner": "规划生命周期",
+          "modules": [
+            "plan-jobs-runtime",
+            "planning"
+          ],
+          "decides": "组织规划作业，保存计划版本；执行提交前核对确认的 revision/hash。",
+          "requires": "经核验的 Skill、当前上下文、用户选机和原业务编译结果。",
+          "boundary": "模型给出的是建议；工装编译仍在现有 workpiece_workflow / factory_full_cycle 中。",
+          "interfaces": [
+            "plan-jobs",
+            "plan-execute",
+            "production"
+          ]
+        },
+        {
+          "id": "mission",
+          "owner": "全场任务调度",
+          "modules": [
+            "team"
+          ],
+          "decides": "按依赖、资源和作用域控制状态，决定哪些节点现在可以下发。",
+          "requires": "已受理的 TaskRequest / TeamPlan、当前 Assignment 和任务状态。",
+          "boundary": "任务受理与下发均不等于实际执行，更不等于完整目标达成。",
+          "interfaces": [
+            "team-submit",
+            "team-dispatch"
+          ]
+        },
+        {
+          "id": "robot",
+          "owner": "单机任务兑现",
+          "modules": [
+            "local",
+            "router"
+          ],
+          "decides": "本地受理、单机步骤推进，按能力合同选择原 provider。",
+          "requires": "当前 TaskAssignment、已确认的前序结果、输入与 readiness 评估。",
+          "boundary": "RobotApp 回报本机事实和剩余责任；不能独自宣布全场业务成功。",
+          "interfaces": [
+            "robot-admission",
+            "local-advance",
+            "capability-route"
+          ]
+        },
+        {
+          "id": "body",
+          "owner": "运动控制权与本体执行",
+          "modules": [
+            "motion",
+            "body"
+          ],
+          "decides": "MotionCoordinator 管理租约和交接；原 HAL/SAL 边界适配本体并保留已有检查。",
+          "requires": "有效 lease、当前 owner、标定与本体合同；持物和剩余责任继续有效。",
+          "boundary": "Harness 不越过租约直发电机命令，也不把取消受理说成身体已释放。",
+          "interfaces": [
+            "motion-lease",
+            "body-command",
+            "control"
+          ]
+        },
+        {
+          "id": "verify",
+          "owner": "事实、判定与状态各有归属",
+          "modules": [
+            "verification",
+            "team",
+            "repository"
+          ],
+          "decides": "ExecutionResults 核验结果身份；TeamVerifier 判完整目标；TeamRuntime 投影任务状态；MissionRepository 保存事实。",
+          "requires": "当前 Assignment/能力请求的结果、现场事实、目标和原 provider 报告。",
+          "boundary": "证据缺失仍为 UNKNOWN；单个动作终态不能替代全场目标验收。",
+          "interfaces": [
+            "results",
+            "verifier",
+            "team-verdict",
+            "mission-records"
+          ]
+        },
+        {
+          "id": "learn",
+          "owner": "版本改进与采用",
+          "modules": [
+            "evolution"
+          ],
+          "decides": "独立比较形成资格报告；PlanningSkillVersions 按资格和历史来源采用/回滚。",
+          "requires": "固定 spec、baseline/candidate、同 scope 来源和独立报告。",
+          "boundary": "普通任务成功不授予 RSI 资格；trial 不能借 rollback 成为 active，当前完整工装资格仍 UNKNOWN。",
+          "interfaces": [
+            "rsi-evaluate",
+            "public-validation",
+            "adopt"
+          ]
+        }
+      ],
+      "literature": [
+        {
+          "id": "c4",
+          "title": "C4：结构图和动态协作图分工",
+          "source": "C4 model / Component diagram · Dynamic diagram",
+          "address": "https://c4model.com/diagrams/dynamic",
+          "also": "https://c4model.com/diagrams/component",
+          "location": "Dynamic diagram 正文 / Scope；Component diagram 正文 / Scope",
+          "idea": "结构图解释模块职责；动态协作图选取一个用例，展示组件如何配合以及交互顺序。",
+          "use": "保留前面的分层架构图，在这里用职责泳道画请求、数据与反馈。所有接口依据仍是固定源码。"
+        },
+        {
+          "id": "anthropic",
+          "title": "Anthropic：长任务需要可接续的工作状态",
+          "source": "Effective harnesses for long-running agents · 2025-11-26",
+          "address": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+          "location": "The long-running agent problem；Environment management；Getting up to speed",
+          "idea": "该编码 Agent 实践通过初始环境、进度记录、版本历史和实际验证，帮助后续会话接着已有工作继续。",
+          "use": "解释为什么目标、当前进展、历史证据和“完成”的判断要分开。它不提供本项目的机器人控制合同。"
+        },
+        {
+          "id": "langgraph",
+          "title": "LangGraph：线程状态和跨线程记忆分开",
+          "source": "LangGraph / Persistence · 查阅于 2026-12-04",
+          "address": "https://docs.langchain.com/oss/python/langgraph/persistence",
+          "location": "Persistence；Checkpointer vs. store",
+          "idea": "文档区分线程范围的状态检查点与跨线程的长期存储，两者承担不同的连续性。",
+          "use": "帮助读者区分当前任务进展和历史知识。当前代码没有因此改用 LangGraph，也不声称 ContextStore 等于其 checkpointer。"
+        }
+      ],
+      "flows": [
+        {
+          "id": "conversation",
+          "title": "目标如何经过澄清与确认，进入任务运行时",
+          "lanes": [
+            {
+              "id": "session",
+              "title": "交互会话",
+              "modules": [
+                "task-node",
+                "broadcast-scheduler"
+              ]
+            },
+            {
+              "id": "jobs",
+              "title": "计划作业",
+              "modules": [
+                "plan-jobs-runtime"
+              ]
+            },
+            {
+              "id": "planning",
+              "title": "计划生命周期",
+              "modules": [
+                "planning"
+              ]
+            },
+            {
+              "id": "runtime",
+              "title": "全场任务 / 事实",
+              "modules": [
+                "team",
+                "repository"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "id": "submit",
+              "from_lane": "session",
+              "to_lane": "jobs",
+              "kind": "call",
+              "title": "提交目标，不提交动作",
+              "interfaces": [
+                "conversation-submit",
+                "plan-jobs"
+              ],
+              "payload": "request_id、objective_text、当前 turn / 会话关联。",
+              "outcome": "返回 plan_id 与规划状态；SystemTaskNode 保存 pending_plan。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "clarify",
+              "from_lane": "session",
+              "to_lane": "jobs",
+              "kind": "decision",
+              "title": "有缺项时，用户补充同一份计划",
+              "interfaces": [
+                "plan-reply"
+              ],
+              "payload": "plan_id、补充文本、expected_revision。",
+              "outcome": "继续本计划作业；未选机仍需澄清，不自动替用户选机。",
+              "condition": "条件：需要选机或补充目标"
+            },
+            {
+              "id": "view",
+              "from_lane": "jobs",
+              "to_lane": "session",
+              "kind": "feedback",
+              "title": "计划就绪，展示给用户确认",
+              "interfaces": [
+                "plan-view"
+              ],
+              "payload": "计划状态、选机范围、plan_id / revision / hash。",
+              "outcome": "READY 表示计划可确认，尚未提交机器人执行。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "confirm",
+              "from_lane": "session",
+              "to_lane": "planning",
+              "kind": "decision",
+              "title": "用户确认这一版，才提交执行",
+              "interfaces": [
+                "receipt",
+                "plan-execute"
+              ],
+              "payload": "plan_id 与用户确认的 revision / hash。",
+              "outcome": "保留 accepted / mission_id / state / reason；拒绝原因回到会话。",
+              "condition": "条件：用户明确确认"
+            },
+            {
+              "id": "admit",
+              "from_lane": "planning",
+              "to_lane": "runtime",
+              "kind": "call",
+              "title": "进入全场运行时受理",
+              "interfaces": [
+                "team-submit"
+              ],
+              "payload": "TaskRequest + TeamPlan：节点、资源、依赖、目标及选机。",
+              "outcome": "返回 MissionReceipt；accepted 只表示任务受理。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "progress",
+              "from_lane": "runtime",
+              "to_lane": "session",
+              "kind": "feedback",
+              "title": "后续对话读取实际任务进展",
+              "interfaces": [
+                "conversation-poll"
+              ],
+              "payload": "已有 request_id / mission_id 对应的 MissionView 和事件。",
+              "outcome": "按事实反馈；需要播报时才调用 BroadcastScheduler，不由播报器分派任务。",
+              "condition": "常规路径"
+            }
+          ],
+          "reading": "澄清是回到原计划的条件分支；确认是一道用户决策边界。本图普通入口调用 create，create_stage 属于可选业务阶段，不是普通请求的下一步。下方 A 展开普通入口，B 展开旁路播报。"
+        },
+        {
+          "id": "context",
+          "title": "现场事实、任务进度和历史参考如何进入本次输入",
+          "lanes": [
+            {
+              "id": "facts",
+              "title": "当前现场",
+              "modules": [
+                "context"
+              ]
+            },
+            {
+              "id": "mission",
+              "title": "任务事实库",
+              "modules": [
+                "repository"
+              ]
+            },
+            {
+              "id": "input",
+              "title": "本次规划上下文",
+              "modules": [
+                "context"
+              ]
+            },
+            {
+              "id": "planner",
+              "title": "规划作业",
+              "modules": [
+                "plan-jobs-runtime",
+                "planning"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "id": "snapshot",
+              "from_lane": "facts",
+              "to_lane": "input",
+              "kind": "data",
+              "title": "取本次可用的现场快照",
+              "interfaces": [
+                "context-facts"
+              ],
+              "payload": "ContextSnapshot：实例、epoch、字段可用性和原有效期。",
+              "outcome": "事实继续带来源；历史位置不能补成当前定位。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "mission",
+              "from_lane": "mission",
+              "to_lane": "input",
+              "kind": "data",
+              "title": "读近期任务摘要与未结责任",
+              "interfaces": [
+                "mission-records",
+                "context"
+              ],
+              "payload": "repository.recent(limit=8) 的 task_status；open_obligations 的物料/资源剩余责任。",
+              "outcome": "PlanningContext 把近期任务状态与未结责任纳入 facts；不是读取整份会话历史。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "history",
+              "from_lane": "input",
+              "to_lane": "input",
+              "kind": "data",
+              "title": "按本次对象筛选历史参考",
+              "interfaces": [
+                "context-memory"
+              ],
+              "payload": "include_memory、实体范围、当前 config / map_ref。",
+              "outcome": "functional_memory 带 HISTORICAL_CONTEXT_NOT_LIVE_FACTS 标记。",
+              "condition": "条件：include_memory 开启"
+            },
+            {
+              "id": "deliver",
+              "from_lane": "input",
+              "to_lane": "planner",
+              "kind": "data",
+              "title": "交付本次规划输入",
+              "interfaces": [
+                "context"
+              ],
+              "payload": "objective_text、现场快照、任务进度和经核验的绑定包上下文。",
+              "outcome": "PlanningContext.context 返回上下文；模型/编译器按原入口继续消费。",
+              "condition": "常规路径"
+            }
+          ],
+          "reading": "同一个 Context 不是同一类事实：现场快照、任务仓库与历史引用保留各自身份。泳道中的 PlanningContext 与 ContextStore 是不同对象，点击看分工。"
+        },
+        {
+          "id": "memory",
+          "title": "历史知识怎样成为参考，Skill 怎样成为可用业务内容",
+          "lanes": [
+            {
+              "id": "input",
+              "title": "规划上下文",
+              "modules": [
+                "context"
+              ]
+            },
+            {
+              "id": "knowledge",
+              "title": "历史知识",
+              "modules": [
+                "knowledge"
+              ]
+            },
+            {
+              "id": "catalog",
+              "title": "Skill 包目录",
+              "modules": [
+                "planning"
+              ]
+            },
+            {
+              "id": "consumer",
+              "title": "规划 / 编译",
+              "modules": [
+                "planning",
+                "model"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "id": "query",
+              "from_lane": "input",
+              "to_lane": "knowledge",
+              "kind": "call",
+              "title": "按任务相关范围查询历史",
+              "interfaces": [
+                "knowledge-query"
+              ],
+              "payload": "MemoryQuery：kinds、entity_refs、limit 和用户范围。",
+              "outcome": "返回有类型、有来源的 MemoryRecord。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "records",
+              "from_lane": "knowledge",
+              "to_lane": "input",
+              "kind": "data",
+              "title": "筛选适用性后作为历史输入",
+              "interfaces": [
+                "context-memory"
+              ],
+              "payload": "MemoryRecord、来源与适用实体；保留历史角色标记。",
+              "outcome": "参考过去经验；不覆盖现场 facts，也不直接产生执行命令。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "package",
+              "from_lane": "input",
+              "to_lane": "catalog",
+              "kind": "call",
+              "title": "核验业务绑定的实际 Skill 包",
+              "interfaces": [
+                "context"
+              ],
+              "payload": "bound_package 经原 SkillCatalog.get/read 核验；不是只信 package_ref 字符串。",
+              "outcome": "经核验后纳入本次输入；普通公开目录和 package/hash 验证不变。",
+              "condition": "条件：已有业务绑定包"
+            },
+            {
+              "id": "load",
+              "from_lane": "catalog",
+              "to_lane": "consumer",
+              "kind": "data",
+              "title": "原工装编译层读取正式业务内容",
+              "interfaces": [
+                "compiler-load"
+              ],
+              "payload": "catalog 中经核验的 manifest 与 workflow。",
+              "outcome": "load_workpiece_skill 返回业务定义；工装内容不放进公共任务生命周期。",
+              "condition": "常规路径"
+            }
+          ],
+          "reading": "“历史记忆”与“可执行 Skill 包”是不同材料。包能被找到、摘要匹配和当前可采用也不是同一件事。"
+        },
+        {
+          "id": "planning",
+          "title": "业务构造与公共计划生命周期如何分工",
+          "lanes": [
+            {
+              "id": "jobs",
+              "title": "规划作业",
+              "modules": [
+                "plan-jobs-runtime"
+              ]
+            },
+            {
+              "id": "organize",
+              "title": "公共规划组织",
+              "modules": [
+                "planning"
+              ]
+            },
+            {
+              "id": "model",
+              "title": "模型建议",
+              "modules": [
+                "model"
+              ]
+            },
+            {
+              "id": "compile",
+              "title": "现有工装编译层",
+              "modules": [
+                "planning"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "id": "start",
+              "from_lane": "jobs",
+              "to_lane": "organize",
+              "kind": "call",
+              "title": "规划作业组织本次目标",
+              "interfaces": [
+                "plan-jobs"
+              ],
+              "payload": "目标、上下文、选机约束；可选业务阶段另带已绑定上下文。",
+              "outcome": "公共生命周期组织计划；普通路径不自动创建 BusinessSessions。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "suggest",
+              "from_lane": "organize",
+              "to_lane": "model",
+              "kind": "call",
+              "title": "需要模型时，请求规划建议",
+              "interfaces": [
+                "planning-model"
+              ],
+              "payload": "经组织的最终模型输入及原预算合同。",
+              "outcome": "模型结果回到原组织/编译边界；模型不能直接派机器人。",
+              "condition": "条件：原路径需要模型"
+            },
+            {
+              "id": "preview",
+              "from_lane": "organize",
+              "to_lane": "compile",
+              "kind": "call",
+              "title": "构造工装业务预览",
+              "interfaces": [
+                "preview"
+              ],
+              "payload": "context、robot/object、已核验 Skill 与 base_goals。",
+              "outcome": "build_workpiece_preview → graph / summary / issues。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "draft",
+              "from_lane": "organize",
+              "to_lane": "compile",
+              "kind": "call",
+              "title": "沿原完整工序生成计划草案",
+              "interfaces": [
+                "compiler-draft"
+              ],
+              "payload": "config、definition、profiles、run_id / plan_id、Skill。",
+              "outcome": "full_cycle_draft → PlanDraft：步骤、参数、依赖、资源与来源。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "select",
+              "from_lane": "organize",
+              "to_lane": "compile",
+              "kind": "decision",
+              "title": "保留用户选机与完整业务范围",
+              "interfaces": [
+                "selection"
+              ],
+              "payload": "原四机候选计划、用户 robots、场景与 Skill 身份。",
+              "outcome": "select_factory_batch_plan → 完整选机范围的 TeamPlan。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "bind",
+              "from_lane": "organize",
+              "to_lane": "compile",
+              "kind": "data",
+              "title": "把新生产轮次和物料绑定回计划",
+              "interfaces": [
+                "production"
+              ],
+              "payload": "已选计划、run_id / request_id、business_graph、Skill。",
+              "outcome": "bind_factory_production → production_cycle_id / material_refs 与计划关联。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "freeze",
+              "from_lane": "organize",
+              "to_lane": "jobs",
+              "kind": "feedback",
+              "title": "保存并展示可确认版本",
+              "interfaces": [
+                "planning",
+                "plan-view"
+              ],
+              "payload": "原 TaskRequest、计划版本、revision / hash 与 provenance。",
+              "outcome": "作业可展示 READY；后续必须经用户确认走原 execute。",
+              "condition": "常规路径"
+            }
+          ],
+          "reading": "编译泳道准确指 domain/compilation/workpiece_workflow.py 与 factory_full_cycle.py，仍是原成熟实现。公共组织负责版本、确认和提交，不代替业务编译。"
+        },
+        {
+          "id": "execution",
+          "title": "从全场分派到单机执行，再回到完整目标核验",
+          "lanes": [
+            {
+              "id": "team",
+              "title": "全场调度 / ROS 客户端",
+              "modules": [
+                "team",
+                "transport"
+              ]
+            },
+            {
+              "id": "robot",
+              "title": "单机任务 / 能力路由",
+              "modules": [
+                "local",
+                "router"
+              ]
+            },
+            {
+              "id": "body",
+              "title": "控制权 / 原能力执行",
+              "modules": [
+                "motion",
+                "providers",
+                "body"
+              ]
+            },
+            {
+              "id": "verify",
+              "title": "结果 / 核验 / 任务事实",
+              "modules": [
+                "verification",
+                "repository"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "id": "dispatch",
+              "from_lane": "team",
+              "to_lane": "robot",
+              "kind": "call",
+              "title": "仅下发依赖和资源已就绪的节点",
+              "interfaces": [
+                "team-dispatch",
+                "robot-send",
+                "assignment-wire",
+                "robot-admission"
+              ],
+              "payload": "TaskAssignment 经 ExecuteAssignment；ROS Action 接受、反馈、终态分开。",
+              "outcome": "RobotNode → LocalTaskRuntime.submit 仍可能拒绝。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "advance",
+              "from_lane": "robot",
+              "to_lane": "robot",
+              "kind": "call",
+              "title": "本地按原步骤推进能力请求",
+              "interfaces": [
+                "local-advance",
+                "capability-route"
+              ],
+              "payload": "当前 TaskHandle、前序结果、CapabilityRequest 与 context。",
+              "outcome": "路由按 readiness / 输入 / 本体支持检查，产生 ExecutionHandle。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "lease",
+              "from_lane": "robot",
+              "to_lane": "body",
+              "kind": "decision",
+              "title": "运动路径先交接有效控制权",
+              "interfaces": [
+                "motion-lease"
+              ],
+              "payload": "prepare / activate / transfer 的 owner、lease 和 execution 关联。",
+              "outcome": "只有合法租约继续原执行链；持物/剩余责任不因取消消息消失。",
+              "condition": "条件：需要运动控制权的能力"
+            },
+            {
+              "id": "provider",
+              "from_lane": "robot",
+              "to_lane": "body",
+              "kind": "call",
+              "title": "调用原领域能力，保留本体边界",
+              "interfaces": [
+                "nav-provider",
+                "manip-provider",
+                "spatial-provider",
+                "coord-provider"
+              ],
+              "payload": "能力目标和已验证上下文；定位/协同并非电机轨迹。",
+              "outcome": "导航、操作、定位或协同各自返回结果；运控/HAL/SAL 按原路径参与。",
+              "condition": "按能力选择分支，并非四项顺序执行"
+            },
+            {
+              "id": "facts",
+              "from_lane": "robot",
+              "to_lane": "verify",
+              "kind": "feedback",
+              "title": "回报任务反馈与当前能力结果",
+              "interfaces": [
+                "assignment-callbacks",
+                "execution-query",
+                "results"
+              ],
+              "payload": "ExecutionResult / CapabilityResult、实际 Assignment/请求身份、reason、holding、remaining_responsibility。",
+              "outcome": "ExecutionResults 保留未替换机器人的结果，旧事件/旧查询不能覆盖当前身份。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "judge",
+              "from_lane": "verify",
+              "to_lane": "verify",
+              "kind": "decision",
+              "title": "用完整目标判断任务是否完成",
+              "interfaces": [
+                "verifier"
+              ],
+              "payload": "goals、当前 results、facts 与 provider_reports。",
+              "outcome": "VerificationReport：SATISFIED / UNSATISFIED / UNKNOWN，带 snapshot_id / reason。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "project",
+              "from_lane": "verify",
+              "to_lane": "team",
+              "kind": "feedback",
+              "title": "核验报告回到任务状态和公共事实",
+              "interfaces": [
+                "team-verdict",
+                "mission-records"
+              ],
+              "payload": "mission_id + VerificationReport；原取消/NEEDS_ATTENTION 语义继续有效。",
+              "outcome": "TeamRuntime 投影状态；MissionRepository 持久记录，交互层据此反馈。",
+              "condition": "常规路径"
+            }
+          ],
+          "reading": "这是普通 Assignment 路径的代表性交接，按职责合并了 ROS 传输与结果子调用。下方 B 单列直接能力入口，C–F 分别展开 provider、执行、回报和控制旁路；它们不是一个必经串行链。"
+        },
+        {
+          "id": "evolution",
+          "title": "候选怎样经过独立比较，才可能成为采用版本",
+          "lanes": [
+            {
+              "id": "request",
+              "title": "业务目标 / 候选请求",
+              "modules": [
+                "business-sessions",
+                "evolution"
+              ]
+            },
+            {
+              "id": "experiment",
+              "title": "显式宿主机验证",
+              "modules": [
+                "evolution",
+                "deployment"
+              ]
+            },
+            {
+              "id": "qualify",
+              "title": "公共资格报告",
+              "modules": [
+                "evolution"
+              ]
+            },
+            {
+              "id": "versions",
+              "title": "版本采用",
+              "modules": [
+                "evolution"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "id": "intent",
+              "from_lane": "request",
+              "to_lane": "experiment",
+              "kind": "decision",
+              "title": "明确请求一次独立验证",
+              "interfaces": [
+                "rsi-spec",
+                "factory-host"
+              ],
+              "payload": "request_id、candidate_id、固定 spec / profile 和持久目录。",
+              "outcome": "显式宿主机入口承接请求；角色内自动跨宿主机调度尚未实现。",
+              "condition": "可选改进闭环，不是普通任务自动续跑"
+            },
+            {
+              "id": "collect",
+              "from_lane": "experiment",
+              "to_lane": "qualify",
+              "kind": "data",
+              "title": "收集原运行器实际产物和来源",
+              "interfaces": [
+                "paired-collect"
+              ],
+              "payload": "baseline/candidate 产物、文件 SHA、命令身份、失败计数和原关闭回执。",
+              "outcome": "没有产物或来源不全时保留缺项；本页没有启动新的运行。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "evidence",
+              "from_lane": "qualify",
+              "to_lane": "qualify",
+              "kind": "data",
+              "title": "汇总业务目标与 SIM 合同证据",
+              "interfaces": [
+                "factory-evidence",
+                "sim-contract"
+              ],
+              "payload": "完整阶段回执、原 mission 结果、物理/接触日志、控制与剩余责任来源。",
+              "outcome": "goal_results 与 coverage / missing 保持原事实；不会用软件通过补物理资格。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "compare",
+              "from_lane": "qualify",
+              "to_lane": "qualify",
+              "kind": "decision",
+              "title": "独立配对后形成资格结论",
+              "interfaces": [
+                "paired-qualification",
+                "rsi-evaluate"
+              ],
+              "payload": "固定 spec、同条件配对、两版 Skill SHA 和原来源。",
+              "outcome": "verdict / improved / reasons；证据不足仍 UNKNOWN。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "public",
+              "from_lane": "qualify",
+              "to_lane": "versions",
+              "kind": "feedback",
+              "title": "采用方读取公开的资格报告",
+              "interfaces": [
+                "public-validation"
+              ],
+              "payload": "不可变请求、验收标准引用、ValidationJob / ValidationReport。",
+              "outcome": "普通任务成功与完整工装独立资格分开；当前后者仍 UNKNOWN。",
+              "condition": "常规路径"
+            },
+            {
+              "id": "adopt",
+              "from_lane": "versions",
+              "to_lane": "versions",
+              "kind": "decision",
+              "title": "只在原资格成立时采用或合法回滚",
+              "interfaces": [
+                "adopt"
+              ],
+              "payload": "validation_id / expected_active、同 scope 来源；或有历史采用证明的合法版本。",
+              "outcome": "保留事件与 active 身份；VALIDATION_TRIAL_ONLY 不能经 rollback 被采用。",
+              "condition": "条件：已满足原独立资格和采用合同"
+            }
+          ],
+          "reading": "BusinessSessions 的通用阶段与工装固定阶段分支仍在下方 A 单独展开。该图解释已存在的接口合同，不代表此候选已通过完整独立验收。"
+        }
+      ],
+      "logical_graph": {
+        "id": "harness-logical-loop",
+        "level": "先看一项任务怎样闭环",
+        "title": "从目标到完成：六次交接，各有负责人",
+        "intro": "顺时针读一圈：提交目标 → 固定计划 → 受理与分派 → 单机兑现 → 完整目标核验 → 回到对话。当前上下文、历史知识和改进分别提供输入或独立闭环，不是每次都要执行的串行步骤。",
+        "height": 620,
+        "nodes": [
+          {
+            "id": "dialogue",
+            "module": "task-node",
+            "x": 40,
+            "y": 70,
+            "w": 300,
+            "h": 132,
+            "lines": [
+              "提出与确认目标",
+              "SystemTaskNode",
+              "request_id · plan / revision / hash"
+            ]
+          },
+          {
+            "id": "plan",
+            "module": "planning",
+            "x": 450,
+            "y": 70,
+            "w": 300,
+            "h": 132,
+            "lines": [
+              "保存可执行计划",
+              "PlanningService + 原工装编译",
+              "TaskRequest + TeamPlan"
+            ]
+          },
+          {
+            "id": "dispatch",
+            "module": "team",
+            "x": 860,
+            "y": 70,
+            "w": 300,
+            "h": 132,
+            "lines": [
+              "受理并分派全场任务",
+              "TeamRuntime",
+              "mission_id · 依赖 / 资源 / 选机"
+            ]
+          },
+          {
+            "id": "robot",
+            "module": "local",
+            "x": 860,
+            "y": 400,
+            "w": 300,
+            "h": 132,
+            "lines": [
+              "兑现单机能力",
+              "LocalTaskRuntime → 原 provider",
+              "Assignment · execution_id · lease"
+            ]
+          },
+          {
+            "id": "verify",
+            "module": "verification",
+            "x": 450,
+            "y": 400,
+            "w": 300,
+            "h": 132,
+            "lines": [
+              "核对结果与完整目标",
+              "ExecutionResults / TeamVerifier",
+              "VerificationReport · reason"
+            ]
+          },
+          {
+            "id": "feedback",
+            "module": "task-node",
+            "x": 40,
+            "y": 400,
+            "w": 300,
+            "h": 132,
+            "lines": [
+              "反馈实际进展",
+              "SystemTaskNode + 原播报",
+              "MissionView · 尚缺什么"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "goal",
+            "from_id": "dialogue",
+            "to_id": "plan",
+            "points": "340,136 450,136",
+            "interface": "conversation-submit",
+            "label": "目标 / 澄清",
+            "x": 350,
+            "y": 119,
+            "kind": "call"
+          },
+          {
+            "id": "confirmed",
+            "from_id": "plan",
+            "to_id": "dispatch",
+            "points": "750,136 860,136",
+            "interface": "plan-execute",
+            "label": "确认后提交",
+            "x": 758,
+            "y": 119,
+            "kind": "call"
+          },
+          {
+            "id": "assignment",
+            "from_id": "dispatch",
+            "to_id": "robot",
+            "points": "1010,202 1010,400",
+            "interface": "assignment-wire",
+            "label": "Assignment",
+            "x": 1028,
+            "y": 305,
+            "kind": "call"
+          },
+          {
+            "id": "result",
+            "from_id": "robot",
+            "to_id": "verify",
+            "points": "860,466 750,466",
+            "interface": "results",
+            "label": "当前结果",
+            "x": 770,
+            "y": 449,
+            "kind": "feedback"
+          },
+          {
+            "id": "mission",
+            "from_id": "verify",
+            "to_id": "feedback",
+            "points": "450,466 340,466",
+            "interface": "team-verdict",
+            "label": "状态 / 原因",
+            "x": 350,
+            "y": 449,
+            "kind": "feedback"
+          },
+          {
+            "id": "continue",
+            "from_id": "feedback",
+            "to_id": "dialogue",
+            "points": "190,400 190,202",
+            "interface": "conversation-poll",
+            "label": "接着实际进展对话",
+            "x": 209,
+            "y": 305,
+            "kind": "feedback"
+          }
+        ],
+        "note": "这是职责与数据交接图；实际调用者、条件分支和中间传输层在后面的六张泳道图展开。受理、执行、完成分开；UNKNOWN 仍表示没有足够证据。",
+        "related": [
+          "context",
+          "knowledge",
+          "evolution"
+        ]
+      }
+    }
   }
 }

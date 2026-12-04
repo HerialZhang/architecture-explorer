@@ -90,3 +90,9 @@ node scripts/package-pages.mjs /absolute/path/to/new-release
 R03本机固定论文2611.18359v1、代码f08a69fee82977631da3e74e834739315a14a504；旧f49包与发布历史仍保留。本机新版尚未发布，公开结果以实际部署记录为准。界面是电脑端连续阅读/完整目录/单浮窗。P8装配、真实定位/导航/三机物理任务不在网站验收内。大主JS包及按需截图体积如release.json所列；未承诺移动端、跨浏览器长时压力或特定网络延迟。
 
 部署流程分为upload和deploy两个任务，deploy通过needs: upload等待制品任务完成；云端不构建网页。2026-11-27曾出现上传成功而紧随其后的制品查询返回0的失败，已保留原日志；采用官方推荐的独立发布任务，不加入自动重试或延时脚本。以后发生部署失败，先读取真实上传/发布日志再处理，不将旧成功记录替代本轮结果。
+
+## Harness 权责与过程的图解
+
+候选 `public/candidates/harness-fcf0e4ce/candidate.json` 的 `software_architecture.flow_atlas` 定义逻辑总图、7 组权责、6 张职责泳道图和文献说明。每笔交接引用已有接口 ID；接口合同仍由同文件 `contracts` 唯一维护。未单独画出的接口继续在 `process_flows` 和完整清单阅读。
+
+图解渲染位于 `scripts/lib/harness-flow-atlas.mjs`，由 `scripts/build-harness-reader.mjs` 使用。修改泳道和交接时保持条件分支、实际调用与职责分组的区别，不把教学协作图写成实测日志。运行 `npm run build` 检查引用与生成，再实际复核点线详情、关闭返回及三个电脑视口。
