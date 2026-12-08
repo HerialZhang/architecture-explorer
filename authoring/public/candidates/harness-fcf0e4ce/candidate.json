@@ -4709,7 +4709,254 @@
         "这次请求、回执与核验",
         "支持追溯和结论"
       ]
-    ]
+    ],
+    "summary": {
+      "id": "refactor-summary",
+      "as_of": "2026-12-08",
+      "title": "重构总结：每层负责什么，主要改了什么",
+      "intro": "先用一张表串起软件链，再用六组“以前—现在—好处”回顾主要改动。SystemApp、RobotApp、记忆和验收原本已经存在；本次主要整理职责、信息传递、结果归属和可追溯性。",
+      "original_product_commit": "fcf0e4ce2a53cfda00380cf472b15f4e39dc1c62",
+      "later_runtime_source": "11a4bca4e0cc400b944bbf99957bd545de094d15",
+      "offline_review_source": "c96efe5efbf4a85686b067fc7298e2a246775c9f",
+      "version_note": "前文架构图和接口详情仍固定在 fcf0e4ce。这里另行注明后续 HR12 修复与 HR14 离线核查；后续运行源码为 11a4bca4，离线核查起点为 c96efe5e。后续结论不倒签为旧候选已实现或已验收。",
+      "chain_title": "对应到软件链：每层现在负责什么",
+      "chain_note": "按任务交接顺序阅读；上下文、编译和结果查询会按条件参与，不表示每次请求都必须依次调用表中每个对象。",
+      "chain": [
+        {
+          "id": "conversation",
+          "modules": [
+            "task-node"
+          ],
+          "labels": [
+            "SystemTaskNode"
+          ],
+          "role": "接收对话，处理澄清、选机、确认及控制请求。",
+          "handoff": "用户需求、明确选择，以及待确认计划的身份。"
+        },
+        {
+          "id": "jobs",
+          "modules": [
+            "plan-jobs-runtime"
+          ],
+          "labels": [
+            "SystemPlanJobs"
+          ],
+          "role": "管理规划作业，组织规划过程并跟踪进展。",
+          "handoff": "规划输入与规划作业结果。"
+        },
+        {
+          "id": "context",
+          "modules": [
+            "context",
+            "planning"
+          ],
+          "labels": [
+            "PlanningContext",
+            "SkillCatalog"
+          ],
+          "role": "汇集本次事实，读取并核实本次可用的 Skill。",
+          "handoff": "有来源和版本的规划材料。"
+        },
+        {
+          "id": "planning",
+          "modules": [
+            "planning"
+          ],
+          "labels": [
+            "PlanningService"
+          ],
+          "role": "管理计划生成、保存、修订、确认和执行提交。",
+          "handoff": "版本明确的计划与 TaskRequest。"
+        },
+        {
+          "id": "compiler",
+          "modules": [
+            "planning"
+          ],
+          "labels": [
+            "workpiece_workflow.py",
+            "factory_full_cycle.py"
+          ],
+          "role": "把工装业务转成具体步骤、绑定、依赖和目标；复用原工装编译实现。",
+          "handoff": "工装任务图与业务参数。TaskRequest 构造仍在计划生命周期层。"
+        },
+        {
+          "id": "team",
+          "modules": [
+            "team"
+          ],
+          "labels": [
+            "TeamRuntime"
+          ],
+          "role": "根据依赖、资源和实际状态组织全场执行。",
+          "handoff": "发给机器人和设备的 Assignment／任务请求。"
+        },
+        {
+          "id": "robot",
+          "modules": [
+            "local",
+            "router",
+            "providers"
+          ],
+          "labels": [
+            "LocalTaskRuntime",
+            "CapabilityRouter",
+            "各领域 Runtime"
+          ],
+          "role": "接受单机任务，推进本地步骤，选择定位、导航、操作等能力。",
+          "handoff": "能力请求、进度与实际结果。各领域能力是并列分支。"
+        },
+        {
+          "id": "body",
+          "modules": [
+            "executor",
+            "body"
+          ],
+          "labels": [
+            "ActionExecutor",
+            "BodyGateway",
+            "HAL / SAL"
+          ],
+          "role": "将执行要求接到具体本体和原控制实现，保留控制权、标定与输入检查。",
+          "handoff": "本体命令及真实反馈。"
+        },
+        {
+          "id": "results",
+          "modules": [
+            "verification"
+          ],
+          "labels": [
+            "ExecutionResults"
+          ],
+          "role": "收集、查询并关联当前实际 Assignment 与能力请求的结果。",
+          "handoff": "带正确执行身份的结果事实。"
+        },
+        {
+          "id": "verify",
+          "modules": [
+            "verification"
+          ],
+          "labels": [
+            "TeamVerifier"
+          ],
+          "role": "综合机器人、设备、感知等结果，核对完整计划要求的目标。",
+          "handoff": "目标满足、不满足或未知的核验报告。"
+        },
+        {
+          "id": "repository",
+          "modules": [
+            "team",
+            "repository"
+          ],
+          "labels": [
+            "TeamRuntime",
+            "MissionRepository"
+          ],
+          "role": "应用并保存任务状态、执行进度和剩余责任。",
+          "handoff": "可查询的任务进度、事实与最终记录。"
+        },
+        {
+          "id": "feedback",
+          "modules": [
+            "broadcast-scheduler"
+          ],
+          "labels": [
+            "页面",
+            "BroadcastScheduler"
+          ],
+          "role": "根据任务事实展示、播报；进度与知识解释分开。",
+          "handoff": "给用户看的实际进度和说明。程序确定进度的后续补充见 HR12。"
+        }
+      ],
+      "chain_boundary": "SystemTaskNode 面向用户接续对话，SystemPlanJobs 面向规划作业；它们不是两个总控。MissionSession 跟踪任务，完成目标由 TeamVerifier 汇总核验，页面与模型不能代签。",
+      "changes_title": "这次重构，主要从什么变成了什么",
+      "changes": [
+        {
+          "id": "business-boundary",
+          "title": "工装业务构造与公共计划生命周期分开",
+          "scope": "原候选已含 · HR03",
+          "changes": [
+            "planning"
+          ],
+          "process": "planning",
+          "before": "PlanningService 同时混有工装预览、角色／工位绑定、轮次与物料重绑定，以及计划保存、确认、修订和提交。",
+          "after": "业务构造放回已有 workpiece_workflow 与 factory_full_cycle，复用 rebind_factory_cycle。计划生命周期、revision/hash、执行提交和 TaskRequest 构造仍留在 PlanningService。",
+          "benefit": "后续实验室可以提供自己的路线、站点与讲解任务构造，不必复制整份 PlanningService。原工装工序与算法继续复用，没有强行新增插件框架。",
+          "example": "例如更换成实验室任务时，替换业务构造内容；确认、版本与执行提交继续使用公共生命周期。该例是设计用途，不是实验室已验收结论。",
+          "evidence": "HR03：73c86732、933d7f74；固定候选对应 planning 改动。"
+        },
+        {
+          "id": "result-identity",
+          "title": "结果属于具体 Assignment，不再仅靠任务位置判断",
+          "scope": "原候选已含 · HR04 F01",
+          "changes": [
+            "results"
+          ],
+          "process": "execution",
+          "before": "同一个 mission、节点或步骤位置可能在下一轮或修订后再次使用，旧结果与旧查询回调存在写入当前状态的风险。",
+          "after": "结果核对当前实际 Assignment 和能力请求。替换 Assignment 时只清理失效的当前索引与查询关联，保留未替换机器人的合法结果及历史证据。",
+          "benefit": "避免旧结果串到新任务，也避免一次局部修订破坏其他机器人的有效进度。原来源、身份与剩余责任检查保留。",
+          "example": "四号第一轮导航完成，不能据此把第二轮导航判成完成；只替换四号的 Assignment，不清空其他三台的有效结果。",
+          "evidence": "HR04 F01：8a06668a；固定候选对应 results 改动。"
+        },
+        {
+          "id": "verification-owner",
+          "title": "“收集结果”与“判断全场完成”分开",
+          "scope": "原候选已含 · HR04 F03",
+          "changes": [
+            "results"
+          ],
+          "process": "execution",
+          "before": "ExecutionResults 除了收集结果，还承担一部分全局汇总判断，结果适配与业务验收的职责混在一起。",
+          "after": "RobotApp／领域能力提供本地事实；ExecutionResults 取得并关联结果；TeamVerifier 核对完整目标；TeamRuntime 应用状态，MissionRepository 保存事实。",
+          "benefit": "能说明完成结论是谁根据什么证据作出的。必要目标不满足就不能成功；证据不足仍保留 UNKNOWN。模型、页面与播报不代替验收。",
+          "example": "导航和抓取单项成功，仍需核对设备工序及其他必要目标，才能判断全场加工是否完成。",
+          "evidence": "HR04 完成整理：817b7472；固定候选对应 results 改动。"
+        },
+        {
+          "id": "cancel-responsibility",
+          "title": "取消请求、动作终止和责任释放明确区分",
+          "scope": "原候选控制身份 + HR12 持物投影补充",
+          "changes": [
+            "control"
+          ],
+          "process": "execution",
+          "before": "原合同已有受理／终止／责任的区分，但迟到的旧暂停、恢复回执可能覆盖取消；后续实际运行又暴露取消后公共摘要显示空手、底层仍持物的缺口。",
+          "after": "取消时退役该作用域的旧控制回调，保留其他机器人的合法结果。HR12 再让 NODE_CANCELED 进入原持物与 STOP_PENDING 投影；责任未清算时不宣称已经释放。",
+          "benefit": "“取消被接受”不再被误解成机器人已经放下东西、设备已经释放。没有新增自动放物、停止控制器或重试流程。",
+          "example": "二号取消被接受但仍持物，应继续保留持物／待停止责任。软件修复不代替实际持物取消验收；该运行复验仍被导航前置问题阻断。",
+          "evidence": "原控制整理 cfc4c6e6；HR12 后续持物投影 48aabe23，不属于前文 fcf0e4ce 源码。"
+        },
+        {
+          "id": "business-input",
+          "title": "业务绑定的机器人和 Skill 不再中途丢失",
+          "scope": "原候选已含 · HR07",
+          "changes": [
+            "binding"
+          ],
+          "process": "memory",
+          "before": "业务会话已经绑定机器人，后续阶段却未完整传递；业务绑定包不在普通公开目录时，本次模型输入没有取得它。",
+          "after": "沿原调用链传递业务绑定，复用 SkillCatalog.get/read 核对版本、SHA 和实际文件，再加入本次业务输入。普通公开目录与 package/hash 检查保持。",
+          "benefit": "模型和编译器拿到的是本次业务真实可用的机器人与包。传入引用只是待核实材料，不能自己证明自己有效；普通用户未选机仍需澄清。",
+          "example": "业务阶段绑定四号和指定工装包，就保持这组身份进入规划；不能悄悄换机器人，也不能因目录看不到就跳过包验证。",
+          "evidence": "HR07：4bb18051、ce94b2fc、f17644f8；固定候选对应 binding 改动。"
+        },
+        {
+          "id": "next-cycle",
+          "title": "下一轮语言合同与原执行能力对齐",
+          "scope": "HR12 后续修复 · 确认边界尚未收尾",
+          "changes": [],
+          "process": "conversation",
+          "before": "任务节点已有“本轮完成后安排下一轮工装”的消费路径，但原 Schema 的插入 Skill 主要限定 detect-objects，实际工装输出因此被拒绝。",
+          "after": "task-management@1.1 明确区分检测与工装下一轮请求，继续使用原队列、预览和确认；workpiece-processing@1.6 不变。实际模型已输出过符合 Schema 的下一轮请求。",
+          "benefit": "用户表达“本轮结束后再加工”能够进入原有下一轮组织过程，同时保留计划版本与新鲜度检查，不会自动换计划执行。",
+          "example": "预览条件在确认前变化，规划服务可以明确拒绝。HR14 已复现异常路径丢失 FACTORY_CONTINUATION_PREVIEW_CHANGED 原因；该代码缺口未修，不能把 Schema 通过写成下一轮全部完成。",
+          "evidence": "HR12：b9020dec；HR13 运行源码 11a4bca4；HR14 离线核查起点 c96efe5e。"
+        }
+      ],
+      "unchanged": "原 SystemApp／RobotApp 执行链、workpiece-processing@1.6 工装工序、领域能力和 HAL/SAL 继续使用；本次没有替换操作运控算法，也没有绕过标定、输入验证或控制权。",
+      "remaining": "主链已完成过一次普通文字入口四机完整工序（52/52 节点、116/116 目标，运行源码 11a4bca4）。这不替代特殊路径验收：确认异常 reason、单机导航 frame 根因与持物取消复验仍未关闭；原反馈延迟根因、现场麦克风、RSI UNKNOWN 及历史检查继续单列。"
+    }
   },
   "software_architecture": {
     "revision": "software-interfaces-v1",
