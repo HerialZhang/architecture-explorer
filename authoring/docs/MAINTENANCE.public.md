@@ -96,3 +96,6 @@ R03本机固定论文2611.18359v1、代码f08a69fee82977631da3e74e834739315a14a5
 候选 `public/candidates/harness-fcf0e4ce/candidate.json` 的 `software_architecture.flow_atlas` 定义逻辑总图、7 组权责、6 张职责泳道图和文献说明。每笔交接引用已有接口 ID；接口合同仍由同文件 `contracts` 唯一维护。未单独画出的接口继续在 `process_flows` 和完整清单阅读。
 
 图解渲染位于 `scripts/lib/harness-flow-atlas.mjs`，由 `scripts/build-harness-reader.mjs` 使用。修改泳道和交接时保持条件分支、实际调用与职责分组的区别，不把教学协作图写成实测日志。运行 `npm run build` 检查引用与生成，再实际复核点线详情、关闭返回及三个电脑视口。
+
+
+Harness 左侧三级目录直接从 `software_architecture.process_flows` 生成：职责总览 → 六项职责 → 各过程分支。标题、顺序及锚点复用同一份内容定义；不要在目录另抄一份过程清单。目录保持展开，点击只在当前长页滚动；当前分支及所属职责会分别标明。修改后核对直达刷新、前进/后退、关闭详情回到原分支，以及侧栏独立滚动时父级标题是否遮挡。

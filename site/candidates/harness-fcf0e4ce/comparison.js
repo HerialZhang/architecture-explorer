@@ -26,5 +26,26 @@ document.addEventListener('keydown',event=>{const trigger=event.target.closest('
 dialog.addEventListener('close',()=>{if(location.hash.startsWith('#detail-')){if(history.state?.comparisonDetail)history.back();else history.replaceState(null,'',location.pathname+'#overview');}});
 window.addEventListener('popstate',sync);window.addEventListener('hashchange',sync);sync();
 const links=[...document.querySelectorAll('.toc a')];
-const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){const id=entry.target.id,anchor=id==='conversation-objects'||id.startsWith('scope-process-')?'harness-scope':['software-robot','software-results'].includes(id)?'software-system':id==='software-atlas'?'software-overview':id;links.forEach(a=>a.classList.toggle('active',a.hash==='#'+anchor));}},{rootMargin:'-10% 0px -70% 0px'});
-document.querySelectorAll('main > section,.duty-chapter,.change-group,.software-graph-section,.harness-scope,.scope-process').forEach(s=>observer.observe(s));
+const readingSections=[...document.querySelectorAll('main [id]')].filter(section=>links.some(a=>a.hash==='#'+section.id));
+function markReadingPosition(){
+ let current=readingSections[0];
+ for(const section of readingSections){if(section.getBoundingClientRect().top<=window.innerHeight*.2)current=section;}
+ const hash='#'+current.id;
+ for(const a of links){
+  const selected=a.hash===hash;
+  a.classList.toggle('active',selected);
+  a.classList.remove('active-parent');
+  if(selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+ }
+ const selected=document.querySelector('.scope-toc a.active');
+ if(selected){
+  const root=document.querySelector('.scope-toc-root');
+  if(selected!==root)root.classList.add('active-parent');
+  const group=selected.closest('.scope-toc-group');
+  if(group&&selected!==group.firstElementChild)group.firstElementChild.classList.add('active-parent');
+ }
+}
+window.addEventListener('scroll',markReadingPosition,{passive:true});
+window.addEventListener('resize',markReadingPosition);
+window.addEventListener('hashchange',markReadingPosition);
+markReadingPosition();
