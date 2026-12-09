@@ -102,3 +102,6 @@ Harness 左侧三级目录直接从 `software_architecture.process_flows` 生成
 
 
 页末“重构总结”由同候选的 `reader.summary` 唯一定义，含软件链职责表及六项前后变化。正文仍固定原产品候选；跨轮次总结必须显式注明后续补丁和运行／离线来源，不把后续修复倒签为旧候选事实。新增总结条目时沿用实际模块 ID 和过程锚点；不在这里复制完整接口字段或公开原始证据归档。
+
+
+开头 UML 分层阅读的唯一内容是 `software_architecture.uml_reading`；生成器 `scripts/lib/harness-uml-reading.mjs` 复用原模块、接口和来源编号。图元分别表示应用组件、对象实例、生命线/消息及活动对象流，不把 Node 名称都当部署节点。连线定位同页数据卡，数据卡再打开原接口浮窗。字段须说明 HTTP JSON、Python 对象或 ROS IDL，并区分完整范围与节选；教学值不能写成真实运行记录。改图后检查正交、不穿节点和长标签；改字段后核对固定源 SHA、示例 JSON 及对应协议版本。
