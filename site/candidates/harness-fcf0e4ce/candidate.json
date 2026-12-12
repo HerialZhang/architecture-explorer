@@ -5242,6 +5242,9 @@
       ],
       "unchanged": "原 SystemApp／RobotApp 执行链、workpiece-processing@1.6 工装工序、领域能力和 HAL/SAL 继续使用；本次没有替换操作运控算法，也没有绕过标定、输入验证或控制权。",
       "remaining": "主链已完成过一次普通文字入口四机完整工序（52/52 节点、116/116 目标，运行源码 11a4bca4）。这不替代特殊路径验收：确认异常 reason、单机导航 frame 根因与持物取消复验仍未关闭；原反馈延迟根因、现场麦克风、RSI UNKNOWN 及历史检查继续单列。"
+    },
+    "latest": {
+      "href": "../harness-2820bcef/#closeout"
     }
   },
   "software_architecture": {

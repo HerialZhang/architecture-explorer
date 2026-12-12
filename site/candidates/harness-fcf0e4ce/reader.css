@@ -28,3 +28,5 @@
 @media(min-width:1700px){.uml-io{padding:29px}.uml-io th,.uml-io td{font-size:15px;padding:13px 14px}.uml-io code,.uml-io pre code{font-size:14px}.uml-vocabulary p{font-size:15px}.uml-data-note,.uml-semantics li{font-size:15px}}
 /* Global scroll-padding already reserves the header; do not reserve it twice. */
 .reader-main .uml-reading,.uml-reading section,.uml-reading .uml-data-card{scroll-margin-top:12px}
+
+.candidate-notice{display:flex;justify-content:space-between;gap:20px;align-items:center;margin:0 0 30px;padding:18px 22px;border:1px solid #53759c;border-radius:10px;background:#162b44;font-size:15px}.candidate-notice a{color:#a8d0ff;text-decoration:underline}

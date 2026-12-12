@@ -10,7 +10,7 @@
     "build": "npm run check:content && npm run prepare:content && npm run prepare:candidate && tsc --noEmit && vite build",
     "dev": "npm run prepare:content && vite --host 127.0.0.1",
     "preview": "vite preview --host 127.0.0.1",
-    "prepare:candidate": "node scripts/build-harness-candidate.mjs && node scripts/build-harness-comparison.mjs && node scripts/build-harness-reader.mjs"
+    "prepare:candidate": "node scripts/build-harness-candidate.mjs && node scripts/build-harness-comparison.mjs && node scripts/build-harness-reader.mjs && node scripts/build-harness-comparison.mjs public/candidates/harness-2820bcef && node scripts/build-harness-reader.mjs public/candidates/harness-2820bcef"
   },
   "dependencies": {
     "react": "19.3.1",

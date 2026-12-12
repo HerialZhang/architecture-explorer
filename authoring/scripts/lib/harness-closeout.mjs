@@ -1,0 +1,6 @@
+// Candidate-specific evidence summary; all facts remain in candidate.json.
+export function closeoutReading(d,h) {
+  if (!d.closeout) return '';
+  const c=d.closeout;
+  return `<section class="closeout-section" id="closeout"><p class="eyebrow">${h(c.date)} · 从已保存反例走到实际合同</p><h2>${h(c.title)}</h2><p class="section-intro">${h(c.intro)}</p><div class="closeout-principles">${c.contracts.map(x=>`<article><span>${h(x.number)}</span><h3>${h(x.title)}</h3><p>${h(x.meaning)}</p><button data-panel="interface-${x.interface}" class="small-action">${h(x.symbol)} ↗</button></article>`).join('')}</div><h3>一次真实的边界修复，怎样保持原业务链</h3><div class="closeout-trace">${c.trace.map((x,i)=>`${i?'<span class="trace-arrow" aria-hidden="true">→</span>':''}<article><span>${h(x.label)}</span><strong>${h(x.text)}</strong><p>${h(x.detail)}</p></article>`).join('')}</div><p class="caption">${h(c.trace_note)}</p><h3>收尾清单：修改、纠正旧记录、仍待验收</h3><div class="evidence-table"><table><thead><tr><th>项目</th><th>现在的结论</th><th>软件接口 / 证据范围</th></tr></thead><tbody>${c.rows.map(row=>`<tr>${row.map(v=>`<td>${h(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="closeout-result">${h(c.result)}</p><p class="version-note">${h(c.scope)}</p></section>`;
+}

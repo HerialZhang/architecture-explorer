@@ -105,3 +105,13 @@ Harness 左侧三级目录直接从 `software_architecture.process_flows` 生成
 
 
 开头 UML 分层阅读的唯一内容是 `software_architecture.uml_reading`；生成器 `scripts/lib/harness-uml-reading.mjs` 复用原模块、接口和来源编号。图元分别表示应用组件、对象实例、生命线/消息及活动对象流，不把 Node 名称都当部署节点。连线定位同页数据卡，数据卡再打开原接口浮窗。字段须说明 HTTP JSON、Python 对象或 ROS IDL，并区分完整范围与节选；教学值不能写成真实运行记录。改图后检查正交、不穿节点和长标签；改字段后核对固定源 SHA、示例 JSON 及对应协议版本。
+
+## HR16 最新候选（2026-12-12）
+
+入口为 `site/candidates/harness-2820bcef/`，内容在 `authoring/public/candidates/harness-2820bcef/candidate.json`；产品固定 `2820bcef6a0b4b628701877ef8c7b5fd6b939583`。旧 fcf0e4ce 页面保存旧来源并提供新版入口。
+
+该候选采用六项职责、三栏对照及原生详情浮窗。新增 closeout 数据记录三个交接原则、实际澄清反例和收尾证据；67条接口、132份有限源码节选共同使用稳定编号。源码节选/行号/文件SHA必须在更新版本时重新核对，不复制运行资格。
+
+`npm run build` 会生成新旧候选，`npm run test:journeys` 保留原阅读检查。生成器支持候选目录参数。检查三个电脑视口、关闭浮窗返回位置、直接接口链接与刷新、节点/连线和旧版本入口。不要手改生成HTML，不把完整源码或本机原始证据加入静态产物。
+
+342项是本次去重离线集合，44项记忆复核包含在其中。原两个冻结检查仍失败，当前源码未安装运行；RSI资格仍UNKNOWN。网站发布不改变机器人活动部署。
