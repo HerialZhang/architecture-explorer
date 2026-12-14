@@ -1,10 +1,10 @@
 {
-  "website_commit": "dee3c898ea3ebcb3936eeade56797deb76a569cd",
+  "website_commit": "f2cb2ad7be27cd250c867f50ee1459b064b33379",
   "snapshot_id": "snapshot.main-f08a69fee829.paper-v1",
   "paper": "2611.18359v1",
   "code": "f08a69fee82977631da3e74e834739315a14a504",
   "robot_runtime_verified": false,
-  "artifact_sha256": "fc0c11e37c545318c4c493aeea506612452a20c9025d519bb016823a3dbec94c",
+  "artifact_sha256": "e7b830d558b82af6f4c900352f5daa6e347fc55dee961fc3bac9ae0dd468d0a9",
   "site_files": [
     {
       "path": "site/.nojekyll",
@@ -23,18 +23,18 @@
     },
     {
       "path": "site/build-info.json",
-      "sha256": "58a40dcae887fe6cf899cbde1cd8a9f25fe614fc6802fd1dc58aecf034c314dd",
+      "sha256": "57e06d7fee304a49ffa91ba784c914bb8330cf4f15dc5e6fba59958d4be69a50",
       "bytes": 239
     },
     {
       "path": "site/candidates/harness-1299e4a7/candidate.json",
-      "sha256": "03b778bf98ce08af50e10e3c1a35b088fcb1a4c0a6f0147b913dbe41643f0258",
-      "bytes": 779588
+      "sha256": "9ab17bbef4ea36d1eed014076dfb06944d49d3a61874cac3e7b4fa9a0f6bc22a",
+      "bytes": 781722
     },
     {
       "path": "site/candidates/harness-1299e4a7/comparison-records.html",
-      "sha256": "9c3d5ecdecce962d466a5d02e1c725781abe3db4bd6db88c35af4b5fa261fe95",
-      "bytes": 63261
+      "sha256": "4ea2420e6cbc39e4273b08b755ec2d143d1d2adbe2558240daa42d8850033474",
+      "bytes": 64147
     },
     {
       "path": "site/candidates/harness-1299e4a7/comparison.css",
@@ -48,13 +48,13 @@
     },
     {
       "path": "site/candidates/harness-1299e4a7/index.html",
-      "sha256": "5ad0aeaaf568e7166561a78a8134087c3c0fc0929e13ed6c960a592423fc89ee",
-      "bytes": 462622
+      "sha256": "0c267b0660908126d0d65ebfc4f4fc21502cbb19fa8d57095955d1af98316524",
+      "bytes": 464628
     },
     {
       "path": "site/candidates/harness-1299e4a7/plan.md",
-      "sha256": "ed01fa4e1fcf364aadb4e62d53638c71b8aeddcf76367d28dec37c245877a79a",
-      "bytes": 16031
+      "sha256": "3b0a997862d3dbe212cc775d5adb0ebdd5b1d5d4739212b3e4a2d2c894cbb97f",
+      "bytes": 17333
     },
     {
       "path": "site/candidates/harness-1299e4a7/reader.css",
@@ -4455,13 +4455,13 @@
     },
     {
       "path": "authoring/public/candidates/harness-1299e4a7/candidate.json",
-      "sha256": "03b778bf98ce08af50e10e3c1a35b088fcb1a4c0a6f0147b913dbe41643f0258",
-      "bytes": 779588
+      "sha256": "9ab17bbef4ea36d1eed014076dfb06944d49d3a61874cac3e7b4fa9a0f6bc22a",
+      "bytes": 781722
     },
     {
       "path": "authoring/public/candidates/harness-1299e4a7/comparison-records.html",
-      "sha256": "9c3d5ecdecce962d466a5d02e1c725781abe3db4bd6db88c35af4b5fa261fe95",
-      "bytes": 63261
+      "sha256": "4ea2420e6cbc39e4273b08b755ec2d143d1d2adbe2558240daa42d8850033474",
+      "bytes": 64147
     },
     {
       "path": "authoring/public/candidates/harness-1299e4a7/comparison.css",
@@ -4475,13 +4475,13 @@
     },
     {
       "path": "authoring/public/candidates/harness-1299e4a7/index.html",
-      "sha256": "5ad0aeaaf568e7166561a78a8134087c3c0fc0929e13ed6c960a592423fc89ee",
-      "bytes": 462622
+      "sha256": "0c267b0660908126d0d65ebfc4f4fc21502cbb19fa8d57095955d1af98316524",
+      "bytes": 464628
     },
     {
       "path": "authoring/public/candidates/harness-1299e4a7/plan.md",
-      "sha256": "ed01fa4e1fcf364aadb4e62d53638c71b8aeddcf76367d28dec37c245877a79a",
-      "bytes": 16031
+      "sha256": "3b0a997862d3dbe212cc775d5adb0ebdd5b1d5d4739212b3e4a2d2c894cbb97f",
+      "bytes": 17333
     },
     {
       "path": "authoring/public/candidates/harness-1299e4a7/reader.css",
